@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-19T06:26:14.882Z",
-  "sourceHeadSha": "c01eaac13d2c55fdaf744da6a60d60282e801e6b",
+  "generatedAt": "2026-11-25T15:42:36.447Z",
+  "sourceHeadSha": "99970a88f1eb935740e1238c4f7bc9c55dee6a9a",
   "questions": [
     {
       "id": 1,
@@ -3548,6 +3548,24 @@
       ],
       "firstCommittedAt": "2026-08-05T10:42:51+08:00",
       "lastCommittedAt": "2026-08-05T11:16:20+08:00"
+    },
+    {
+      "id": 3331,
+      "title": "Find Subtree Sizes After Changes",
+      "slug": "find-subtree-sizes-after-changes",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3331/rust/",
+          "revisionCount": 4,
+          "approachCount": 2,
+          "incorrectRevisionCount": 1,
+          "lastCommittedAt": "2026-11-25T23:41:51+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-11-25T23:41:51+08:00",
+      "lastCommittedAt": "2026-11-25T23:41:51+08:00"
     },
     {
       "id": 3345,

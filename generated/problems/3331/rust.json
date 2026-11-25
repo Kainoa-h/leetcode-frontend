@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3331,
+    "title": "Find Subtree Sizes After Changes",
+    "slug": "find-subtree-sizes-after-changes"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3331_find_subtree_sizes_after_changes.rs",
+    "latestSha": "99970a88f1eb935740e1238c4f7bc9c55dee6a9a",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 4,
+    "approachCount": 2,
+    "incorrectRevisionCount": 1,
+    "firstCommittedAt": "2026-11-25T23:41:51+08:00",
+    "lastCommittedAt": "2026-11-25T23:41:51+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "c1faad615256ef985e2ca6db7fdf01e2fb6f0a321f9130fd8b4e6e517ea9fdc3"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Reparent the tree, then count subtrees",
+      "summary": "Determine the changed parent relationships and compute subtree sizes on the resulting tree. Revision 1 rewires adjacency lists directly; revision 2 records new parents and rebuilds the adjacency list.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "da017e1a714a3afa6bcc7813cabc519df0a63bc2",
+          "shortSha": "da017e1",
+          "parentSha": "c01eaac13d2c55fdaf744da6a60d60282e801e6b",
+          "authoredAt": "2026-11-25T22:38:25+08:00",
+          "committedAt": "2026-11-25T23:41:51+08:00",
+          "chronologicalIndex": 530,
+          "problemId": 3331,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3331_find_subtree_sizes_after_changes.rs",
+          "sourceFilename": "3331_find_subtree_sizes_after_changes.rs",
+          "code": "impl Solution {\n    pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n        let mut adj_list = vec![Vec::<usize>::new(); s.len()];\n        for (c, &p) in parent.iter().enumerate().skip(1) {\n            adj_list[p as usize].push(c);\n        }\n\n        let letters = s.as_bytes();\n        let mut matching_parent = [None::<usize>; 26];\n        let mut stack = vec![(0, 0)];\n        while let Some(&(node, parent)) = stack.last() {\n            let letter_idx = (letters[node] - b'a') as usize;\n            if let Some(matching) = matching_parent[letter_idx] {\n                if matching == node {\n                    matching_parent[letter_idx] = None;\n                } else {\n                    for &child in &adj_list[node] {\n                        stack.push((child, parent));\n                    }\n                    let idx = adj_list[parent].iter().position(|&x| x == node).unwrap();\n                    adj_list[parent].remove(idx);\n                    let childrens = adj_list[node].clone();\n                    adj_list[parent].extend(childrens);\n                    adj_list[node].clear();\n                    adj_list[matching].push(node);\n                }\n                let _ = stack.pop();\n            } else {\n                matching_parent[letter_idx] = Some(node);\n                for &child in &adj_list[node] {\n                    stack.push((child, node));\n                }\n            }\n        }\n\n        let mut subtree_count = vec![0_i32; s.len()];\n        let mut stack = vec![0_usize];\n        while let Some(&top) = stack.last() {\n            if adj_list[top].is_empty() {\n                subtree_count[top] = 1;\n                let _ = stack.pop();\n                continue;\n            }\n            if adj_list[top].iter().any(|&c| subtree_count[c] > 0) {\n                subtree_count[top] =\n                    adj_list[top].iter().map(|&c| subtree_count[c]).sum::<i32>() + 1_i32;\n                let _ = stack.pop();\n                continue;\n            }\n            for &c in &adj_list[top] {\n                stack.push(c);\n            }\n        }\n        subtree_count\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    // Solution::find_subtree_sizes(vec![-1, 0, 0, 1, 1, 1], \"aaaaaa\".to_string());\n}\n",
+          "codeHash": "9d40adb504031300a76ee5bbed8f843702df8d07a3aac89d2f17351f265864ec",
+          "markedWrong": true,
+          "commitComment": "ts does not work idk what i was doing",
+          "rawCommitSubject": "rust 3331!: ts does not work idk what i was doing",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Directly rewires the adjacency lists during traversal, then counts subtree sizes. Marked wrong.",
+          "warnings": []
+        },
+        {
+          "sha": "94bfb1788c6e9c784a56a57afed3ea8920c15f22",
+          "shortSha": "94bfb17",
+          "parentSha": "da017e1a714a3afa6bcc7813cabc519df0a63bc2",
+          "authoredAt": "2026-11-25T23:28:10+08:00",
+          "committedAt": "2026-11-25T23:41:51+08:00",
+          "chronologicalIndex": 531,
+          "problemId": 3331,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3331_find_subtree_sizes_after_changes.rs",
+          "sourceFilename": "3331_find_subtree_sizes_after_changes.rs",
+          "code": "impl Solution {\n    pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n        let mut adj_list = vec![vec![]; parent.len()];\n        for (c, &p) in parent.iter().enumerate().skip(1) {\n            adj_list[p as usize].push(c);\n        }\n\n        let bytes = s.as_bytes();\n        let mut new_parent = parent.clone();\n        let mut last_seen = [None::<usize>; 26];\n        let mut stack = vec![(0_usize, false, None::<usize>)];\n        while let Some((node, is_exiting, previous_matching_ansestor)) = stack.pop() {\n            let ch = bytes[node];\n            let last_seen_idx = (ch - b'a') as usize;\n            if is_exiting {\n                last_seen[last_seen_idx] = previous_matching_ansestor;\n                continue;\n            }\n\n            stack.push((node, true, last_seen[last_seen_idx]));\n            if let Some(p) = last_seen[last_seen_idx] {\n                new_parent[node] = p as i32;\n            }\n            last_seen[last_seen_idx] = Some(node);\n            for &child in &adj_list[node] {\n                stack.push((child, false, None));\n            }\n        }\n\n        let mut adj_list = vec![vec![]; parent.len()];\n        for (c, &p) in new_parent.iter().enumerate().skip(1) {\n            adj_list[p as usize].push(c);\n        }\n        let mut stack = vec![(0_usize, false)];\n        let mut subtree_count = vec![0; parent.len()];\n        while let Some((node, is_exiting)) = stack.pop() {\n            if is_exiting {\n                subtree_count[node] = 1 + adj_list[node]\n                    .iter().map(|&c| subtree_count[c]).sum::<i32>();\n                continue;\n            }\n            \n            if adj_list[node].is_empty() {\n                subtree_count[node] = 1;\n                continue;\n            }\n            \n            stack.push((node, true));\n            for &child in &adj_list[node] {\n                stack.push((child, false));\n            }\n        }\n\n        subtree_count\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    // Solution::find_subtree_sizes(vec![-1, 0, 0, 1, 1, 1], \"aaaaaa\".to_string());\n}\n",
+          "codeHash": "4c09db0104a3017d47ed798547cea451665a2997165e25509b692e0fca013929",
+          "markedWrong": false,
+          "commitComment": "got help from gemini for a better way to manage the stack",
+          "rawCommitSubject": "rust 3331: got help from gemini for a better way to manage the stack",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\nindex 3631c3e..3bab6fa 100644\n--- a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n+++ b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n@@ -1,56 +1,56 @@\n impl Solution {\n     pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n-        let mut adj_list = vec![Vec::<usize>::new(); s.len()];\n+        let mut adj_list = vec![vec![]; parent.len()];\n         for (c, &p) in parent.iter().enumerate().skip(1) {\n             adj_list[p as usize].push(c);\n         }\n \n-        let letters = s.as_bytes();\n-        let mut matching_parent = [None::<usize>; 26];\n-        let mut stack = vec![(0, 0)];\n-        while let Some(&(node, parent)) = stack.last() {\n-            let letter_idx = (letters[node] - b'a') as usize;\n-            if let Some(matching) = matching_parent[letter_idx] {\n-                if matching == node {\n-                    matching_parent[letter_idx] = None;\n-                } else {\n-                    for &child in &adj_list[node] {\n-                        stack.push((child, parent));\n-                    }\n-                    let idx = adj_list[parent].iter().position(|&x| x == node).unwrap();\n-                    adj_list[parent].remove(idx);\n-                    let childrens = adj_list[node].clone();\n-                    adj_list[parent].extend(childrens);\n-                    adj_list[node].clear();\n-                    adj_list[matching].push(node);\n-                }\n-                let _ = stack.pop();\n-            } else {\n-                matching_parent[letter_idx] = Some(node);\n-                for &child in &adj_list[node] {\n-                    stack.push((child, node));\n-                }\n+        let bytes = s.as_bytes();\n+        let mut new_parent = parent.clone();\n+        let mut last_seen = [None::<usize>; 26];\n+        let mut stack = vec![(0_usize, false, None::<usize>)];\n+        while let Some((node, is_exiting, previous_matching_ansestor)) = stack.pop() {\n+            let ch = bytes[node];\n+            let last_seen_idx = (ch - b'a') as usize;\n+            if is_exiting {\n+                last_seen[last_seen_idx] = previous_matching_ansestor;\n+                continue;\n+            }\n+\n+            stack.push((node, true, last_seen[last_seen_idx]));\n+            if let Some(p) = last_seen[last_seen_idx] {\n+                new_parent[node] = p as i32;\n+            }\n+            last_seen[last_seen_idx] = Some(node);\n+            for &child in &adj_list[node] {\n+                stack.push((child, false, None));\n             }\n         }\n \n-        let mut subtree_count = vec![0_i32; s.len()];\n-        let mut stack = vec![0_usize];\n-        while let Some(&top) = stack.last() {\n-            if adj_list[top].is_empty() {\n-                subtree_count[top] = 1;\n-                let _ = stack.pop();\n+        let mut adj_list = vec![vec![]; parent.len()];\n+        for (c, &p) in new_parent.iter().enumerate().skip(1) {\n+            adj_list[p as usize].push(c);\n+        }\n+        let mut stack = vec![(0_usize, false)];\n+        let mut subtree_count = vec![0; parent.len()];\n+        while let Some((node, is_exiting)) = stack.pop() {\n+            if is_exiting {\n+                subtree_count[node] = 1 + adj_list[node]\n+                    .iter().map(|&c| subtree_count[c]).sum::<i32>();\n                 continue;\n             }\n-            if adj_list[top].iter().any(|&c| subtree_count[c] > 0) {\n-                subtree_count[top] =\n-                    adj_list[top].iter().map(|&c| subtree_count[c]).sum::<i32>() + 1_i32;\n-                let _ = stack.pop();\n+            \n+            if adj_list[node].is_empty() {\n+                subtree_count[node] = 1;\n                 continue;\n             }\n-            for &c in &adj_list[top] {\n-                stack.push(c);\n+            \n+            stack.push((node, true));\n+            for &child in &adj_list[node] {\n+                stack.push((child, false));\n             }\n         }\n+\n         subtree_count\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 38,
+            "deletions": 38
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Tracks the nearest matching ancestor in a DFS, rebuilds the tree from updated parents, and counts subtree sizes.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Accumulate subtree sizes during DFS",
+      "summary": "Use DFS entry and exit events to track the nearest matching ancestor and add each completed subtree’s size to its effective parent, without rebuilding the changed tree.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "92c315cab5a34959d3e1ac88478dea8960125245",
+          "shortSha": "92c315c",
+          "parentSha": "94bfb1788c6e9c784a56a57afed3ea8920c15f22",
+          "authoredAt": "2026-11-25T23:33:24+08:00",
+          "committedAt": "2026-11-25T23:41:51+08:00",
+          "chronologicalIndex": 532,
+          "problemId": 3331,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3331_find_subtree_sizes_after_changes.rs",
+          "sourceFilename": "3331_find_subtree_sizes_after_changes.rs",
+          "code": "impl Solution {\n    pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n        let mut adj_list = vec![vec![]; parent.len()];\n        for (c, &p) in parent.iter().enumerate().skip(1) {\n            adj_list[p as usize].push(c);\n        }\n\n        let bytes = s.as_bytes();\n        let mut subtree_count = vec![1; parent.len()];\n        let mut last_seen = [None::<usize>; 26];\n        let mut stack = vec![(0_usize, false, None::<usize>)];\n        while let Some((node, is_exiting, previous_matching_ansestor)) = stack.pop() {\n            let ch = bytes[node];\n            let last_seen_idx = (ch - b'a') as usize;\n            if is_exiting {\n                last_seen[last_seen_idx] = previous_matching_ansestor;\n                if node != 0 {\n                    let parent = previous_matching_ansestor.unwrap_or(parent[node] as usize);\n                    subtree_count[parent] += subtree_count[node];\n                }\n                continue;\n            }\n\n            stack.push((node, true, last_seen[last_seen_idx]));\n            last_seen[last_seen_idx] = Some(node);\n            for &child in &adj_list[node] {\n                stack.push((child, false, None));\n            }\n        }\n\n        subtree_count\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    // Solution::find_subtree_sizes(vec![-1, 0, 0, 1, 1, 1], \"aaaaaa\".to_string());\n}\n",
+          "codeHash": "0f8754de3c57c945eaa24b054f07f74b4202a622f3c4ae3588d73473d668feea",
+          "markedWrong": false,
+          "commitComment": "reduce duplicated work by counting new subtree while dfs",
+          "rawCommitSubject": "rust 3331: reduce duplicated work by counting new subtree while dfs",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\nindex 3bab6fa..65b65b8 100644\n--- a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n+++ b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n@@ -6,7 +6,7 @@ impl Solution {\n         }\n \n         let bytes = s.as_bytes();\n-        let mut new_parent = parent.clone();\n+        let mut subtree_count = vec![1; parent.len()];\n         let mut last_seen = [None::<usize>; 26];\n         let mut stack = vec![(0_usize, false, None::<usize>)];\n         while let Some((node, is_exiting, previous_matching_ansestor)) = stack.pop() {\n@@ -14,43 +14,20 @@ impl Solution {\n             let last_seen_idx = (ch - b'a') as usize;\n             if is_exiting {\n                 last_seen[last_seen_idx] = previous_matching_ansestor;\n+                if node != 0 {\n+                    let parent = previous_matching_ansestor.unwrap_or(parent[node] as usize);\n+                    subtree_count[parent] += subtree_count[node];\n+                }\n                 continue;\n             }\n \n             stack.push((node, true, last_seen[last_seen_idx]));\n-            if let Some(p) = last_seen[last_seen_idx] {\n-                new_parent[node] = p as i32;\n-            }\n             last_seen[last_seen_idx] = Some(node);\n             for &child in &adj_list[node] {\n                 stack.push((child, false, None));\n             }\n         }\n \n-        let mut adj_list = vec![vec![]; parent.len()];\n-        for (c, &p) in new_parent.iter().enumerate().skip(1) {\n-            adj_list[p as usize].push(c);\n-        }\n-        let mut stack = vec![(0_usize, false)];\n-        let mut subtree_count = vec![0; parent.len()];\n-        while let Some((node, is_exiting)) = stack.pop() {\n-            if is_exiting {\n-                subtree_count[node] = 1 + adj_list[node]\n-                    .iter().map(|&c| subtree_count[c]).sum::<i32>();\n-                continue;\n-            }\n-            \n-            if adj_list[node].is_empty() {\n-                subtree_count[node] = 1;\n-                continue;\n-            }\n-            \n-            stack.push((node, true));\n-            for &child in &adj_list[node] {\n-                stack.push((child, false));\n-            }\n-        }\n-\n         subtree_count\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 5,
+            "deletions": 28
+          },
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Combines ancestor tracking and subtree-size accumulation in one DFS, removing the separate rebuilt-tree counting pass.",
+          "warnings": []
+        },
+        {
+          "sha": "99970a88f1eb935740e1238c4f7bc9c55dee6a9a",
+          "shortSha": "99970a8",
+          "parentSha": "92c315cab5a34959d3e1ac88478dea8960125245",
+          "authoredAt": "2026-11-25T23:41:38+08:00",
+          "committedAt": "2026-11-25T23:41:51+08:00",
+          "chronologicalIndex": 533,
+          "problemId": 3331,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3331_find_subtree_sizes_after_changes.rs",
+          "sourceFilename": "3331_find_subtree_sizes_after_changes.rs",
+          "code": "enum State {\n    Enter(usize),\n    Exit(usize, Option<usize>),\n}\n\nimpl Solution {\n    pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n        let mut adj_list = vec![vec![]; parent.len()];\n        for (c, &p) in parent.iter().enumerate().skip(1) {\n            adj_list[p as usize].push(c);\n        }\n\n        let bytes = s.as_bytes();\n        let mut subtree_count = vec![1; parent.len()];\n        let mut last_seen = [None::<usize>; 26];\n        let mut stack = vec![State::Enter(0)];\n        while let Some(state) = stack.pop() {\n            match state {\n                State::Enter(node) => {\n                    let last_seen_idx = (bytes[node] - b'a') as usize;\n                    stack.push(State::Exit(node, last_seen[last_seen_idx]));\n                    last_seen[last_seen_idx] = Some(node);\n                    for &child in &adj_list[node] {\n                        stack.push(State::Enter(child));\n                    }\n                }\n                State::Exit(node, prev_ansestor) => {\n                    let last_seen_idx = (bytes[node] - b'a') as usize;\n                    last_seen[last_seen_idx] = prev_ansestor;\n                    if node != 0 {\n                        let parent = prev_ansestor.unwrap_or(parent[node] as usize);\n                        subtree_count[parent] += subtree_count[node];\n                    }\n                }\n            }\n        }\n\n        subtree_count\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    // Solution::find_subtree_sizes(vec![-1, 0, 0, 1, 1, 1], \"aaaaaa\".to_string());\n}\n",
+          "codeHash": "3d3b565b2ab6558465755ac002b412ae70f5ccf3153ed30b3339ecabe5fe1ce2",
+          "markedWrong": false,
+          "commitComment": "idiomatic use of enums",
+          "rawCommitSubject": "rust 3331: idiomatic use of enums",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\nindex 65b65b8..3ca9ad5 100644\n--- a/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n+++ b/rust/src/bin/3331_find_subtree_sizes_after_changes.rs\n@@ -1,3 +1,8 @@\n+enum State {\n+    Enter(usize),\n+    Exit(usize, Option<usize>),\n+}\n+\n impl Solution {\n     pub fn find_subtree_sizes(parent: Vec<i32>, s: String) -> Vec<i32> {\n         let mut adj_list = vec![vec![]; parent.len()];\n@@ -8,23 +13,25 @@ impl Solution {\n         let bytes = s.as_bytes();\n         let mut subtree_count = vec![1; parent.len()];\n         let mut last_seen = [None::<usize>; 26];\n-        let mut stack = vec![(0_usize, false, None::<usize>)];\n-        while let Some((node, is_exiting, previous_matching_ansestor)) = stack.pop() {\n-            let ch = bytes[node];\n-            let last_seen_idx = (ch - b'a') as usize;\n-            if is_exiting {\n-                last_seen[last_seen_idx] = previous_matching_ansestor;\n-                if node != 0 {\n-                    let parent = previous_matching_ansestor.unwrap_or(parent[node] as usize);\n-                    subtree_count[parent] += subtree_count[node];\n+        let mut stack = vec![State::Enter(0)];\n+        while let Some(state) = stack.pop() {\n+            match state {\n+                State::Enter(node) => {\n+                    let last_seen_idx = (bytes[node] - b'a') as usize;\n+                    stack.push(State::Exit(node, last_seen[last_seen_idx]));\n+                    last_seen[last_seen_idx] = Some(node);\n+                    for &child in &adj_list[node] {\n+                        stack.push(State::Enter(child));\n+                    }\n+                }\n+                State::Exit(node, prev_ansestor) => {\n+                    let last_seen_idx = (bytes[node] - b'a') as usize;\n+                    last_seen[last_seen_idx] = prev_ansestor;\n+                    if node != 0 {\n+                        let parent = prev_ansestor.unwrap_or(parent[node] as usize);\n+                        subtree_count[parent] += subtree_count[node];\n+                    }\n                 }\n-                continue;\n-            }\n-\n-            stack.push((node, true, last_seen[last_seen_idx]));\n-            last_seen[last_seen_idx] = Some(node);\n-            for &child in &adj_list[node] {\n-                stack.push((child, false, None));\n             }\n         }\n \n",
+          "changedLineCounts": {
+            "additions": 23,
+            "deletions": 16
+          },
+          "approachId": "2",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Refactors the DFS stack events into an enum; the algorithm remains unchanged.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "da017e1a714a3afa6bcc7813cabc519df0a63bc2",
+    "94bfb1788c6e9c784a56a57afed3ea8920c15f22",
+    "92c315cab5a34959d3e1ac88478dea8960125245",
+    "99970a88f1eb935740e1238c4f7bc9c55dee6a9a"
+  ],
+  "warnings": []
+}
