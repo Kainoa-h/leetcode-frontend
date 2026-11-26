@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3360,
+    "title": "Stone Removal Game",
+    "slug": "stone-removal-game"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3360_stone_removal_game.rs",
+    "latestSha": "abd908f8da23b4da6a5f82b4e0d3416b208cb8b1",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-11-26T10:25:13+08:00",
+    "lastCommittedAt": "2026-11-26T10:28:29+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "b2f09cef4375ad3ea0011ddb630c238a1ead06ffa8c8c62a587466ae4db0c583"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Simulate descending removals",
+      "summary": "Simulate turns by removing 10 stones, then decreasing the amount removed by one each turn. Determine whether Alice wins from the parity of the next removal amount.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "a73cc6aa1815ed861b08ccf55c4ee00c67ea3ca5",
+          "shortSha": "a73cc6a",
+          "parentSha": "ed7fdccb4c5e575af6fbec4bffa6ae4aaae8223b",
+          "authoredAt": "2026-11-26T10:25:13+08:00",
+          "committedAt": "2026-11-26T10:25:13+08:00",
+          "chronologicalIndex": 536,
+          "problemId": 3360,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3360_stone_removal_game.rs",
+          "sourceFilename": "3360_stone_removal_game.rs",
+          "code": "impl Solution {\n    pub fn can_alice_win(mut n: i32) -> bool {\n        let mut remove = 10;\n        loop {\n            n -= remove;\n            remove -= 1;\n            if n < 0 || remove < 0 {\n                return remove % 2 == 0\n            }\n        }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "e497e0c26a33341d04af4c22ef5c757c76c2a8c03d088cc5bb84a70ce27e2433",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 3360",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Uses a loop to subtract the current amount, decrement it, and check for a stopping condition.",
+          "warnings": []
+        },
+        {
+          "sha": "abd908f8da23b4da6a5f82b4e0d3416b208cb8b1",
+          "shortSha": "abd908f",
+          "parentSha": "a73cc6aa1815ed861b08ccf55c4ee00c67ea3ca5",
+          "authoredAt": "2026-11-26T10:28:29+08:00",
+          "committedAt": "2026-11-26T10:28:29+08:00",
+          "chronologicalIndex": 537,
+          "problemId": 3360,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3360_stone_removal_game.rs",
+          "sourceFilename": "3360_stone_removal_game.rs",
+          "code": "impl Solution {\n    pub fn can_alice_win(mut n: i32) -> bool {\n        let mut remove = 10;\n        while n >= remove {\n            n -= remove;\n            remove -= 1;\n        }\n        remove % 2 != 0\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "9563bcb90b5ad1ff8eddb0db55feba2020fead6b7f9add3143bbadad59be2505",
+          "markedWrong": false,
+          "commitComment": "simplier",
+          "rawCommitSubject": "rust 3360: simplier",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3360_stone_removal_game.rs b/rust/src/bin/3360_stone_removal_game.rs\nindex 0b1af22..728f886 100644\n--- a/rust/src/bin/3360_stone_removal_game.rs\n+++ b/rust/src/bin/3360_stone_removal_game.rs\n@@ -1,13 +1,11 @@\n impl Solution {\n     pub fn can_alice_win(mut n: i32) -> bool {\n         let mut remove = 10;\n-        loop {\n+        while n >= remove {\n             n -= remove;\n             remove -= 1;\n-            if n < 0 || remove < 0 {\n-                return remove % 2 == 0\n-            }\n         }\n+        remove % 2 != 0\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 2,
+            "deletions": 4
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Rewrites the loop as a condition that stops when the remaining stones are fewer than the next removal amount, then returns the equivalent parity result.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "a73cc6aa1815ed861b08ccf55c4ee00c67ea3ca5",
+    "abd908f8da23b4da6a5f82b4e0d3416b208cb8b1"
+  ],
+  "warnings": []
+}

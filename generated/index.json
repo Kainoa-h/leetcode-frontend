@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-25T15:42:36.447Z",
-  "sourceHeadSha": "99970a88f1eb935740e1238c4f7bc9c55dee6a9a",
+  "generatedAt": "2026-11-26T02:29:15.118Z",
+  "sourceHeadSha": "abd908f8da23b4da6a5f82b4e0d3416b208cb8b1",
   "questions": [
     {
       "id": 1,
@@ -2173,6 +2173,24 @@
       "lastCommittedAt": "2026-06-18T15:08:11+08:00"
     },
     {
+      "id": 1352,
+      "title": "Product of the Last K Numbers",
+      "slug": "product-of-the-last-k-numbers",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/1352/rust/",
+          "revisionCount": 2,
+          "approachCount": 2,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-11-26T10:20:33+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-11-26T10:20:33+08:00",
+      "lastCommittedAt": "2026-11-26T10:20:33+08:00"
+    },
+    {
       "id": 1358,
       "title": "Number of Substrings Containing All Three Characters",
       "slug": "number-of-substrings-containing-all-three-characters",
@@ -3584,6 +3602,24 @@
       ],
       "firstCommittedAt": "2026-08-06T11:09:53+08:00",
       "lastCommittedAt": "2026-08-06T11:27:34+08:00"
+    },
+    {
+      "id": 3360,
+      "title": "Stone Removal Game",
+      "slug": "stone-removal-game",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3360/rust/",
+          "revisionCount": 2,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-11-26T10:28:29+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-11-26T10:25:13+08:00",
+      "lastCommittedAt": "2026-11-26T10:28:29+08:00"
     },
     {
       "id": 3364,

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 1352,
+    "title": "Product of the Last K Numbers",
+    "slug": "product-of-the-last-k-numbers"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/1352_product_of_the_last_k_numbers.rs",
+    "latestSha": "ed7fdccb4c5e575af6fbec4bffa6ae4aaae8223b",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 2,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-11-26T10:20:33+08:00",
+    "lastCommittedAt": "2026-11-26T10:20:33+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "15953eaa3a35614c09b0b9d6722bb646ddf825fe647d40ad4387f9cbc0f1cc37"
+  },
+  "approaches": [
+    {
+      "id": "direct_product",
+      "title": "Multiply the last k values directly",
+      "summary": "Store each number and multiply the requested suffix when queried. This computes each query from the stored values.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "68730171060a74b2683a33f6cc9327a63012c927",
+          "shortSha": "6873017",
+          "parentSha": "99970a88f1eb935740e1238c4f7bc9c55dee6a9a",
+          "authoredAt": "2026-11-23T14:02:30+08:00",
+          "committedAt": "2026-11-26T10:20:33+08:00",
+          "chronologicalIndex": 534,
+          "problemId": 1352,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1352_product_of_the_last_k_numbers.rs",
+          "sourceFilename": "1352_product_of_the_last_k_numbers.rs",
+          "code": "struct ProductOfNumbers {\n    numbers: Vec<u32>\n}\n\nimpl ProductOfNumbers {\n\n    fn new() -> Self {\n        Self {\n            numbers: Vec::new(),\n        }\n    }\n    \n    fn add(&mut self, num: i32) {\n        self.numbers.push(num as u32);\n    }\n    \n    fn get_product(&self, k: i32) -> i32 {\n        let n = self.numbers.len() - k as usize;\n        self.numbers[n..].iter().product::<u32>() as i32\n    }\n}\n",
+          "codeHash": "41e9c20e573b010db808367e1c269f5308432e5b2c980210fc4a9c9a75e127d2",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 1352",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "direct_product",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Stores numbers in a vector and computes a query by multiplying the last k entries.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "prefix_products",
+      "title": "Use prefix products, resetting at zero",
+      "summary": "Store cumulative products since the most recent zero. A query divides the latest prefix product by the prefix before the requested range, or returns zero when the range crosses a zero.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "ed7fdccb4c5e575af6fbec4bffa6ae4aaae8223b",
+          "shortSha": "ed7fdcc",
+          "parentSha": "68730171060a74b2683a33f6cc9327a63012c927",
+          "authoredAt": "2026-11-23T14:16:14+08:00",
+          "committedAt": "2026-11-26T10:20:33+08:00",
+          "chronologicalIndex": 535,
+          "problemId": 1352,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1352_product_of_the_last_k_numbers.rs",
+          "sourceFilename": "1352_product_of_the_last_k_numbers.rs",
+          "code": "struct ProductOfNumbers {\n    prefix_product: Vec<i32>\n}\n\nimpl ProductOfNumbers {\n\n    fn new() -> Self {\n        Self {\n            prefix_product: vec![1],\n        }\n    }\n    \n    fn add(&mut self, num: i32) {\n        if num == 0 {\n            self.prefix_product.clear();\n            self.prefix_product.push(1);\n            return;\n        }\n        let prod = self.prefix_product.last().unwrap() * num;\n        self.prefix_product.push(prod);\n    }\n    \n    fn get_product(&self, k: i32) -> i32 {\n        let k = k as usize;\n        if k >= self.prefix_product.len() {\n            return 0;\n        }\n        let last = self.prefix_product.last().unwrap();\n        let ex_idx = self.prefix_product.len() - k - 1 ;\n        let exclude = self.prefix_product[ex_idx];\n        last / exclude\n    }\n}\n",
+          "codeHash": "2e146046a3e38f3b0b1359072d54622d041ee71cf282c2925181c9922e96500a",
+          "markedWrong": false,
+          "commitComment": "prefixed",
+          "rawCommitSubject": "rust 1352: prefixed",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1352_product_of_the_last_k_numbers.rs b/rust/src/bin/1352_product_of_the_last_k_numbers.rs\nindex b17bc32..a009d5d 100644\n--- a/rust/src/bin/1352_product_of_the_last_k_numbers.rs\n+++ b/rust/src/bin/1352_product_of_the_last_k_numbers.rs\n@@ -1,21 +1,33 @@\n struct ProductOfNumbers {\n-    numbers: Vec<u32>\n+    prefix_product: Vec<i32>\n }\n \n impl ProductOfNumbers {\n \n     fn new() -> Self {\n         Self {\n-            numbers: Vec::new(),\n+            prefix_product: vec![1],\n         }\n     }\n     \n     fn add(&mut self, num: i32) {\n-        self.numbers.push(num as u32);\n+        if num == 0 {\n+            self.prefix_product.clear();\n+            self.prefix_product.push(1);\n+            return;\n+        }\n+        let prod = self.prefix_product.last().unwrap() * num;\n+        self.prefix_product.push(prod);\n     }\n     \n     fn get_product(&self, k: i32) -> i32 {\n-        let n = self.numbers.len() - k as usize;\n-        self.numbers[n..].iter().product::<u32>() as i32\n+        let k = k as usize;\n+        if k >= self.prefix_product.len() {\n+            return 0;\n+        }\n+        let last = self.prefix_product.last().unwrap();\n+        let ex_idx = self.prefix_product.len() - k - 1 ;\n+        let exclude = self.prefix_product[ex_idx];\n+        last / exclude\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 17,
+            "deletions": 5
+          },
+          "approachId": "prefix_products",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Replaces direct suffix multiplication with cumulative products and resets the prefix list when adding zero.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "68730171060a74b2683a33f6cc9327a63012c927",
+    "ed7fdccb4c5e575af6fbec4bffa6ae4aaae8223b"
+  ],
+  "warnings": []
+}
