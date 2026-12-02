@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 1202,
+    "title": "Smallest String With Swaps",
+    "slug": "smallest-string-with-swaps"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/1202_smallest_string_with_swaps.rs",
+    "latestSha": "2fd81e0cce0daf959821df2cba443c2097cd8cfc",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-02T15:08:02+08:00",
+    "lastCommittedAt": "2026-12-02T17:15:57+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "8bd888ea0f9ccbf017c136d3d863fd6528f8f2b35238c0a8e45a400e14511187"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Union-find components and sort characters",
+      "summary": "Use a disjoint-set union structure to group indices connected by allowed swaps, then sort the characters within each component and place them back in index order. Revision 2 keeps this strategy while making root-finding iterative and reusing the input string's byte buffer.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "829c57f1399924a3ba571112e0c6c52ce72d8411",
+          "shortSha": "829c57f",
+          "parentSha": "abd908f8da23b4da6a5f82b4e0d3416b208cb8b1",
+          "authoredAt": "2026-12-02T15:08:02+08:00",
+          "committedAt": "2026-12-02T15:08:02+08:00",
+          "chronologicalIndex": 538,
+          "problemId": 1202,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1202_smallest_string_with_swaps.rs",
+          "sourceFilename": "1202_smallest_string_with_swaps.rs",
+          "code": "use std::collections::HashMap;\n\nimpl Solution {\n    pub fn smallest_string_with_swaps(s: String, pairs: Vec<Vec<i32>>) -> String {\n        let mut dsu = (0..s.len()).collect();\n\n        fn find_root(dsu: &mut Vec<usize>, idx: usize) -> usize {\n            if dsu[idx] == idx {\n                return idx;\n            }\n            dsu[idx] = find_root(dsu, dsu[idx]);\n            dsu[idx]\n        }\n\n        for pair in pairs {\n            let a = pair[0] as usize;\n            let b = pair[1] as usize;\n            let root_a = find_root(&mut dsu, a);\n            let root_b = find_root(&mut dsu, b);\n            dsu[root_b] = root_a;\n        }\n\n        let mut index_map = HashMap::<usize, Vec<usize>>::new();\n        for i in 0..dsu.len() {\n            let root = find_root(&mut dsu, i);\n            index_map.entry(root).or_default().push(i);\n        }\n\n        let mut smallest_string = vec![0; s.len()];\n        let sb = s.as_bytes();\n        for (_, indexes) in index_map {\n            let mut group = indexes.iter().map(|&i| sb[i]).collect::<Vec<u8>>();\n            group.sort_unstable();\n            for (&idx, ch) in indexes.iter().zip(group) {\n                smallest_string[idx] = ch;\n            }\n        }\n\n        for (idx, ch) in smallest_string.iter_mut().enumerate() {\n            if *ch == 0 {\n                *ch = sb[idx];\n            }\n        }\n\n        unsafe { String::from_utf8_unchecked(smallest_string) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "29a16cdba7a886ef719987d4edef7b5234c01059654f7408b8653f99af776c65",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 1202",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Builds swap-connected components with recursive path-compressed union-find, then sorts and redistributes each component's characters.",
+          "warnings": []
+        },
+        {
+          "sha": "2fd81e0cce0daf959821df2cba443c2097cd8cfc",
+          "shortSha": "2fd81e0",
+          "parentSha": "829c57f1399924a3ba571112e0c6c52ce72d8411",
+          "authoredAt": "2026-12-02T17:15:57+08:00",
+          "committedAt": "2026-12-02T17:15:57+08:00",
+          "chronologicalIndex": 539,
+          "problemId": 1202,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1202_smallest_string_with_swaps.rs",
+          "sourceFilename": "1202_smallest_string_with_swaps.rs",
+          "code": "use std::collections::HashMap;\n\nimpl Solution {\n    pub fn smallest_string_with_swaps(s: String, pairs: Vec<Vec<i32>>) -> String {\n        let mut dsu = (0..s.len()).collect::<Vec<usize>>();\n\n        fn find_root(dsu: &mut [usize], mut idx: usize) -> usize {\n            while dsu[idx] != idx {\n                dsu[idx] = dsu[dsu[idx]];\n                idx = dsu[idx];\n            }\n            idx\n        }\n\n        for pair in pairs {\n            let a = pair[0] as usize;\n            let b = pair[1] as usize;\n            let root_a = find_root(&mut dsu, a);\n            let root_b = find_root(&mut dsu, b);\n            dsu[root_b] = root_a;\n        }\n\n        let mut index_map = HashMap::<usize, Vec<usize>>::new();\n        for i in 0..dsu.len() {\n            let root = find_root(&mut dsu, i);\n            index_map.entry(root).or_default().push(i);\n        }\n\n        let mut sb = s.into_bytes();\n        for (_, indexes) in index_map {\n            if indexes.len() == 1 {\n                continue;\n            }\n            let mut group = indexes.iter().map(|&i| sb[i]).collect::<Vec<u8>>();\n            group.sort_unstable();\n            for (&idx, ch) in indexes.iter().zip(group) {\n                sb[idx] = ch;\n            }\n        }\n        unsafe { String::from_utf8_unchecked(sb) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "e8fe0825805212d8485e6a6e97c1fa22fcfbca687beb1cd3b18ef6564008e3bf",
+          "markedWrong": false,
+          "commitComment": "non-recursive find_root and reuse input string",
+          "rawCommitSubject": "rust 1202: non-recursive find_root and reuse input string",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1202_smallest_string_with_swaps.rs b/rust/src/bin/1202_smallest_string_with_swaps.rs\nindex e344cb2..e57429c 100644\n--- a/rust/src/bin/1202_smallest_string_with_swaps.rs\n+++ b/rust/src/bin/1202_smallest_string_with_swaps.rs\n@@ -2,14 +2,14 @@ use std::collections::HashMap;\n \n impl Solution {\n     pub fn smallest_string_with_swaps(s: String, pairs: Vec<Vec<i32>>) -> String {\n-        let mut dsu = (0..s.len()).collect();\n+        let mut dsu = (0..s.len()).collect::<Vec<usize>>();\n \n-        fn find_root(dsu: &mut Vec<usize>, idx: usize) -> usize {\n-            if dsu[idx] == idx {\n-                return idx;\n+        fn find_root(dsu: &mut [usize], mut idx: usize) -> usize {\n+            while dsu[idx] != idx {\n+                dsu[idx] = dsu[dsu[idx]];\n+                idx = dsu[idx];\n             }\n-            dsu[idx] = find_root(dsu, dsu[idx]);\n-            dsu[idx]\n+            idx\n         }\n \n         for pair in pairs {\n@@ -26,23 +26,18 @@ impl Solution {\n             index_map.entry(root).or_default().push(i);\n         }\n \n-        let mut smallest_string = vec![0; s.len()];\n-        let sb = s.as_bytes();\n+        let mut sb = s.into_bytes();\n         for (_, indexes) in index_map {\n+            if indexes.len() == 1 {\n+                continue;\n+            }\n             let mut group = indexes.iter().map(|&i| sb[i]).collect::<Vec<u8>>();\n             group.sort_unstable();\n             for (&idx, ch) in indexes.iter().zip(group) {\n-                smallest_string[idx] = ch;\n+                sb[idx] = ch;\n             }\n         }\n-\n-        for (idx, ch) in smallest_string.iter_mut().enumerate() {\n-            if *ch == 0 {\n-                *ch = sb[idx];\n-            }\n-        }\n-\n-        unsafe { String::from_utf8_unchecked(smallest_string) }\n+        unsafe { String::from_utf8_unchecked(sb) }\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 12,
+            "deletions": 17
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Retains the component-based strategy, using iterative path compression and modifying the input string's byte buffer directly.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "829c57f1399924a3ba571112e0c6c52ce72d8411",
+    "2fd81e0cce0daf959821df2cba443c2097cd8cfc"
+  ],
+  "warnings": []
+}
