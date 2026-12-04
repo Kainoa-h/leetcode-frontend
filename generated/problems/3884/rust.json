@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3884,
+    "title": "First Matching Character From Both Ends",
+    "slug": "first-matching-character-from-both-ends"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3884_first matching_character_from_both_ends.rs",
+    "latestSha": "ee3b554382800605b4a4c2ecb3dec4f052a5e96e",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-04T09:48:01+08:00",
+    "lastCommittedAt": "2026-12-04T09:48:01+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "253477c0d31ec23f438845264125d591cbef5c2cb896fe47b42e941b6c10eef5"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Compare characters from both ends",
+      "summary": "Zip the string’s forward and reversed iterators, then return the first index where the paired values match, or -1 if none do.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "a9cc7413f3744bcda67486a7c9d1fec5300991ba",
+          "shortSha": "a9cc741",
+          "parentSha": "2fd81e0cce0daf959821df2cba443c2097cd8cfc",
+          "authoredAt": "2026-12-04T09:46:25+08:00",
+          "committedAt": "2026-12-04T09:48:01+08:00",
+          "chronologicalIndex": 540,
+          "problemId": 3884,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3884_first matching_character_from_both_ends.rs",
+          "sourceFilename": "3884_first matching_character_from_both_ends.rs",
+          "code": "impl Solution {\n    pub fn first_matching_index(s: String) -> i32 {\n        s.chars()\n            .enumerate()\n            .zip(s.chars().rev())\n            .find(|((_, l), r)| l == r)\n            .map(|((idx, _), _)| idx as i32)\n            .unwrap_or(-1)\n    }\n}\n",
+          "codeHash": "7efb97f80aff9bfc614028dd451e4f47bdc8ad81a989e6630ff53f9035960f4f",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 3884",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Enumerates forward characters, pairs them with reversed characters, and finds the first match.",
+          "warnings": []
+        },
+        {
+          "sha": "ee3b554382800605b4a4c2ecb3dec4f052a5e96e",
+          "shortSha": "ee3b554",
+          "parentSha": "a9cc7413f3744bcda67486a7c9d1fec5300991ba",
+          "authoredAt": "2026-12-04T09:47:56+08:00",
+          "committedAt": "2026-12-04T09:48:01+08:00",
+          "chronologicalIndex": 541,
+          "problemId": 3884,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3884_first matching_character_from_both_ends.rs",
+          "sourceFilename": "3884_first matching_character_from_both_ends.rs",
+          "code": "impl Solution {\n    pub fn first_matching_index(s: String) -> i32 {\n        s.bytes()\n            .zip(s.bytes().rev())\n            .position(|(l, r)| l == r)\n            .map_or(-1, |i| i as i32)\n    }\n}\n",
+          "codeHash": "5eca85a819b1f5caf6ec3f4f3d014afdef0eccfb7f32dd00fe264553b266c73d",
+          "markedWrong": false,
+          "commitComment": "simplified",
+          "rawCommitSubject": "rust 3884: simplified",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3884_first matching_character_from_both_ends.rs b/rust/src/bin/3884_first matching_character_from_both_ends.rs\nindex 31e4862..a849c13 100644\n--- a/rust/src/bin/3884_first matching_character_from_both_ends.rs\t\n+++ b/rust/src/bin/3884_first matching_character_from_both_ends.rs\t\n@@ -1,10 +1,8 @@\n impl Solution {\n     pub fn first_matching_index(s: String) -> i32 {\n-        s.chars()\n-            .enumerate()\n-            .zip(s.chars().rev())\n-            .find(|((_, l), r)| l == r)\n-            .map(|((idx, _), _)| idx as i32)\n-            .unwrap_or(-1)\n+        s.bytes()\n+            .zip(s.bytes().rev())\n+            .position(|(l, r)| l == r)\n+            .map_or(-1, |i| i as i32)\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 4,
+            "deletions": 6
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Simplifies the comparison using zipped byte iterators and `position` to obtain the first matching index.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "a9cc7413f3744bcda67486a7c9d1fec5300991ba",
+    "ee3b554382800605b4a4c2ecb3dec4f052a5e96e"
+  ],
+  "warnings": []
+}
