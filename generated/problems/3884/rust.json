@@ -13,27 +13,27 @@
   "source": {
     "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
     "latestPath": "rust/src/bin/3884_first matching_character_from_both_ends.rs",
-    "latestSha": "ee3b554382800605b4a4c2ecb3dec4f052a5e96e",
+    "latestSha": "fb142bf8a661db459f8a978090f6ae31d778370e",
     "deleted": false
   },
   "statistics": {
-    "revisionCount": 2,
+    "revisionCount": 3,
     "approachCount": 1,
     "incorrectRevisionCount": 0,
     "firstCommittedAt": "2026-12-04T09:48:01+08:00",
-    "lastCommittedAt": "2026-12-04T09:48:01+08:00"
+    "lastCommittedAt": "2026-12-04T09:49:27+08:00"
   },
   "analysis": {
     "status": "llm",
     "model": "openai/gpt-6-luna",
     "promptVersion": "7",
-    "inputHash": "253477c0d31ec23f438845264125d591cbef5c2cb896fe47b42e941b6c10eef5"
+    "inputHash": "d6e59f769c1165687073eaf84ed90c3c95884dff41d2fe7448d5fea2e3c2a44f"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Compare characters from both ends",
-      "summary": "Zip the string’s forward and reversed iterators, then return the first index where the paired values match, or -1 if none do.",
+      "title": "Compare paired characters from both ends",
+      "summary": "Zip the sequence from left to right with its reverse and return the first matching pair’s left-side index, or -1 if none match. Later revisions use bytes and limit comparisons to the first half.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Enumerates forward characters, pairs them with reversed characters, and finds the first match.",
+          "shortChangeSummary": "Enumerate characters from the left, zip them with characters from the reverse, and return the first matching index.",
           "warnings": []
         },
         {
@@ -84,7 +84,34 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies the comparison using zipped byte iterators and `position` to obtain the first matching index.",
+          "shortChangeSummary": "Simplify the pairing with byte iterators and `position` to find the first match.",
+          "warnings": []
+        },
+        {
+          "sha": "fb142bf8a661db459f8a978090f6ae31d778370e",
+          "shortSha": "fb142bf",
+          "parentSha": "ee3b554382800605b4a4c2ecb3dec4f052a5e96e",
+          "authoredAt": "2026-12-04T09:49:27+08:00",
+          "committedAt": "2026-12-04T09:49:27+08:00",
+          "chronologicalIndex": 542,
+          "problemId": 3884,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3884_first matching_character_from_both_ends.rs",
+          "sourceFilename": "3884_first matching_character_from_both_ends.rs",
+          "code": "impl Solution {\n    pub fn first_matching_index(s: String) -> i32 {\n        s.bytes().take(s.len().div_ceil(2))\n            .zip(s.bytes().rev())\n            .position(|(l, r)| l == r)\n            .map_or(-1, |i| i as i32)\n    }\n}\n",
+          "codeHash": "0dc45ff3d005b09952eb639ab2f78951ca1e0788339ed91e86b464f375edf40a",
+          "markedWrong": false,
+          "commitComment": "terminate earlier for even strings",
+          "rawCommitSubject": "rust 3884: terminate earlier for even strings",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3884_first matching_character_from_both_ends.rs b/rust/src/bin/3884_first matching_character_from_both_ends.rs\nindex a849c13..f8b7c6c 100644\n--- a/rust/src/bin/3884_first matching_character_from_both_ends.rs\t\n+++ b/rust/src/bin/3884_first matching_character_from_both_ends.rs\t\n@@ -1,6 +1,6 @@\n impl Solution {\n     pub fn first_matching_index(s: String) -> i32 {\n-        s.bytes()\n+        s.bytes().take(s.len().div_ceil(2))\n             .zip(s.bytes().rev())\n             .position(|(l, r)| l == r)\n             .map_or(-1, |i| i as i32)\n",
+          "changedLineCounts": {
+            "additions": 1,
+            "deletions": 1
+          },
+          "approachId": "1",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Limit left-side iteration to the first half of the string, avoiding unnecessary comparisons.",
           "warnings": []
         }
       ]
@@ -92,7 +119,8 @@
   ],
   "chronologicalRevisionShas": [
     "a9cc7413f3744bcda67486a7c9d1fec5300991ba",
-    "ee3b554382800605b4a4c2ecb3dec4f052a5e96e"
+    "ee3b554382800605b4a4c2ecb3dec4f052a5e96e",
+    "fb142bf8a661db459f8a978090f6ae31d778370e"
   ],
   "warnings": []
 }
