@@ -13,27 +13,27 @@
   "source": {
     "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
     "latestPath": "rust/src/bin/3561_resulting_string_after_adjacent_removals.rs",
-    "latestSha": "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
+    "latestSha": "e0eaae36d76a1eed98baeb7264fffbfc6ebb04bc",
     "deleted": false
   },
   "statistics": {
-    "revisionCount": 1,
-    "approachCount": 1,
+    "revisionCount": 3,
+    "approachCount": 2,
     "incorrectRevisionCount": 0,
     "firstCommittedAt": "2026-12-05T15:39:31+08:00",
-    "lastCommittedAt": "2026-12-05T15:39:31+08:00"
+    "lastCommittedAt": "2026-12-05T15:52:59+08:00"
   },
   "analysis": {
-    "status": "fallback",
-    "model": null,
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
-    "inputHash": "96778516542a8dc2156116b89a278f90bfcb6dea671825f155192edf42fef6a5"
+    "inputHash": "b76cdd5194d7cfe6361b89fac8d6c6dac9c37a60fb5dcf683781613b94a13902"
   },
   "approaches": [
     {
-      "id": "chronological",
-      "title": "Solution history",
-      "summary": "Revisions in chronological order.",
+      "id": "1",
+      "title": "Auxiliary stack reduction",
+      "summary": "Scan the input bytes and use a separate stack to cancel adjacent removable pairs. Revision 2 reuses the input allocation for the final result, but retains the separate stack strategy.",
       "order": 0,
       "revisions": [
         {
@@ -55,16 +55,80 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "chronological",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Updates the solution.",
+          "shortChangeSummary": "Build the reduced string in a separate byte stack, then return it.",
+          "warnings": []
+        },
+        {
+          "sha": "8ae2e2865233cb9ded7e573ba56403c8c6be84be",
+          "shortSha": "8ae2e28",
+          "parentSha": "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
+          "authoredAt": "2026-12-05T15:47:23+08:00",
+          "committedAt": "2026-12-05T15:47:23+08:00",
+          "chronologicalIndex": 544,
+          "problemId": 3561,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3561_resulting_string_after_adjacent_removals.rs",
+          "sourceFilename": "3561_resulting_string_after_adjacent_removals.rs",
+          "code": "impl Solution {\n    pub fn resulting_string(s: String) -> String {\n        let bytes = s.as_bytes();\n        let mut stack = Vec::<u8>::with_capacity(bytes.len());\n\n        for &b in bytes {\n            if let Some(&last) = stack.last() {\n                let diff = last.abs_diff(b);\n                if diff == 1 || diff == 25 {\n                    stack.pop();\n                    continue;\n                }\n            }\n            stack.push(b);\n        }\n\n        let mut buffer = s.into_bytes();\n        buffer.truncate(stack.len());\n        for (new, old) in stack.into_iter().zip(buffer.iter_mut()) {\n            *old = new;\n        }\n        unsafe { String::from_utf8_unchecked(buffer) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "c7cb5c4be66b95dc44d124cf17aab2871b5f8dbad108165f223c2874175b74fa",
+          "markedWrong": false,
+          "commitComment": "reuse input string buffer for output",
+          "rawCommitSubject": "rust 3561: reuse input string buffer for output",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs b/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\nindex 3b55fca..53cf302 100644\n--- a/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\n+++ b/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\n@@ -1,7 +1,7 @@\n impl Solution {\n     pub fn resulting_string(s: String) -> String {\n         let bytes = s.as_bytes();\n-        let mut stack = Vec::<u8>::new();\n+        let mut stack = Vec::<u8>::with_capacity(bytes.len());\n \n         for &b in bytes {\n             if let Some(&last) = stack.last() {\n@@ -14,7 +14,12 @@ impl Solution {\n             stack.push(b);\n         }\n \n-        unsafe { String::from_utf8_unchecked(stack) }\n+        let mut buffer = s.into_bytes();\n+        buffer.truncate(stack.len());\n+        for (new, old) in stack.into_iter().zip(buffer.iter_mut()) {\n+            *old = new;\n+        }\n+        unsafe { String::from_utf8_unchecked(buffer) }\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 7,
+            "deletions": 2
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Reserve stack capacity and copy the reduced bytes into the input string’s buffer for the result.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "In-place read/write reduction",
+      "summary": "Use the input byte buffer itself as the stack, tracking the reduced prefix with a write index while scanning forward. This avoids a separate stack allocation.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "e0eaae36d76a1eed98baeb7264fffbfc6ebb04bc",
+          "shortSha": "e0eaae3",
+          "parentSha": "8ae2e2865233cb9ded7e573ba56403c8c6be84be",
+          "authoredAt": "2026-12-05T15:51:15+08:00",
+          "committedAt": "2026-12-05T15:52:59+08:00",
+          "chronologicalIndex": 545,
+          "problemId": 3561,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3561_resulting_string_after_adjacent_removals.rs",
+          "sourceFilename": "3561_resulting_string_after_adjacent_removals.rs",
+          "code": "impl Solution {\n    pub fn resulting_string(s: String) -> String {\n        let mut buffer = s.into_bytes();\n        let mut write = 0;\n\n        for read in 0..buffer.len() {\n            if write > 0 {\n                let diff = buffer[write - 1].abs_diff(buffer[read]);\n                if diff == 1 || diff == 25 {\n                    write -= 1;\n                    continue;\n                }\n            }\n            buffer[write] = buffer[read];\n            write += 1;\n        }\n        buffer.truncate(write);\n        unsafe { String::from_utf8_unchecked(buffer) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "22ffc64551c2c4eeefa15eab037b0e00d9a8c09f5ed5042282195b8e0881fe0d",
+          "markedWrong": false,
+          "commitComment": "reuse the input string buffer as both stack and output",
+          "rawCommitSubject": "rust 3561: reuse the input string buffer as both stack and output",
+          "commitBody": "0 heap allocations",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs b/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\nindex 53cf302..a334a66 100644\n--- a/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\n+++ b/rust/src/bin/3561_resulting_string_after_adjacent_removals.rs\n@@ -1,24 +1,20 @@\n impl Solution {\n     pub fn resulting_string(s: String) -> String {\n-        let bytes = s.as_bytes();\n-        let mut stack = Vec::<u8>::with_capacity(bytes.len());\n+        let mut buffer = s.into_bytes();\n+        let mut write = 0;\n \n-        for &b in bytes {\n-            if let Some(&last) = stack.last() {\n-                let diff = last.abs_diff(b);\n+        for read in 0..buffer.len() {\n+            if write > 0 {\n+                let diff = buffer[write - 1].abs_diff(buffer[read]);\n                 if diff == 1 || diff == 25 {\n-                    stack.pop();\n+                    write -= 1;\n                     continue;\n                 }\n             }\n-            stack.push(b);\n-        }\n-\n-        let mut buffer = s.into_bytes();\n-        buffer.truncate(stack.len());\n-        for (new, old) in stack.into_iter().zip(buffer.iter_mut()) {\n-            *old = new;\n+            buffer[write] = buffer[read];\n+            write += 1;\n         }\n+        buffer.truncate(write);\n         unsafe { String::from_utf8_unchecked(buffer) }\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 9,
+            "deletions": 13
+          },
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Replace the separate stack with an in-place read/write pass over the input buffer, then truncate to the reduced length.",
           "warnings": []
         }
       ]
     }
   ],
   "chronologicalRevisionShas": [
-    "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5"
+    "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
+    "8ae2e2865233cb9ded7e573ba56403c8c6be84be",
+    "e0eaae36d76a1eed98baeb7264fffbfc6ebb04bc"
   ],
   "warnings": []
 }
