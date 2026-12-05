@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T01:50:03.724Z",
-  "sourceHeadSha": "fb142bf8a661db459f8a978090f6ae31d778370e",
+  "generatedAt": "2026-12-05T07:40:15.882Z",
+  "sourceHeadSha": "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
   "questions": [
     {
       "id": 1,
@@ -3908,6 +3908,24 @@
       ],
       "firstCommittedAt": "2026-06-11T18:26:28+08:00",
       "lastCommittedAt": "2026-06-11T20:03:19+08:00"
+    },
+    {
+      "id": 3561,
+      "title": "Resulting String After Adjacent Removals",
+      "slug": "resulting-string-after-adjacent-removals",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3561/rust/",
+          "revisionCount": 1,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-05T15:39:31+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-05T15:39:31+08:00",
+      "lastCommittedAt": "2026-12-05T15:39:31+08:00"
     },
     {
       "id": 3568,

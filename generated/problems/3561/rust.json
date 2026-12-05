@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3561,
+    "title": "Resulting String After Adjacent Removals",
+    "slug": "resulting-string-after-adjacent-removals"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3561_resulting_string_after_adjacent_removals.rs",
+    "latestSha": "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 1,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-05T15:39:31+08:00",
+    "lastCommittedAt": "2026-12-05T15:39:31+08:00"
+  },
+  "analysis": {
+    "status": "fallback",
+    "model": null,
+    "promptVersion": "7",
+    "inputHash": "96778516542a8dc2156116b89a278f90bfcb6dea671825f155192edf42fef6a5"
+  },
+  "approaches": [
+    {
+      "id": "chronological",
+      "title": "Solution history",
+      "summary": "Revisions in chronological order.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5",
+          "shortSha": "6bb6af6",
+          "parentSha": "fb142bf8a661db459f8a978090f6ae31d778370e",
+          "authoredAt": "2026-12-05T15:39:21+08:00",
+          "committedAt": "2026-12-05T15:39:31+08:00",
+          "chronologicalIndex": 543,
+          "problemId": 3561,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3561_resulting_string_after_adjacent_removals.rs",
+          "sourceFilename": "3561_resulting_string_after_adjacent_removals.rs",
+          "code": "impl Solution {\n    pub fn resulting_string(s: String) -> String {\n        let bytes = s.as_bytes();\n        let mut stack = Vec::<u8>::new();\n\n        for &b in bytes {\n            if let Some(&last) = stack.last() {\n                let diff = last.abs_diff(b);\n                if diff == 1 || diff == 25 {\n                    stack.pop();\n                    continue;\n                }\n            }\n            stack.push(b);\n        }\n\n        unsafe { String::from_utf8_unchecked(stack) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "3be23ad3d4e4d859ed8352387d2df260b67b2f27c4bf13ca9e763f163bd027d5",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 3561",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "chronological",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Updates the solution.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "6bb6af693795b8b9b6c518ddc1b15f9cf0fd2ce5"
+  ],
+  "warnings": []
+}
