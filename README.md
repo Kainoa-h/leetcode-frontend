@@ -1,6 +1,17 @@
 # LeetCode Solution History
 
-A fully static Astro site that reconstructs every meaningful committed version of each `(problem ID, language)` solution in [the source repository](https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB). Revisions retain real chronology while OpenRouter optionally groups them into a separate narrative of algorithmic approaches.
+A fully static Astro site that reconstructs every meaningful committed version of each `(problem ID, language)` solution in [the source repository](https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB). Revisions retain real chronology while a model from OpenRouter groups them into a separate narratives of algorithmic approaches.
+
+Check it out: [leet.kainoaho.com](https://leet.kainoaho.com)
+
+## Main page
+
+![](./images/main_page.png)
+
+## Solution page
+
+![](./images/solution_page.png)
+
 
 ## Architecture
 
