@@ -13,27 +13,27 @@
   "source": {
     "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
     "latestPath": "rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs",
-    "latestSha": "a3b004df0071bc661e7bc78ce75e2794a339958f",
+    "latestSha": "7b9acd3f15104e7fbbbcf28953dc4a78e8409d40",
     "deleted": false
   },
   "statistics": {
-    "revisionCount": 2,
-    "approachCount": 1,
+    "revisionCount": 3,
+    "approachCount": 2,
     "incorrectRevisionCount": 1,
     "firstCommittedAt": "2026-12-07T09:20:38+08:00",
-    "lastCommittedAt": "2026-12-07T09:23:19+08:00"
+    "lastCommittedAt": "2026-12-07T16:11:24+08:00"
   },
   "analysis": {
     "status": "llm",
     "model": "openai/gpt-6-luna",
     "promptVersion": "7",
-    "inputHash": "701e94d81e6515ed44ad7666e1312abc50446148a115d94cf1880c093a007ebf"
+    "inputHash": "0034af7f9d4d5ccb709c81b120b628101c8b65b032354c4a6ce097ca7c42564e"
   },
   "approaches": [
     {
-      "id": "greedy-center-first",
-      "title": "Greedy: place buckets between adjacent hamsters",
-      "summary": "First place a bucket in an empty cell between two hamsters, then count buckets for remaining unfed hamsters. Revision 1 is marked wrong; revision 2 updates the state to avoid counting those hamsters again.",
+      "id": "1",
+      "title": "Two-phase, middle-first greedy",
+      "summary": "First place buckets between adjacent hamsters where possible, then count buckets needed for remaining hamsters. The initial version is marked wrong because it does not mark hamsters fed by a shared bucket; the revision adds those markers.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "greedy-center-first",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Places buckets between adjacent hamsters, then counts buckets for remaining hamsters without marking the already-fed hamsters. Marked wrong.",
+          "shortChangeSummary": "Uses a two-phase greedy strategy, but does not mark hamsters fed by a shared middle bucket. Marked wrong.",
           "warnings": []
         },
         {
@@ -82,9 +82,44 @@
             "additions": 2,
             "deletions": 0
           },
-          "approachId": "greedy-center-first",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Marks the two hamsters fed by each central bucket, preventing them from being counted again.",
+          "shortChangeSummary": "Marks both hamsters beside each shared bucket as already fed, avoiding extra bucket counts.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Single-pass, right-first greedy",
+      "summary": "Scans hamsters once, preferring a bucket to the right and marking a hamster there as already fed; otherwise it uses an available bucket to the left or reports impossibility.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "7b9acd3f15104e7fbbbcf28953dc4a78e8409d40",
+          "shortSha": "7b9acd3",
+          "parentSha": "a3b004df0071bc661e7bc78ce75e2794a339958f",
+          "authoredAt": "2026-12-07T16:10:00+08:00",
+          "committedAt": "2026-12-07T16:11:24+08:00",
+          "chronologicalIndex": 548,
+          "problemId": 2086,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs",
+          "sourceFilename": "2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs",
+          "code": "impl Solution {\n    pub fn minimum_buckets(hamsters: String) -> i32 {\n        let mut bytes = hamsters.into_bytes();\n        let len = bytes.len();\n        let mut food = 0;\n        for idx in 0..bytes.len() {\n            if bytes[idx] != b'H' {\n                continue;\n            }\n\n            if idx + 1 < len && bytes[idx + 1] == b'.' {\n                if idx + 2 < len && bytes[idx + 2] == b'H' {\n                    bytes[idx + 2] = b'E';\n                }\n            } else if idx == 0 || bytes[idx - 1] != b'.' {\n                return -1;\n            }\n            food += 1;\n        }\n        food\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "c7ccd7c108372f657423cee22f0a09764ca75f9f97ce322c769f9f10b3716035",
+          "markedWrong": false,
+          "commitComment": "simplifed",
+          "rawCommitSubject": "rust 2086: simplifed",
+          "commitBody": "- single iteration\n- greedy assign to right always maximises most hamsters fed",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs b/rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs\nindex b5ee4ce..adb6fe7 100644\n--- a/rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs\n+++ b/rust/src/bin/2086_minimum_number_of_food_buckets_to_feed_the_hamsters.rs\n@@ -1,38 +1,22 @@\n impl Solution {\n     pub fn minimum_buckets(hamsters: String) -> i32 {\n-        if hamsters == \"H\" {\n-            return -1;\n-        }\n-        if hamsters == \".\" {\n-            return 0;\n-        }\n         let mut bytes = hamsters.into_bytes();\n-        if (bytes[0] == b'H' && bytes[1] == b'H')\n-            || (bytes[bytes.len() - 2] == b'H' && bytes[bytes.len() - 1] == b'H')\n-            || bytes\n-                .windows(3)\n-                .any(|w| w[0] == b'H' && w[0] == w[1] && w[1] == w[2])\n-        {\n-            return -1;\n-        }\n-\n+        let len = bytes.len();\n         let mut food = 0;\n-        for idx in 1..bytes.len() - 1 {\n-            if bytes[idx] == b'.' && bytes[idx - 1] == b'H' && bytes[idx + 1] == b'H' {\n-                bytes[idx] = b'F';\n-                bytes[idx+1] = b'E';\n-                bytes[idx-1] = b'E';\n-                food += 1;\n+        for idx in 0..bytes.len() {\n+            if bytes[idx] != b'H' {\n+                continue;\n             }\n-        }\n-        food += i32::from(bytes[0] == b'H' && bytes[1] == b'.');\n-        food += i32::from(bytes[bytes.len() - 1] == b'H' && bytes[bytes.len() - 2] == b'.');\n-        for idx in 1..bytes.len() - 1 {\n-            if bytes[idx] == b'H' && bytes[idx - 1] != b'F' && bytes[idx + 1] != b'F' {\n-                food += 1;\n+\n+            if idx + 1 < len && bytes[idx + 1] == b'.' {\n+                if idx + 2 < len && bytes[idx + 2] == b'H' {\n+                    bytes[idx + 2] = b'E';\n+                }\n+            } else if idx == 0 || bytes[idx - 1] != b'.' {\n+                return -1;\n             }\n+            food += 1;\n         }\n-\n         food\n     }\n }\n",
+          "changedLineCounts": {
+            "additions": 12,
+            "deletions": 28
+          },
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Replaces the two-phase method with a single left-to-right greedy scan that favors feeding a hamster to the right.",
           "warnings": []
         }
       ]
@@ -92,7 +127,8 @@
   ],
   "chronologicalRevisionShas": [
     "20fee708fff93d7468f8cafee8ae00f3c4e119d3",
-    "a3b004df0071bc661e7bc78ce75e2794a339958f"
+    "a3b004df0071bc661e7bc78ce75e2794a339958f",
+    "7b9acd3f15104e7fbbbcf28953dc4a78e8409d40"
   ],
   "warnings": []
 }
