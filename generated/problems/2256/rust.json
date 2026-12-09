@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 2256,
+    "title": "Minimum Average Difference",
+    "slug": "minimum-average-difference"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/2256_minimum_average_difference.rs",
+    "latestSha": "4308972d032264600c99ed6ddf77e16b39c56def",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 3,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-08T14:07:25+08:00",
+    "lastCommittedAt": "2026-12-08T14:25:12+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "56e2ed8337815ec82109df7fdf55e42aa919d177b1d56cde4e088a06fbd0bc9e"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Single-pass prefix and suffix sums",
+      "summary": "Maintain running sums on each side of every index, compute their integer averages, and track the index with the smallest absolute difference. All revisions use this same linear-scan strategy.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "a014c34b196ba5a71fd99e289b9f175f376e6539",
+          "shortSha": "a014c34",
+          "parentSha": "7b9acd3f15104e7fbbbcf28953dc4a78e8409d40",
+          "authoredAt": "2026-12-08T14:07:25+08:00",
+          "committedAt": "2026-12-08T14:07:25+08:00",
+          "chronologicalIndex": 549,
+          "problemId": 2256,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2256_minimum_average_difference.rs",
+          "sourceFilename": "2256_minimum_average_difference.rs",
+          "code": "impl Solution {\n    pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {\n        let len = nums.len();\n        let mut left_sum = 0_usize;\n        let mut right_sum = nums.iter().map(|&x| x as usize).sum();\n        let mut min_diff = (left_sum.abs_diff(right_sum), usize::MAX);\n        for (idx, &left) in nums.iter().enumerate() {\n            left_sum += left as usize;\n            right_sum -= left as usize;\n            let left_avg = left_sum / (idx + 1);\n            let right_avg = right_sum.checked_div(len - idx - 1).unwrap_or_default();\n            let diff = (left_avg.abs_diff(right_avg), idx);\n            if diff < min_diff {\n                min_diff = diff;\n            }\n        }\n\n        min_diff.1 as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "a790768165aff543fdb661d26b5b8ccdec94a41b42859842b061c2aec231fd69",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 2256",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Initialize the right sum with the full array and scan every index, updating both sums and the best difference.",
+          "warnings": []
+        },
+        {
+          "sha": "26a6d727eb184883dea7da4229214d111574e3f8",
+          "shortSha": "26a6d72",
+          "parentSha": "a014c34b196ba5a71fd99e289b9f175f376e6539",
+          "authoredAt": "2026-12-08T14:17:26+08:00",
+          "committedAt": "2026-12-08T14:17:26+08:00",
+          "chronologicalIndex": 550,
+          "problemId": 2256,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2256_minimum_average_difference.rs",
+          "sourceFilename": "2256_minimum_average_difference.rs",
+          "code": "impl Solution {\n    pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {\n        let len = nums.len();\n        let mut left_sum = nums[0] as usize;\n        let mut right_sum = nums.iter().skip(1).map(|&x| x as usize).sum::<usize>();\n        let mut min_diff = (\n            left_sum.abs_diff(right_sum.checked_div(len - 1).unwrap_or_default()),\n            0,\n        );\n        for (idx, &left) in nums.iter().enumerate().skip(1) {\n            left_sum += left as usize;\n            right_sum -= left as usize;\n            let left_avg = left_sum / (idx + 1);\n            let right_avg = right_sum.checked_div(len - idx - 1).unwrap_or_default();\n            let diff = (left_avg.abs_diff(right_avg), idx);\n            if diff.0 < min_diff.0 {\n                min_diff = diff;\n            }\n        }\n\n        min_diff.1 as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "784c2e2c0fe33598d2dd30de13139a250879cfa783a705a051436f49cc4b5fea",
+          "markedWrong": false,
+          "commitComment": "remove unnecessary index comparison",
+          "rawCommitSubject": "rust 2256: remove unnecessary index comparison",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/2256_minimum_average_difference.rs b/rust/src/bin/2256_minimum_average_difference.rs\nindex cac1b16..a2448a4 100644\n--- a/rust/src/bin/2256_minimum_average_difference.rs\n+++ b/rust/src/bin/2256_minimum_average_difference.rs\n@@ -1,16 +1,19 @@\n impl Solution {\n     pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {\n         let len = nums.len();\n-        let mut left_sum = 0_usize;\n-        let mut right_sum = nums.iter().map(|&x| x as usize).sum();\n-        let mut min_diff = (left_sum.abs_diff(right_sum), usize::MAX);\n-        for (idx, &left) in nums.iter().enumerate() {\n+        let mut left_sum = nums[0] as usize;\n+        let mut right_sum = nums.iter().skip(1).map(|&x| x as usize).sum::<usize>();\n+        let mut min_diff = (\n+            left_sum.abs_diff(right_sum.checked_div(len - 1).unwrap_or_default()),\n+            0,\n+        );\n+        for (idx, &left) in nums.iter().enumerate().skip(1) {\n             left_sum += left as usize;\n             right_sum -= left as usize;\n             let left_avg = left_sum / (idx + 1);\n             let right_avg = right_sum.checked_div(len - idx - 1).unwrap_or_default();\n             let diff = (left_avg.abs_diff(right_avg), idx);\n-            if diff < min_diff {\n+            if diff.0 < min_diff.0 {\n                 min_diff = diff;\n             }\n         }\n",
+          "changedLineCounts": {
+            "additions": 8,
+            "deletions": 5
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Initialize the sums and best candidate at index 0, then scan from index 1; compare only differences when selecting a better index.",
+          "warnings": []
+        },
+        {
+          "sha": "4308972d032264600c99ed6ddf77e16b39c56def",
+          "shortSha": "4308972",
+          "parentSha": "26a6d727eb184883dea7da4229214d111574e3f8",
+          "authoredAt": "2026-12-08T14:25:12+08:00",
+          "committedAt": "2026-12-08T14:25:12+08:00",
+          "chronologicalIndex": 551,
+          "problemId": 2256,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2256_minimum_average_difference.rs",
+          "sourceFilename": "2256_minimum_average_difference.rs",
+          "code": "impl Solution {\n    pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {\n        let len = nums.len();\n        let mut left_sum = 0;\n        let mut right_sum = nums.iter().map(|&x| x as u64).sum::<u64>();\n        let (mut min_diff, mut min_idx) = (u64::MAX, 0);\n        for (idx, &left) in nums.iter().enumerate() {\n            left_sum += left as u64;\n            right_sum -= left as u64;\n            let left_avg = left_sum / (idx + 1) as u64;\n            let right_avg = right_sum\n                .checked_div((len - idx - 1) as u64)\n                .unwrap_or_default();\n            let diff = left_avg.abs_diff(right_avg);\n            if diff < min_diff {\n                (min_diff, min_idx) = (diff, idx);\n            }\n        }\n\n        min_idx as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "23867f1d3f585f1cba95a9adf9e4f0b033545854952a55255dc0cd18bf36d4a6",
+          "markedWrong": false,
+          "commitComment": "more idiomatic",
+          "rawCommitSubject": "rust 2256: more idiomatic",
+          "commitBody": "- strict u64 regardless of architecture\n- sentinel value to simplify code path and edge case handling",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/2256_minimum_average_difference.rs b/rust/src/bin/2256_minimum_average_difference.rs\nindex a2448a4..1031d43 100644\n--- a/rust/src/bin/2256_minimum_average_difference.rs\n+++ b/rust/src/bin/2256_minimum_average_difference.rs\n@@ -1,24 +1,23 @@\n impl Solution {\n     pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {\n         let len = nums.len();\n-        let mut left_sum = nums[0] as usize;\n-        let mut right_sum = nums.iter().skip(1).map(|&x| x as usize).sum::<usize>();\n-        let mut min_diff = (\n-            left_sum.abs_diff(right_sum.checked_div(len - 1).unwrap_or_default()),\n-            0,\n-        );\n-        for (idx, &left) in nums.iter().enumerate().skip(1) {\n-            left_sum += left as usize;\n-            right_sum -= left as usize;\n-            let left_avg = left_sum / (idx + 1);\n-            let right_avg = right_sum.checked_div(len - idx - 1).unwrap_or_default();\n-            let diff = (left_avg.abs_diff(right_avg), idx);\n-            if diff.0 < min_diff.0 {\n-                min_diff = diff;\n+        let mut left_sum = 0;\n+        let mut right_sum = nums.iter().map(|&x| x as u64).sum::<u64>();\n+        let (mut min_diff, mut min_idx) = (u64::MAX, 0);\n+        for (idx, &left) in nums.iter().enumerate() {\n+            left_sum += left as u64;\n+            right_sum -= left as u64;\n+            let left_avg = left_sum / (idx + 1) as u64;\n+            let right_avg = right_sum\n+                .checked_div((len - idx - 1) as u64)\n+                .unwrap_or_default();\n+            let diff = left_avg.abs_diff(right_avg);\n+            if diff < min_diff {\n+                (min_diff, min_idx) = (diff, idx);\n             }\n         }\n \n-        min_diff.1 as i32\n+        min_idx as i32\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 14,
+            "deletions": 15
+          },
+          "approachId": "1",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Return to scanning from index 0, use u64 sums, and track the best difference and index separately with a sentinel.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "a014c34b196ba5a71fd99e289b9f175f376e6539",
+    "26a6d727eb184883dea7da4229214d111574e3f8",
+    "4308972d032264600c99ed6ddf77e16b39c56def"
+  ],
+  "warnings": []
+}
