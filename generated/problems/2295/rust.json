@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 2295,
+    "title": "Replace Elements in An Array",
+    "slug": "replace-elements-in-an-array"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/2295_replace_elements_in_an_array.rs",
+    "latestSha": "2fb09eef8a8c7ff6b4434a9ade2b4939b18fd01e",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 2,
+    "incorrectRevisionCount": 1,
+    "firstCommittedAt": "2026-12-10T21:45:53+08:00",
+    "lastCommittedAt": "2026-12-10T21:45:53+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "cb8655ae72969e0d37ae00e0d1b49bf71eae50463c22b4a1c875598f363ef3a9"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Scan a value-state array for each operation",
+      "summary": "Initialize a state array mapping each value to itself, then scan the entire array for every operation and update matching entries. Apply the resulting mapping to the input; this revision is marked incorrect.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "df184cdf7ac39907e1cefe305c056e236bd2a08f",
+          "shortSha": "df184cd",
+          "parentSha": "4308972d032264600c99ed6ddf77e16b39c56def",
+          "authoredAt": "2026-12-10T21:31:18+08:00",
+          "committedAt": "2026-12-10T21:45:53+08:00",
+          "chronologicalIndex": 552,
+          "problemId": 2295,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2295_replace_elements_in_an_array.rs",
+          "sourceFilename": "2295_replace_elements_in_an_array.rs",
+          "code": "impl Solution {\n    pub fn array_change(mut nums: Vec<i32>, operations: Vec<Vec<i32>>) -> Vec<i32> {\n        let mut state: [i32; 1_000_001] = std::array::from_fn(|i| i as i32);\n        for ops in operations {\n            for s in state.iter_mut() {\n                if *s == ops[0] {\n                    *s = ops[1];\n                }\n            }\n        }\n        for n in nums.iter_mut() {\n            *n = state[*n as usize];\n        }\n        nums\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "26c1f1b460910f5665d300299c347b43b21fc4759d12290180845a1eef4ea4f5",
+          "markedWrong": true,
+          "commitComment": "ops * 1 mill complexity lol",
+          "rawCommitSubject": "rust 2295!: ops * 1 mill complexity lol",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Builds and repeatedly scans a fixed-size value-state array, then maps the original elements through it.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Track each value’s current array index",
+      "summary": "Maintain a lookup from each value to its index in the array. For each operation, replace the value at the looked-up index and record the replacement’s index.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "2fb09eef8a8c7ff6b4434a9ade2b4939b18fd01e",
+          "shortSha": "2fb09ee",
+          "parentSha": "df184cdf7ac39907e1cefe305c056e236bd2a08f",
+          "authoredAt": "2026-12-10T21:45:45+08:00",
+          "committedAt": "2026-12-10T21:45:53+08:00",
+          "chronologicalIndex": 553,
+          "problemId": 2295,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/2295_replace_elements_in_an_array.rs",
+          "sourceFilename": "2295_replace_elements_in_an_array.rs",
+          "code": "impl Solution {\n    pub fn array_change(mut nums: Vec<i32>, operations: Vec<Vec<i32>>) -> Vec<i32> {\n        let mut lookup = [0_u32; 1_000_001];\n        for (idx, &n) in nums.iter().enumerate() {\n            lookup[n as usize] = idx as u32;\n        }\n        for ops in operations {\n            let (target, replacement) = (ops[0] as usize, ops[1]);\n            let target_idx = lookup[target] as usize;\n            nums[target_idx] = replacement;\n            lookup[replacement as usize] = target_idx as u32;\n        }\n        nums\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "cd00f6cd2b36d823354cc3279171739684fe609f3b05371375f780600f98c518",
+          "markedWrong": false,
+          "commitComment": "ohhhhh distinctttt",
+          "rawCommitSubject": "rust 2295: ohhhhh distinctttt",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/2295_replace_elements_in_an_array.rs b/rust/src/bin/2295_replace_elements_in_an_array.rs\nindex 6cd8f2e..98dab4c 100644\n--- a/rust/src/bin/2295_replace_elements_in_an_array.rs\n+++ b/rust/src/bin/2295_replace_elements_in_an_array.rs\n@@ -1,15 +1,14 @@\n impl Solution {\n     pub fn array_change(mut nums: Vec<i32>, operations: Vec<Vec<i32>>) -> Vec<i32> {\n-        let mut state: [i32; 1_000_001] = std::array::from_fn(|i| i as i32);\n-        for ops in operations {\n-            for s in state.iter_mut() {\n-                if *s == ops[0] {\n-                    *s = ops[1];\n-                }\n-            }\n+        let mut lookup = [0_u32; 1_000_001];\n+        for (idx, &n) in nums.iter().enumerate() {\n+            lookup[n as usize] = idx as u32;\n         }\n-        for n in nums.iter_mut() {\n-            *n = state[*n as usize];\n+        for ops in operations {\n+            let (target, replacement) = (ops[0] as usize, ops[1]);\n+            let target_idx = lookup[target] as usize;\n+            nums[target_idx] = replacement;\n+            lookup[replacement as usize] = target_idx as u32;\n         }\n         nums\n     }\n",
+          "changedLineCounts": {
+            "additions": 8,
+            "deletions": 9
+          },
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Uses a value-to-index lookup to update the affected array position directly for each operation.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "df184cdf7ac39907e1cefe305c056e236bd2a08f",
+    "2fb09eef8a8c7ff6b4434a9ade2b4939b18fd01e"
+  ],
+  "warnings": []
+}

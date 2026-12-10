@@ -24,7 +24,7 @@
     "lastCommittedAt": "2026-12-08T14:25:12+08:00"
   },
   "analysis": {
-    "status": "llm",
+    "status": "cached",
     "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "56e2ed8337815ec82109df7fdf55e42aa919d177b1d56cde4e088a06fbd0bc9e"
