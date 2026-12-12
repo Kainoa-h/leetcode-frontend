@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T13:46:33.435Z",
-  "sourceHeadSha": "2fb09eef8a8c7ff6b4434a9ade2b4939b18fd01e",
+  "generatedAt": "2026-12-12T07:41:16.749Z",
+  "sourceHeadSha": "7f3e188b00f60e806ab30ee308d58c4cb199c18e",
   "questions": [
     {
       "id": 1,
@@ -4304,6 +4304,24 @@
       ],
       "firstCommittedAt": "2026-08-04T10:48:32+08:00",
       "lastCommittedAt": "2026-08-04T11:51:46+08:00"
+    },
+    {
+      "id": 3732,
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "slug": "maximum-product-of-three-elements-after-one-replacement",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3732/rust/",
+          "revisionCount": 3,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-12T15:40:36+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-12T15:30:27+08:00",
+      "lastCommittedAt": "2026-12-12T15:40:36+08:00"
     },
     {
       "id": 3736,

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3732,
+    "title": "Maximum Product of Three Elements After One Replacement",
+    "slug": "maximum-product-of-three-elements-after-one-replacement"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs",
+    "latestSha": "7f3e188b00f60e806ab30ee308d58c4cb199c18e",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 3,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-12T15:30:27+08:00",
+    "lastCommittedAt": "2026-12-12T15:40:36+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "2d573a999c013d31df927a933285c1ab676dcc4e6534aa92d9099ae9f2573cc5"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Track the two largest absolute values",
+      "summary": "Find the two largest absolute values in one pass, then multiply them by the replacement value. All revisions use this same strategy.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "556204801edb39b4ab78d74a67c7983f13bf55c5",
+          "shortSha": "5562048",
+          "parentSha": "2fb09eef8a8c7ff6b4434a9ade2b4939b18fd01e",
+          "authoredAt": "2026-12-12T15:30:27+08:00",
+          "committedAt": "2026-12-12T15:30:27+08:00",
+          "chronologicalIndex": 554,
+          "problemId": 3732,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "sourceFilename": "3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "code": "impl Solution {\n    pub fn max_product(nums: Vec<i32>) -> i64 {\n        let (mut first, mut second) = (-1, -1);\n        for &n in &nums {\n            let n = n.abs();\n            if n >= first {\n                second = first;\n                first = n;\n            } else if n > second {\n                second = n;\n            }\n        }\n        first as i64 * second as i64 * 100_000\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "524bc8b916cc171991f53da53a919111fb4c5efdda64e65bd4fe4eef91f55f59",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 3732",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Uses a loop to maintain the two largest absolute values and computes their product with the replacement value.",
+          "warnings": []
+        },
+        {
+          "sha": "b9cd8dbfe41d840e60d803acb31b7281e0414cf9",
+          "shortSha": "b9cd8db",
+          "parentSha": "556204801edb39b4ab78d74a67c7983f13bf55c5",
+          "authoredAt": "2026-12-12T15:38:17+08:00",
+          "committedAt": "2026-12-12T15:38:17+08:00",
+          "chronologicalIndex": 555,
+          "problemId": 3732,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "sourceFilename": "3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "code": "impl Solution {\n    pub fn max_product(nums: Vec<i32>) -> i64 {\n        nums.iter()\n            .map(|n| n.abs() as i64)\n            .fold([-1; 2], |[first, second], n| {\n                if n >= first {\n                    [n, first]\n                } else if n > second {\n                    [first, n]\n                } else {\n                    [first, second]\n                }\n            })\n            .iter().cloned()\n            .product::<i64>()\n            * 100_000\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "c48d458a51d4d0e715a0a4064c83807dc203e700987b9fd1fe3b2d43ab23821e",
+          "markedWrong": false,
+          "commitComment": "single functional statement",
+          "rawCommitSubject": "rust 3732: single functional statement",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs b/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\nindex e89fd27..658f37d 100644\n--- a/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\n+++ b/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\n@@ -1,16 +1,19 @@\n impl Solution {\n     pub fn max_product(nums: Vec<i32>) -> i64 {\n-        let (mut first, mut second) = (-1, -1);\n-        for &n in &nums {\n-            let n = n.abs();\n-            if n >= first {\n-                second = first;\n-                first = n;\n-            } else if n > second {\n-                second = n;\n-            }\n-        }\n-        first as i64 * second as i64 * 100_000\n+        nums.iter()\n+            .map(|n| n.abs() as i64)\n+            .fold([-1; 2], |[first, second], n| {\n+                if n >= first {\n+                    [n, first]\n+                } else if n > second {\n+                    [first, n]\n+                } else {\n+                    [first, second]\n+                }\n+            })\n+            .iter().cloned()\n+            .product::<i64>()\n+            * 100_000\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 14,
+            "deletions": 11
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Rewrites the scan as an iterator fold and product operation; the strategy is unchanged.",
+          "warnings": []
+        },
+        {
+          "sha": "7f3e188b00f60e806ab30ee308d58c4cb199c18e",
+          "shortSha": "7f3e188",
+          "parentSha": "b9cd8dbfe41d840e60d803acb31b7281e0414cf9",
+          "authoredAt": "2026-12-12T15:40:36+08:00",
+          "committedAt": "2026-12-12T15:40:36+08:00",
+          "chronologicalIndex": 556,
+          "problemId": 3732,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "sourceFilename": "3732_maximum_product_of_three_elements_after_one_replacement.rs",
+          "code": "impl Solution {\n    pub fn max_product(nums: Vec<i32>) -> i64 {\n        let (first, second) = nums\n            .iter()\n            .map(|n| n.abs() as i64)\n            .fold((-1, -1), |(first, second), n| {\n                (first.max(n), (second.max(first.min(n))))\n            });\n        first * second * 100_000\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "f7b8bb235a1a507c90570abb9a10bc5fdad961af179eb4665a192dc8861e605b",
+          "markedWrong": false,
+          "commitComment": "more comparisons but cleaner looking!",
+          "rawCommitSubject": "rust 3732: more comparisons but cleaner looking!",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs b/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\nindex 658f37d..55484eb 100644\n--- a/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\n+++ b/rust/src/bin/3732_maximum_product_of_three_elements_after_one_replacement.rs\n@@ -1,19 +1,12 @@\n impl Solution {\n     pub fn max_product(nums: Vec<i32>) -> i64 {\n-        nums.iter()\n+        let (first, second) = nums\n+            .iter()\n             .map(|n| n.abs() as i64)\n-            .fold([-1; 2], |[first, second], n| {\n-                if n >= first {\n-                    [n, first]\n-                } else if n > second {\n-                    [first, n]\n-                } else {\n-                    [first, second]\n-                }\n-            })\n-            .iter().cloned()\n-            .product::<i64>()\n-            * 100_000\n+            .fold((-1, -1), |(first, second), n| {\n+                (first.max(n), (second.max(first.min(n))))\n+            });\n+        first * second * 100_000\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 6,
+            "deletions": 13
+          },
+          "approachId": "1",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Uses max/min comparisons in the fold to maintain the two largest values with a cleaner tuple update.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "556204801edb39b4ab78d74a67c7983f13bf55c5",
+    "b9cd8dbfe41d840e60d803acb31b7281e0414cf9",
+    "7f3e188b00f60e806ab30ee308d58c4cb199c18e"
+  ],
+  "warnings": []
+}
