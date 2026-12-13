@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-03-29T19:04:21+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "f0e01eef2f0556c99a3e7b14978fc6f50875710765a16bbbea743c7a5299eade"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Stack-based removal and backfill",
-      "summary": "Marks matching elements, records their positions, and fills those positions by scanning backward for nonmatching values. Uses additional stack space to track removals.",
+      "id": "1",
+      "title": "Mark matches and fill from the end",
+      "summary": "Mark matching elements, then use surviving elements from the array’s end to fill the marked positions. This may change the order of the remaining elements.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial stack-based implementation that marks matching values and backfills them from later nonmatching elements.",
+          "shortChangeSummary": "Marks matches and records their indices, then fills marked positions with candidates from the end.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "In-place filtering",
-      "summary": "Compacts all nonmatching elements toward the front using a write index, requiring constant auxiliary space. The later revision delegates this same filtering strategy to Vec::retain.",
+      "id": "2",
+      "title": "Stable in-place filtering",
+      "summary": "Scan the array and compact nonmatching elements into a prefix, preserving their order. The later revision delegates this filtering to Rust’s `retain` method.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 5,
             "deletions": 27
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the stack and backfill logic with a direct two-index overwrite pass, achieving O(n) time and O(1) extra space.",
+          "shortChangeSummary": "Compacts nonmatching elements in place with a write index, preserving their order.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 2,
             "deletions": 9
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies the in-place filtering implementation by using Rust’s Vec::retain method and returning the resulting length.",
+          "shortChangeSummary": "Replaces the explicit compaction loop with `retain` and returns the resulting length.",
           "warnings": []
         }
       ]

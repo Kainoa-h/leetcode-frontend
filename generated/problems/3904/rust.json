@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-05T11:18:33+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "5d78e40a5c6c63935bb2667c0c5fcf1d1d0f5106f341f8edd08c5ef3785c41a5"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "Prefix maximum and suffix minimum scan",
-      "summary": "Precompute the minimum value from each index to the end, then scan left to right while maintaining the prefix maximum. Return the first index whose maximum-minus-minimum score is at most k.",
+      "id": "prefix-maximum-suffix-minimum",
+      "title": "Scan prefix maxima against suffix minima",
+      "summary": "Precompute the suffix minimum at each index, then scan left to right while maintaining the prefix maximum. Return the first index where their difference is at most k.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "prefix-maximum-suffix-minimum",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented the prefix-maximum and suffix-minimum solution using a reversed postfix array, then scanned for the first valid index.",
+          "shortChangeSummary": "Build suffix minima by traversing backward, then scan forward while maintaining the prefix maximum.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 12,
             "deletions": 12
           },
-          "approachId": "1",
+          "approachId": "prefix-maximum-suffix-minimum",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Kept the same prefix/suffix strategy while handling empty input, building suffix minima in place over a clone, and zipping the arrays during the final scan.",
+          "shortChangeSummary": "Keep the same strategy, but handle empty input explicitly, build suffix minima in place on a clone, and zip the arrays for the scan.",
           "warnings": []
         }
       ]

@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-06-14T09:10:31+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "9886e846d9d5d71321957ee2d77f3d6a2daee7953651e2af358939518f1c68a3"
   },
   "approaches": [
     {
-      "id": "copy-values",
-      "title": "Copy node values into a vector",
-      "summary": "Traverses the linked list and stores values in a vector, then computes twin sums using symmetric indices. This uses linear extra space.",
+      "id": "1",
+      "title": "Store values in a vector",
+      "summary": "Traverse the list and collect its values, then compare mirrored entries to find the maximum twin sum. Revision 3 keeps this strategy while traversing by reference.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "copy-values",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial vector-based solution that consumes the list into a value array and checks symmetric pairs.",
+          "shortChangeSummary": "Collect values by consuming the list, then scan mirrored vector entries.",
           "warnings": []
         },
         {
@@ -82,17 +82,17 @@
             "additions": 7,
             "deletions": 25
           },
-          "approachId": "copy-values",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Returns to the vector strategy while traversing by reference, avoiding node ownership moves and unnecessary copying.",
+          "shortChangeSummary": "Keep the vector strategy, but traverse the list by reference rather than consuming it.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "reverse-half",
-      "title": "Reverse and compare linked-list halves",
-      "summary": "Uses fast and slow pointers to locate the midpoint, reverses the second half, and compares it with the first half. This reduces auxiliary storage to constant space aside from list manipulation.",
+      "id": "2",
+      "title": "Reverse the second half of the list",
+      "summary": "Use fast and slow pointers to locate the midpoint, reverse the second half, and compare corresponding values from both halves.",
       "order": 1,
       "revisions": [
         {
@@ -117,9 +117,9 @@
             "additions": 26,
             "deletions": 7
           },
-          "approachId": "reverse-half",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the vector with midpoint detection, in-place reversal of the latter half, and pairwise comparison.",
+          "shortChangeSummary": "Replace vector storage with midpoint detection, second-half reversal, and pairwise comparison.",
           "warnings": []
         }
       ]

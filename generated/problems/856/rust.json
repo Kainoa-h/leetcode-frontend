@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-10-05T18:24:46+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "6d85f35810951556b99b10fadadd6ce1e313d7521cf87fd00d3a4111827a2b70"
   },
   "approaches": [
     {
-      "id": "1",
+      "id": "stack-based scoring",
       "title": "Stack-based score aggregation",
-      "summary": "Uses a stack of partial scores, combining nested groups when closing parentheses and treating () as score 1.",
+      "summary": "Use a stack to accumulate scores for nested parentheses, doubling each completed group and summing the resulting components.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "stack-based scoring",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements the parentheses scoring algorithm with a stack of partial scores.",
+          "shortChangeSummary": "Implements score aggregation with a stack.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "2",
-      "title": "Depth-weighted counting",
-      "summary": "Computes the score by tracking nesting depth and adding a power of two for each primitive (). This avoids the explicit score stack.",
+      "id": "depth-weighted scoring",
+      "title": "Depth-weighted direct scoring",
+      "summary": "Track nesting depth and add a power of two whenever an immediately matched pair `()` is found. The later revision replaces exponentiation with a bit shift.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 13,
             "deletions": 12
           },
-          "approachId": "2",
+          "approachId": "depth-weighted scoring",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the stack with depth counting and adds 2^depth for each primitive pair.",
+          "shortChangeSummary": "Tracks depth and adds `2^depth` for each primitive pair.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 1,
             "deletions": 1
           },
-          "approachId": "2",
+          "approachId": "depth-weighted scoring",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies the power-of-two calculation from exponentiation to a bit shift while preserving the depth-counting strategy.",
+          "shortChangeSummary": "Replaces exponentiation with a bit shift; the scoring strategy is unchanged.",
           "warnings": []
         }
       ]

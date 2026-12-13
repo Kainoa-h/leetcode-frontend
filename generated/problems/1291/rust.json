@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-13T09:58:14+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "5ed09a0b159118f687e73a3627ce30332a392d030a8beae8079a76e26f3ae1e4"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Generate sequential-digit candidates dynamically",
-      "summary": "Computes the relevant digit lengths and starting digits, then constructs sequential-digit numbers while filtering them to the requested range.",
+      "id": "1",
+      "title": "Generate sequential-digit numbers",
+      "summary": "Build candidates by digit length and starting digit, then keep those in the requested range.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a dynamic construction that advances the starting digit and length to enumerate valid sequential-digit candidates within the bounds.",
+          "shortChangeSummary": "Generates each candidate from consecutive digits and checks it against the bounds.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Filter a precomputed candidate list",
-      "summary": "Stores every possible sequential-digit number in a constant array and returns the entries that fall within the requested range.",
+      "id": "2",
+      "title": "Filter a fixed candidate list",
+      "summary": "Store all possible sequential-digit numbers and filter the list to the requested range.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 9,
             "deletions": 42
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces dynamic generation with a hardcoded ordered list of all sequential-digit values, filtered by low and high.",
+          "shortChangeSummary": "Replaces candidate generation with filtering a hardcoded list of sequential-digit numbers.",
           "warnings": []
         }
       ]

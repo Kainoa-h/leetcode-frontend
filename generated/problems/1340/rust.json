@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-05-24T23:39:45+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "2e6619cf4171993294cfd7085acd21bce628df5385950a6f723f7137e5eafacb"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Memoized depth-first dynamic programming",
-      "summary": "Uses DFS with memoization to compute the maximum jump path from each index, scanning reachable lower-valued positions on both sides. Revision 1 is marked wrong because it follows only selected maximum-valued candidates rather than evaluating all valid jumps; revision 2 correctly explores every reachable candidate.",
+      "title": "Memoized recursive dynamic programming",
+      "summary": "For each index, recursively compute the longest valid jump sequence, memoizing results. Scan left and right up to distance d, stopping at the first height that blocks further jumps.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial memoized DFS attempt, selecting one maximum-valued candidate on each side; marked wrong as noted.",
+          "shortChangeSummary": "Initial attempt selects the tallest reachable value on each side before recursing; marked wrong because this can miss the best path.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Corrected the DFS transition to recursively evaluate every valid lower-valued position on both sides and take the best result.",
+          "shortChangeSummary": "Corrects the recurrence by evaluating every reachable lower index before taking the maximum memoized path length.",
           "warnings": []
         }
       ]

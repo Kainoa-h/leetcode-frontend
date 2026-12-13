@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-24T22:04:43+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "ec815be3e467313dfcfd9aafe6731a6e367bb7fce751b40546721853f6413a19"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "HashMap Frequency Counting",
-      "summary": "Counts occurrences of each number with a hash map and returns a value as soon as its count exceeds half the array length.",
+      "id": "frequency-map",
+      "title": "Count occurrences with a hash map",
+      "summary": "Track each value’s frequency and return as soon as one exceeds half the array length.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "frequency-map",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented majority-element detection using a HashMap to track each value's frequency.",
+          "shortChangeSummary": "Uses a hash map to count values and returns the first value whose count exceeds half the array length.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Boyer-Moore Voting",
-      "summary": "Maintains a candidate and counter, canceling opposing values so the majority element remains as the final candidate. The later revision simplifies initialization and iteration while preserving the same voting strategy.",
+      "id": "boyer-moore",
+      "title": "Boyer–Moore voting",
+      "summary": "Maintain a candidate and balance, canceling out pairs of different values; the majority remains as the candidate.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 11,
             "deletions": 10
           },
-          "approachId": "approach-2",
+          "approachId": "boyer-moore",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaced hash-map counting with the Boyer-Moore voting algorithm using a candidate and strength counter.",
+          "shortChangeSummary": "Replaces frequency counting with Boyer–Moore voting, initializing the candidate from the first element.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 6,
             "deletions": 6
           },
-          "approachId": "approach-2",
+          "approachId": "boyer-moore",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplified the Boyer-Moore implementation by starting with zero strength and selecting a candidate when the counter reaches zero.",
+          "shortChangeSummary": "Keeps Boyer–Moore voting but initializes the balance to zero and processes all elements in one loop.",
           "warnings": []
         }
       ]

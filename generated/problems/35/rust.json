@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-17T22:27:50+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "09386b4de104be5ab0eeb8a0998bc4242f978d4fb648b5697ebc26cb7ed64c74"
   },
   "approaches": [
     {
-      "id": "binary-search",
-      "title": "Binary search",
-      "summary": "Uses binary search to locate the target or its insertion index in a sorted array. Revision 2 adopts a half-open interval to handle boundaries safely and return the insertion position directly.",
+      "id": "1",
+      "title": "Binary search for the insertion index",
+      "summary": "Use binary search to find the target or its lower-bound insertion position. Revision 2 corrects the search interval to a half-open range and returns the converged index directly.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "binary-search",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements binary search over an inclusive index range and computes the insertion position after the loop.",
+          "shortChangeSummary": "Searches a closed interval and adjusts the final index to account for insertion after the last element.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 4,
             "deletions": 4
           },
-          "approachId": "binary-search",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Changes to a half-open search range, safely handles empty and boundary cases, and returns the final left index directly.",
+          "shortChangeSummary": "Uses a half-open interval, setting the upper bound to the midpoint when the target is smaller; returns the converged insertion index.",
           "warnings": []
         }
       ]

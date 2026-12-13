@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-05-21T23:32:23+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "c75898be0f98824681c01df1fa5ef8ce1801000f96a02705123c9fe7ee9c2b43"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Trie-based prefix matching",
-      "summary": "Build a digit trie from the shorter input array, then query every number in the other array to find the maximum common prefix length. Revision 2 preserves this trie strategy while simplifying digit extraction and ownership handling.",
+      "title": "Digit trie",
+      "summary": "Insert the numbers from the smaller array into a digit trie, then query each number in the other array for its longest matching prefix. Track the greatest prefix length found.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduced a digit trie that stores numbers from the shorter array and counts matching prefix digits for numbers in the other array.",
+          "shortChangeSummary": "Builds and searches a digit trie; converts numbers to digit arrays by reversing digits into place.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refined the same trie solution by avoiding array reversal and logarithm-based length calculation, using borrowed arrays, and simplifying constructors and matching logic.",
+          "shortChangeSummary": "Keeps the trie strategy while simplifying digit extraction, using derived defaults, and borrowing the smaller array instead of moving both arrays.",
           "warnings": []
         }
       ]

@@ -13,27 +13,27 @@
   "source": {
     "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
     "latestPath": "rust/src/bin/1844_replace_all_digits_with_characters.rs",
-    "latestSha": "42230a06ca3403c35d45aee77270425bceaba29f",
+    "latestSha": "7f7710da043b8900ba8146790aeb439cc185ded8",
     "deleted": false
   },
   "statistics": {
-    "revisionCount": 1,
+    "revisionCount": 2,
     "approachCount": 1,
     "incorrectRevisionCount": 0,
     "firstCommittedAt": "2026-12-13T12:20:23+08:00",
-    "lastCommittedAt": "2026-12-13T12:20:23+08:00"
+    "lastCommittedAt": "2026-12-14T00:31:39+08:00"
   },
   "analysis": {
-    "status": "fallback",
-    "model": null,
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
-    "inputHash": "b99cfbdf027187c85e7bcacb9043625891f315925a695e831e9e56de3991262c"
+    "inputHash": "fa07d1632f53245d6b8f4bca847ef2717d1a680ad6c770fe5c015f2c55d64c52"
   },
   "approaches": [
     {
-      "id": "chronological",
-      "title": "Solution history",
-      "summary": "Revisions in chronological order.",
+      "id": "1",
+      "title": "Replace digits by mutating byte pairs",
+      "summary": "Process the string as alternating character-digit byte pairs, replacing each digit with the preceding character shifted by its numeric value. The second revision mutates the string’s byte storage directly instead of converting it into a byte vector.",
       "order": 0,
       "revisions": [
         {
@@ -55,16 +55,44 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "chronological",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Updates the solution.",
+          "shortChangeSummary": "Convert the string into bytes, replace each digit in alternating pairs, and construct the string from the resulting bytes.",
+          "warnings": []
+        },
+        {
+          "sha": "7f7710da043b8900ba8146790aeb439cc185ded8",
+          "shortSha": "7f7710d",
+          "parentSha": "42230a06ca3403c35d45aee77270425bceaba29f",
+          "authoredAt": "2026-12-14T00:31:39+08:00",
+          "committedAt": "2026-12-14T00:31:39+08:00",
+          "chronologicalIndex": 558,
+          "problemId": 1844,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1844_replace_all_digits_with_characters.rs",
+          "sourceFilename": "1844_replace_all_digits_with_characters.rs",
+          "code": "impl Solution {\n    pub fn replace_digits(mut s: String) -> String {\n        unsafe {\n            for chunk in s.as_bytes_mut().chunks_exact_mut(2) {\n                chunk[1] = chunk[0] + (chunk[1] - b'0');\n            }\n        }\n        s\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "c0d73f2f61187b300312cead8bbca78fd0e9d3787264b08ba81267261dd0119a",
+          "markedWrong": false,
+          "commitComment": "true direct unsafe mutation of string",
+          "rawCommitSubject": "rust 1844: true direct unsafe mutation of string",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1844_replace_all_digits_with_characters.rs b/rust/src/bin/1844_replace_all_digits_with_characters.rs\nindex 2ce3e40..56bea48 100644\n--- a/rust/src/bin/1844_replace_all_digits_with_characters.rs\n+++ b/rust/src/bin/1844_replace_all_digits_with_characters.rs\n@@ -1,10 +1,11 @@\n impl Solution {\n-    pub fn replace_digits(s: String) -> String {\n-        let mut bytes = s.into_bytes();\n-        for chunk in bytes.chunks_exact_mut(2) {\n-            chunk[1] = chunk[0] + (chunk[1] - b'0');\n+    pub fn replace_digits(mut s: String) -> String {\n+        unsafe {\n+            for chunk in s.as_bytes_mut().chunks_exact_mut(2) {\n+                chunk[1] = chunk[0] + (chunk[1] - b'0');\n+            }\n         }\n-        unsafe { String::from_utf8_unchecked(bytes) }\n+        s\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 6,
+            "deletions": 5
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Apply the same byte-pair replacements directly to the string’s mutable byte storage, avoiding the conversion to a byte vector.",
           "warnings": []
         }
       ]
     }
   ],
   "chronologicalRevisionShas": [
-    "42230a06ca3403c35d45aee77270425bceaba29f"
+    "42230a06ca3403c35d45aee77270425bceaba29f",
+    "7f7710da043b8900ba8146790aeb439cc185ded8"
   ],
   "warnings": []
 }

@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-29T23:00:03+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "fe0d8bd6e1108d760754e42668ada4505abbc480897c41a4230ca6cce28662ff"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Single-pass Roman numeral accumulation",
-      "summary": "Scans the numeral once, maps each symbol to its value, and subtracts twice the previous value when a larger symbol follows. The strategy remains unchanged across revisions; later revisions replace the lookup structure and simplify iteration.",
+      "title": "Running total with subtractive adjustment",
+      "summary": "Map each Roman symbol to its value and scan left to right, subtracting twice the previous value when it is smaller than the current value. Later revisions replace the lookup implementation and simplify character iteration without changing the algorithm.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a HashMap to convert Roman numeral characters to values during a single pass with previous-value subtraction.",
+          "shortChangeSummary": "Build a HashMap for symbol values and accumulate them, correcting subtractive pairs by subtracting twice the previous value.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Replaces the HashMap with an idiomatic Rust match closure while preserving the same O(n)-time, O(1)-space algorithm.",
+          "shortChangeSummary": "Replace the HashMap with a match-based value lookup; keep the same accumulation strategy.",
           "warnings": []
         },
         {
@@ -111,7 +111,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Uses s.chars() instead of char_indices() because character indices are unnecessary for the calculation.",
+          "shortChangeSummary": "Use `chars()` instead of `char_indices()` to iterate over the input characters.",
           "warnings": []
         }
       ]

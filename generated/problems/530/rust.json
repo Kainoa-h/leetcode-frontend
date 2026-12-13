@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-17T10:45:35+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "3bef0ffe3b6f9fe4682b61925a58a10b436c4675fee48ba14c86a8dabf0bc3b9"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "In-order traversal with adjacent-value differences",
-      "summary": "Uses the BST property that in-order traversal produces sorted values, then finds the minimum difference between adjacent values. Revision 2 preserves this strategy while computing the minimum during traversal instead of storing all values.",
+      "id": "inorder-traversal",
+      "title": "In-order traversal of the BST",
+      "summary": "In-order traversal visits BST values in sorted order, so the minimum difference is between consecutive values. Revision 1 stores the values before comparing neighbors; revision 2 computes the minimum during traversal using the previous value, avoiding the collection.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "inorder-traversal",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Collects values through recursive in-order traversal, then computes the minimum difference across adjacent values.",
+          "shortChangeSummary": "Collect values during in-order traversal, then find the minimum difference between adjacent values.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 11,
             "deletions": 9
           },
-          "approachId": "1",
+          "approachId": "inorder-traversal",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Folds the previous value and minimum difference into the in-order traversal, reducing auxiliary storage from a vector to constant state aside from recursion.",
+          "shortChangeSummary": "Track the previous value and update the minimum during traversal, avoiding storage of all values.",
           "warnings": []
         }
       ]

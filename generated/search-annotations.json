@@ -3429,6 +3429,30 @@
       "promptVersion": "1",
       "inputHash": "8f90bbc00664dfff134b8b03a681c89a5470ddf5a54750fc4dc282becc86260d"
     },
+    "1844/rust/7f7710da043b8900ba8146790aeb439cc185ded8": {
+      "algorithms": [
+        "linear scan",
+        "in-place character transformation"
+      ],
+      "techniques": [
+        "two-byte chunk processing",
+        "ASCII byte arithmetic",
+        "unsafe mutable string access"
+      ],
+      "structures": [
+        "Rust String",
+        "mutable byte slice"
+      ],
+      "style": [
+        "low-level",
+        "imperative",
+        "allocation-free"
+      ],
+      "description": "The implementation converts the Rust String to a mutable byte view inside an unsafe block, then processes complete two-byte chunks. For each pair, it replaces the second byte with the first byte plus the numeric value represented by the second byte, using ASCII digit arithmetic. It returns the modified string directly, without allocating a separate output buffer. Any unmatched trailing byte is left unchanged.",
+      "inputHash": "ed92e4846bdc5064d18bc45db11b27977a10a10f2eb29b02d47c27e862e11b92",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
     "1848/java/5ebc39c73c4a5e9c8bc84522617d8598408af119": {
       "algorithms": [
         "linear search",
@@ -12346,9 +12370,9 @@
         "Typed integer narrowing"
       ],
       "description": "This implementation runs Dijkstra over augmented states combining each graph node with the length of the current consecutive same-label run. It builds a compact contiguous adjacency representation using degree counts and prefix offsets, stores distances in a flattened array, and uses a reversed BinaryHeap as a min-priority queue. Transitions reset or increment the run length and reject states reaching k identical characters; the search returns when the destination is popped.",
-      "inputHash": "887bafef18f21852746d1aa503a9d5a780f365c8df7eeea09a2824be196fe2c1",
       "model": "openai/gpt-5.6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "887bafef18f21852746d1aa503a9d5a780f365c8df7eeea09a2824be196fe2c1"
     },
     "3970/rust/fa0db1ee697acdc280737f46aeaacada8c72480b": {
       "algorithms": [
@@ -12401,9 +12425,9 @@
         "Rust implementation"
       ],
       "description": "The implementation processes the input vector in consecutive pairs using chunks_exact. For each pair, it counts the digits of the second number with checked_ilog10, shifts the first number by the corresponding power of ten, and adds the second to form a merged integer. It maps these merged values and returns their minimum, using unwrap for the nonempty result.",
-      "inputHash": "71a50a10390d1038da645e23a912297b7c5c5bddd88791755cbce119e2ee9d2e",
       "model": "openai/gpt-5.6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "71a50a10390d1038da645e23a912297b7c5c5bddd88791755cbce119e2ee9d2e"
     },
     "4097/rust/624deb536344581dd7e7f13fc5433dd605efa5da": {
       "algorithms": [
@@ -12427,9 +12451,9 @@
         "idiomatic Rust"
       ],
       "description": "The implementation partitions the input vector into consecutive pairs using chunks(2). For each pair, it counts the decimal digits of the second value, shifts the first value by the corresponding power of ten, and adds the second value to form the merged integer. It maps all pair results and returns the minimum through an iterator reduction. The approach is concise and avoids explicitly storing merged values.",
-      "inputHash": "9764af74f3092c525fc45af4aa87c7c5457245c247d20c4a2e7c2c9f871eb1db",
       "model": "openai/gpt-5.6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "9764af74f3092c525fc45af4aa87c7c5457245c247d20c4a2e7c2c9f871eb1db"
     },
     "416/rust/957f472351a7f58c5b969250b077c525bec0b25c": {
       "algorithms": [

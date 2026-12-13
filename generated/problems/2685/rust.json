@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-11T20:12:44+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "45dece0c404349fa7f1c5cfba5571d7410e77d48dbecd960ba3a8fbdefc5edab"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Adjacency representation with complete-component validation",
-      "summary": "Builds a per-vertex adjacency representation and identifies each component from the adjacency set of an unvisited vertex. A component is complete when every vertex in that set has the same adjacency bitset.",
+      "id": "adjacency-bitsets",
+      "title": "Check components using adjacency rows",
+      "summary": "Build each vertex’s neighborhood representation, then check whether all vertices in a component have identical neighborhood rows. Revisions 2–4 optimize the representation and iteration using bit operations.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "adjacency-bitsets",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial solution using a boolean adjacency matrix and a visited list to validate components.",
+          "shortChangeSummary": "Uses a boolean adjacency matrix and compares rows for the neighbors of each unvisited vertex.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 15,
             "deletions": 10
           },
-          "approachId": "approach-1",
+          "approachId": "adjacency-bitsets",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Replaces the boolean matrix and visited list with compact u64 bitsets for faster adjacency comparisons and visitation.",
+          "shortChangeSummary": "Encodes adjacency rows as `u64` bitsets instead of boolean vectors.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 11,
             "deletions": 7
           },
-          "approachId": "approach-1",
+          "approachId": "adjacency-bitsets",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Iterates through only active adjacency bits and exits once all relevant bits have been checked.",
+          "shortChangeSummary": "Iterates over set bits and stops once no active bits remain.",
           "warnings": []
         },
         {
@@ -136,17 +136,17 @@
             "additions": 5,
             "deletions": 10
           },
-          "approachId": "approach-1",
+          "approachId": "adjacency-bitsets",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Uses trailing_zeros and Brian Kernighan’s bit-clearing technique to process set bits more directly.",
+          "shortChangeSummary": "Uses trailing-zero counting and clears the lowest set bit to visit neighbors efficiently.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Disjoint-set union with edge counting",
-      "summary": "Uses DSU to construct connected components while maintaining each component’s vertex and edge counts. A component is complete when its edge count equals the maximum possible number of edges for its vertex count.",
+      "id": "dsu-edge-count",
+      "title": "Union-find with component edge counts",
+      "summary": "Use DSU to form connected components while tracking each component’s vertex and edge counts. A component is complete when its edge count equals the number of possible vertex pairs.",
       "order": 1,
       "revisions": [
         {
@@ -171,9 +171,9 @@
             "additions": 31,
             "deletions": 25
           },
-          "approachId": "approach-2",
+          "approachId": "dsu-edge-count",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces adjacency validation with union-find, tracking component sizes and edge counts to test completeness using n(n−1)/2.",
+          "shortChangeSummary": "Replaces adjacency-row checks with DSU and tests each component using its vertex and edge counts.",
           "warnings": []
         }
       ]

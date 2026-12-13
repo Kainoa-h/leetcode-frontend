@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-06-01T21:52:08+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "d87fecf1aae472f1457ee4bb7f18b630ab6dd4b2257136c8b09a8e88ffe73ef4"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Greedy sorting with every third candy free",
-      "summary": "Sort candy costs in descending order, then pay for the two most expensive candies in each group of three while receiving the third for free. This greedy strategy minimizes the total cost.",
+      "id": "1",
+      "title": "Sort prices and skip every third candy",
+      "summary": "Sort prices from highest to lowest, then pay for two candies in each group of three and get the third free. The revisions differ only in how they express this grouping and summation.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented the greedy solution with descending sort and a state counter that skips every third candy.",
+          "shortChangeSummary": "Sorts prices descending and uses a counter to skip every third price.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 1,
             "deletions": 12
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactored the same greedy strategy into a functional chunks-based implementation, summing the first two candies from each group of three.",
+          "shortChangeSummary": "Keeps the same sorting strategy, using chunks and iterator operations to sum the first two prices in each group of three.",
           "warnings": []
         }
       ]

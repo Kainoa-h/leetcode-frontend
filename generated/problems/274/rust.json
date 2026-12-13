@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-26T01:45:37+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "9ab5ca10e9331b6c53ad349012e2cc1b1a84139e2d7da6f962c8fba5b742158c"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Descending sort and scan",
-      "summary": "Sort citations in descending order, then determine the largest prefix whose citation counts meet its size. Revision 2 refines the same strategy with in-place unstable sorting and an iterator-based scan.",
+      "id": "sorting-and-scan",
+      "title": "Sort citations, then scan",
+      "summary": "Sort citations in descending order and find the largest prefix whose papers each meet the prefix’s citation threshold.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "time: O(nlogn)\nspace: O(n) # should have used mut and unstable sort",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "sorting-and-scan",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces descending sorting by cloning the input, followed by a manual scan to compute the H-index.",
+          "shortChangeSummary": "Sorts a cloned vector descending and scans it to determine the H-index.",
           "warnings": []
         },
         {
@@ -82,17 +82,17 @@
             "additions": 9,
             "deletions": 17
           },
-          "approachId": "approach-1",
+          "approachId": "sorting-and-scan",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Keeps the sorting strategy while using in-place unstable sorting and a concise iterator-based prefix scan.",
+          "shortChangeSummary": "Keeps the sorting strategy but uses an unstable sort and a concise iterator prefix count.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Bucket counting",
-      "summary": "Counts papers into citation-count buckets, capping citations at the number of papers, then scans buckets from high to low while accumulating counts. This changes the core strategy from sorting to frequency counting.",
+      "id": "bucket-counting",
+      "title": "Bucket citation counts",
+      "summary": "Count papers in citation buckets, capping counts at the number of papers, then accumulate from the highest bucket downward to find the H-index.",
       "order": 1,
       "revisions": [
         {
@@ -117,9 +117,9 @@
             "additions": 41,
             "deletions": 23
           },
-          "approachId": "approach-2",
+          "approachId": "bucket-counting",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces sorting with O(n) bucket counting and a reverse cumulative scan to find the H-index.",
+          "shortChangeSummary": "Replaces sorting with capped citation buckets and a reverse cumulative count.",
           "warnings": []
         }
       ]

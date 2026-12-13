@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-03-29T18:54:40+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "7d70f3f5851059b26fade3d570e18625dbcb948fbab5c6776ca1050a9d16afd2"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Swap removals with elements from the end",
-      "summary": "Scans the array with two pointers and replaces each removed value with an element from the back. This achieves in-place removal without preserving element order.",
+      "id": "swap-from-end",
+      "title": "Replace matches from the end",
+      "summary": "Scan from both ends, replacing each matching element with the current tail element and shrinking the active range. Return the remaining range length; the retained elements need not preserve order.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "time: O(n)\nspace: O(1)",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "swap-from-end",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a front scan and back pointer to replace matching values, decrementing the resulting length in place.",
+          "shortChangeSummary": "Uses a two-pointer scan and swaps in elements from the end whenever the current element matches the value.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
+      "id": "stable-compaction",
       "title": "Compact non-matching elements",
-      "summary": "Scans every element and overwrites the array from the front with values that do not match the target. This preserves the relative order of retained elements while using constant extra space.",
+      "summary": "Scan the array and overwrite its prefix with each element that does not match the value. Return the number of retained elements, preserving their relative order.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 5,
             "deletions": 10
           },
-          "approachId": "approach-2",
+          "approachId": "stable-compaction",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the two-pointer swapping logic with direct compaction using an enhanced for-loop and a write index.",
+          "shortChangeSummary": "Replaces the end-swap strategy with a direct-write pass that compacts non-matching elements into the prefix.",
           "warnings": []
         }
       ]

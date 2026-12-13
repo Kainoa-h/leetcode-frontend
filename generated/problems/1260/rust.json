@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-20T17:26:19+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "cc084145da77a9fa4ca27e9f1293a94336b7a228371cdfdc4ab4fd0211a29973"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Flatten and rotate",
-      "summary": "Flattens the 2D grid into a one-dimensional vector, rotates it right by the normalized shift, then reconstructs the rows.",
+      "id": "1",
+      "title": "Flatten, rotate, and reshape",
+      "summary": "Flatten the grid into a one-dimensional vector, rotate it right by k positions, then split it back into rows.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented grid shifting by flattening the elements, applying an in-place right rotation, and rebuilding the 2D structure.",
+          "shortChangeSummary": "Collects the grid into a flat vector, rotates it right, and rebuilds the 2D grid.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
+      "id": "2",
       "title": "In-place reversal rotation",
-      "summary": "Treats the 2D grid as a logical one-dimensional array and performs a right rotation using three reversals directly on the existing grid.",
+      "summary": "Treat the grid as a row-major sequence and perform a right rotation using three reversals, mapping sequence indices to grid coordinates. This avoids creating a separate flattened vector.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 21,
             "deletions": 5
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaced the flattened allocation with three in-place reversals, reducing extra storage while retaining the same shift behavior.",
+          "shortChangeSummary": "Replaces flattening and rebuilding with three reversals directly on the grid; returns early when the effective shift is zero.",
           "warnings": []
         }
       ]

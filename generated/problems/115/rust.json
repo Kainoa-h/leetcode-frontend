@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-06T21:52:02+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "abb185111763ea78846ed3c55960571c2f2af3c9dd1cab9e2bb857674c25a672"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Recursive subsequence counting with memoization",
-      "summary": "Recursively explores matching characters of s against t to count distinct subsequences. Memoization is added to reuse overlapping subproblems, but the revision remains marked wrong for performance reasons.",
+      "id": "recursive-memoized",
+      "title": "Recursive subsequence counting",
+      "summary": "Recursively tries matching positions in the source for each target character. The second revision adds memoization; it is still marked wrong/TLE.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "recursive-memoized",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a naive recursive enumeration of matching subsequences, but it is marked wrong and includes debugging output. The recursion has incorrect handling of some starting states.",
+          "shortChangeSummary": "Introduces recursive counting by trying source positions matching each target character; marked wrong.",
           "warnings": []
         },
         {
@@ -82,17 +82,17 @@
             "additions": 22,
             "deletions": 21
           },
-          "approachId": "approach-1",
+          "approachId": "recursive-memoized",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Fixes the recursive indexing and adds a HashMap keyed by string positions for memoization. It remains marked wrong as still TLE.",
+          "shortChangeSummary": "Reworks recursion to use source and target indices and memoizes states in a HashMap; still marked wrong/TLE.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "One-dimensional bottom-up dynamic programming",
-      "summary": "Uses a one-dimensional DP array where dp[j] counts ways to form the first j characters of t while scanning s. Iterating target positions backward preserves the previous state for each character.",
+      "id": "iterative-dp",
+      "title": "One-dimensional dynamic programming",
+      "summary": "Counts target subsequences with a one-dimensional DP array, updating target positions in reverse for each source character.",
       "order": 1,
       "revisions": [
         {
@@ -117,9 +117,9 @@
             "additions": 8,
             "deletions": 31
           },
-          "approachId": "approach-2",
+          "approachId": "iterative-dp",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces recursive memoization with an iterative one-dimensional DP solution. It processes t backward for each character of s and uses i64 storage before returning the result as i32.",
+          "shortChangeSummary": "Replaces recursion with reverse-order, one-dimensional dynamic programming; marked correct.",
           "warnings": []
         }
       ]

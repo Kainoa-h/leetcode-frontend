@@ -18,22 +18,22 @@
   },
   "statistics": {
     "revisionCount": 2,
-    "approachCount": 1,
+    "approachCount": 2,
     "incorrectRevisionCount": 0,
     "firstCommittedAt": "2026-06-06T23:21:41+08:00",
     "lastCommittedAt": "2026-06-06T23:27:15+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "e280709720f37e50077916bac7a945411624786b0cc44673a8dd46e65f32de8a"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Prefix and running-sum computation",
-      "summary": "Compute the sum on each side of every element and return the absolute differences. The second revision optimizes the same strategy by deriving each right sum from the total and current left sum without auxiliary arrays.",
+      "title": "Build prefix and suffix sums",
+      "summary": "Compute the sum to the left of each element with a forward scan and the sum to the right with a reverse scan. Zip the sums and take their absolute differences.",
       "order": 0,
       "revisions": [
         {
@@ -57,9 +57,17 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Build left-prefix and right-suffix sum arrays, then zip them to compute each absolute difference.",
+          "shortChangeSummary": "Creates separate left- and right-sum vectors, then computes each absolute difference.",
           "warnings": []
-        },
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Use total sum and a running left sum",
+      "summary": "Compute the array’s total once, then traverse it while maintaining the sum to the left. Derive each right sum by subtracting the left sum and current element from the total.",
+      "order": 1,
+      "revisions": [
         {
           "sha": "0253780184f36047432a0b3ff5b1d6f031e18fe4",
           "shortSha": "0253780",
@@ -82,9 +90,9 @@
             "additions": 9,
             "deletions": 24
           },
-          "approachId": "1",
-          "narrativeIndex": 1,
-          "shortChangeSummary": "Optimize to one traversal after computing the total sum, maintaining the left sum and deriving each right sum without extra arrays.",
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Replaces the two sum vectors with a total-sum calculation and one running left sum.",
           "warnings": []
         }
       ]

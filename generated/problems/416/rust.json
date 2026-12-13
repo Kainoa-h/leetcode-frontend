@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-16T10:17:12+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "60e3823d0020167cfe5d759cef2ac691959672a30a6002e9a5bda3c65747972f"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "1",
       "title": "One-dimensional subset-sum dynamic programming",
-      "summary": "Compute whether a subset can reach half of the total sum using a one-dimensional boolean DP array updated in reverse order. This determines whether the numbers can be partitioned into two equal-sum subsets.",
+      "summary": "Track which sums up to half the total can be formed, updating the boolean table in descending order for each number. The second revision tightens the inner-loop bounds and simplifies the DP update without changing the strategy.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a reverse-updated one-dimensional boolean DP targeting half the total sum, with an early exit when the target becomes reachable.",
+          "shortChangeSummary": "Introduces a one-dimensional DP table and updates reachable sums in descending order, stopping when half the total is reachable.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 9,
             "deletions": 11
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Keeps the same subset-sum DP strategy while using usize consistently, restricting the inner loop to valid indices, and returning immediately when the target is reached.",
+          "shortChangeSummary": "Uses `usize` for the target and iterates only over sums that can include the current number, simplifying the update and returning early when the target is reached.",
           "warnings": []
         }
       ]

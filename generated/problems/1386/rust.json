@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-19T16:25:04+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "dae74c70a175de285b608a676fe514e20f784c3e1698e3c0680f68ff2586ce80"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Full seat-matrix simulation",
-      "summary": "Allocates a boolean seat array for every cinema row, marks reservations, and greedily checks the three possible family blocks in each row. This version is marked wrong and can run out of memory for large n.",
+      "id": "dense-row-scan",
+      "title": "Dense seat grid and row-by-row evaluation",
+      "summary": "Allocate a seat-availability array for every cinema row, mark reservations, then evaluate each row. Revision 1 is marked wrong (OOM).",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "dense-row-scan",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial implementation using a full n-by-10 seat matrix and greedy placement of family blocks, with debug output. It is marked wrong due to OOM.",
+          "shortChangeSummary": "Builds a full seat grid and greedily checks the three possible family blocks in each row; marked wrong (OOM).",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Sort and process reserved rows",
-      "summary": "Sorts reservations by row, groups reservations belonging to the same row, and processes each group with a local ten-seat boolean array. Unreserved rows contribute two families directly.",
+      "id": "sorted-row-groups",
+      "title": "Sort reservations and process rows in groups",
+      "summary": "Sort reservations by row, group each row’s reservations, and evaluate only rows with reservations; add two families for each unreserved row. Revision 3 switches the row representation to bit masks.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 10,
             "deletions": 12
           },
-          "approachId": "approach-2",
+          "approachId": "sorted-row-groups",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the full seat matrix with sorted row groups, tracking only rows containing reservations and adding two families for each untouched row.",
+          "shortChangeSummary": "Sorts reservations and processes each row group with a Boolean seat array, adding two families for unreserved rows.",
           "warnings": []
         },
         {
@@ -117,17 +117,17 @@
             "additions": 18,
             "deletions": 11
           },
-          "approachId": "approach-2",
+          "approachId": "sorted-row-groups",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Keeps the sorted/grouped strategy but represents reserved seats with bitmasks and evaluates the three family intervals using bit operations.",
+          "shortChangeSummary": "Keeps the sorted grouping strategy but represents reserved seats as a bit mask and tests the possible blocks with masks.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-3",
-      "title": "HashMap of reserved-row bitmasks",
-      "summary": "Builds a hash map from row numbers to reserved-seat bitmasks without sorting the reservations. It counts two families for rows with no relevant reservations and evaluates each affected row with interval masks.",
+      "id": "hashmap-row-masks",
+      "title": "Aggregate row masks in a hash map",
+      "summary": "Accumulate reserved-seat masks directly by row in a hash map, then count families for occupied rows and account for untouched rows. Revision 5 simplifies the occupied-row count using a filter.",
       "order": 2,
       "revisions": [
         {
@@ -152,9 +152,9 @@
             "additions": 21,
             "deletions": 20
           },
-          "approachId": "approach-3",
+          "approachId": "hashmap-row-masks",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Changes from sorting and contiguous grouping to a HashMap that aggregates reservation masks by row, while retaining bitmask-based interval checks.",
+          "shortChangeSummary": "Replaces sorting and grouping with direct per-row mask aggregation in a hash map, then evaluates each occupied row.",
           "warnings": []
         },
         {
@@ -179,9 +179,9 @@
             "additions": 7,
             "deletions": 14
           },
-          "approachId": "approach-3",
+          "approachId": "hashmap-row-masks",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies affected-row handling: because only seats 2 through 9 create map entries, each affected row contributes at most one family. Counts rows with any available family interval instead of branching over the three cases.",
+          "shortChangeSummary": "Keeps hash-map aggregation and replaces the occupied-row decision loop with a filter count.",
           "warnings": []
         }
       ]

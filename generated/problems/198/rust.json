@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-07T14:45:24+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "0822a7c046bb58f140f595b719e5a6d0ef9dae5582ded543feeccc1429f9c544"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Parity-based greedy accumulation",
-      "summary": "Sums values at even and odd indices separately and returns the larger total. This greedy strategy is incorrect because the optimal robbery pattern need not follow a fixed parity.",
+      "id": "1",
+      "title": "Parity-based greedy sums",
+      "summary": "Adds values at even and odd indices separately, then returns the larger sum. This greedy strategy is marked wrong because it does not account for the values’ magnitudes.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Attempts to solve the problem greedily by comparing the sums of houses at even and odd indices. This approach is marked wrong because it can miss the optimal non-adjacent selection.",
+          "shortChangeSummary": "Sums alternating positions and chooses the larger total; marked wrong.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Dynamic programming with rolling state",
-      "summary": "Uses the recurrence that the best result at each house is the maximum of skipping it or adding its value to the result from two houses earlier. The implementation evolves from a full one-dimensional table to constant-space state and then a fold expression.",
+      "id": "2",
+      "title": "Dynamic programming",
+      "summary": "Tracks the best achievable total while processing houses, choosing between skipping the current house and robbing it alongside the best total from two houses earlier. Later revisions retain this recurrence while reducing storage and making the implementation more concise.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 7,
             "deletions": 9
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the incorrect greedy strategy with one-dimensional dynamic programming, storing the best result through each index.",
+          "shortChangeSummary": "Introduces array-based DP, storing the best total through each house.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 6,
             "deletions": 7
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Preserves the dynamic programming recurrence while reducing storage to two rolling state values.",
+          "shortChangeSummary": "Replaces the DP array with a pair of rolling state values.",
           "warnings": []
         },
         {
@@ -144,9 +144,9 @@
             "additions": 3,
             "deletions": 7
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Refactors the rolling dynamic program into an iterator fold without changing the underlying strategy.",
+          "shortChangeSummary": "Expresses the same rolling DP update as an iterator fold.",
           "warnings": []
         }
       ]

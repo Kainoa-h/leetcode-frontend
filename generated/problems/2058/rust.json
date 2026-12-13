@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-02T22:48:16+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "9820dcd74c5c27a6c26281dca62a6c9f340011b8e6b1476be78f89468d7ab964"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Single-pass critical-point tracking",
-      "summary": "Scan the linked list once while tracking the first and most recent critical points, the minimum adjacent critical-point distance, and the maximum distance between the first and last points. Later revisions simplify state management, traversal, and Rust ownership without changing the core strategy.",
+      "id": "one-pass-critical-point-scan",
+      "title": "Single-pass linked-list scan",
+      "summary": "Scan each interior node once, detecting critical points while tracking their first and most recent indices and the smallest adjacent gap. Compute the maximum distance from the first and last critical points; return [-1, -1] if fewer than two are found.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduced a one-pass scan that detects local extrema and tracks the first, recent, minimum-distance, and maximum-distance critical points.",
+          "shortChangeSummary": "Introduces the one-pass scan with first/recent critical indices and minimum/maximum distance tracking.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 22,
             "deletions": 21
           },
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Fixed the first critical point being processed twice and simplified traversal using borrowed node references and sentinel distance values.",
+          "shortChangeSummary": "Reworks the scan to continue normally after the first critical point and uses borrowed node references.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 1,
             "deletions": 1
           },
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Removed an unnecessary maximum comparison because each newly found critical point is later than the previous one.",
+          "shortChangeSummary": "Assigns the maximum distance directly from the first critical point, since later critical indices increase.",
           "warnings": []
         },
         {
@@ -136,9 +136,9 @@
             "additions": 7,
             "deletions": 10
           },
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Eliminated explicit maximum-distance tracking and computed the final distance from the first and last critical points.",
+          "shortChangeSummary": "Derives the maximum distance from the stored first and last critical indices, simplifying the tracked state.",
           "warnings": []
         },
         {
@@ -163,9 +163,9 @@
             "additions": 5,
             "deletions": 5
           },
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 4,
-          "shortChangeSummary": "Changed traversal to take ownership of each node and detach its successor instead of borrowing through the list.",
+          "shortChangeSummary": "Traverses by taking ownership of each next node rather than borrowing it.",
           "warnings": []
         },
         {
@@ -190,9 +190,9 @@
             "additions": 12,
             "deletions": 13
           },
-          "approachId": "approach-1",
+          "approachId": "one-pass-critical-point-scan",
           "narrativeIndex": 5,
-          "shortChangeSummary": "Simplified the loop by handling the first successor separately and iterating directly while each current node has a next node.",
+          "shortChangeSummary": "Simplifies the owned-node traversal and returns early when the list has fewer than two nodes.",
           "warnings": []
         }
       ]

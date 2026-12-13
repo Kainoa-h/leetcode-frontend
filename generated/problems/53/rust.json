@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-17T23:08:22+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "12ee19edca7cd1f540de4b0e0eb56754f93e2d179d125667f97abcbd7d4169fb"
   },
   "approaches": [
     {
-      "id": "prefix-sum-minimum",
-      "title": "Prefix Sum with Minimum Prefix Tracking",
-      "summary": "Tracks the running prefix sum and the smallest prefix seen so far. The maximum subarray sum is the largest difference between the current prefix and a prior minimum prefix.",
+      "id": "prefix_minimum",
+      "title": "Prefix sums with a running minimum",
+      "summary": "Tracks the cumulative sum and its smallest prior value. The difference gives the best subarray sum ending at each position.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "prefix-sum-minimum",
+          "approachId": "prefix_minimum",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Computes the maximum subarray sum using running prefix sums and the minimum prefix encountered so far.",
+          "shortChangeSummary": "Computes the best sum as the current prefix sum minus the smallest prefix sum seen so far.",
           "warnings": []
         }
       ]
     },
     {
       "id": "kadane",
-      "title": "Kadane's Algorithm",
-      "summary": "Tracks the best subarray sum ending at the current position and the best sum seen globally. Each element either extends the current subarray or starts a new one.",
+      "title": "Kadane’s algorithm",
+      "summary": "Tracks the best subarray sum ending at the current element, either extending the previous subarray or starting anew.",
       "order": 1,
       "revisions": [
         {
@@ -92,7 +92,7 @@
           },
           "approachId": "kadane",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces prefix-minimum tracking with Kadane's recurrence, maintaining the best ending-at-current sum and global maximum.",
+          "shortChangeSummary": "Replaces prefix-minimum tracking with Kadane’s recurrence and maintains the best sum seen so far.",
           "warnings": []
         }
       ]

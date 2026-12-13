@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-26T14:14:10+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "39cc08d7b734ea94018817b9d6fdde7dd44fd91b2e6873ae332b911edbca1e5b"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "Sliding window over substrings containing exactly k ones",
-      "summary": "Maintains a two-pointer window and tracks the number of ones to examine candidate substrings. The initial version additionally tracked a numeric binary value, while later revisions directly compared substring length and lexicographic order and trimmed leading zeros more efficiently.",
+      "id": "sliding-window",
+      "title": "Sliding window with one-count tracking",
+      "summary": "Use a two-pointer window to find substrings containing exactly k ones, then select the shortest and lexicographically smallest. The revisions change how candidates are compared and how the window is tightened.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "sliding-window",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduced a sliding-window approach that tracks the count of ones and compares candidates using their binary numeric values. This revision was marked wrong and limited binary-value tracking to 63 characters.",
+          "shortChangeSummary": "Tracks a numeric binary value to break ties between equal-length windows; this revision is marked wrong.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 25,
             "deletions": 27
           },
-          "approachId": "1",
+          "approachId": "sliding-window",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Removed binary-value tracking and compared candidate strings directly by length and lexicographic order. Also cleaned up the window implementation and removed debug output.",
+          "shortChangeSummary": "Replaces numeric tracking with direct string comparisons while retaining the sliding-window strategy.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 25,
             "deletions": 40
           },
-          "approachId": "1",
+          "approachId": "sliding-window",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Refactored the same two-pointer strategy into a forward loop that trims leading zeros before evaluating each candidate. Simplified best-candidate selection with tuple comparison and restored broader test coverage.",
+          "shortChangeSummary": "Tightens the window by removing leading zeroes when it reaches k ones, and compares candidates by length and then lexicographic order.",
           "warnings": []
         }
       ]

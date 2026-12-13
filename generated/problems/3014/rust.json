@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-30T10:04:52+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "e1008c057b75d228bb9e53add415bb08ef6a76bd1e16cd914a2f0f23ba544850"
   },
   "approaches": [
     {
       "id": "approach-1",
-      "title": "Position-based push-cost summation",
-      "summary": "Computes the minimum pushes by assigning each character a cost based on its position in groups of eight. The implementation evolves from grouped iteration to per-character accumulation and finally a closed-form arithmetic sum.",
+      "title": "Sum push costs by groups of eight",
+      "summary": "Assign each character a cost based on its position in groups of eight, then sum those costs. The revisions change how the same tiered sum is computed, from grouped accumulation to per-character iteration and a closed-form formula.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "approach-1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a loop over groups of up to eight characters, multiplying each group size by its push depth.",
+          "shortChangeSummary": "Accumulates costs by groups of up to eight characters, increasing the cost tier for each group.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "approach-1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies the calculation to sum each character's push depth directly with integer division.",
+          "shortChangeSummary": "Iterates over each character and adds its tier cost using its index.",
           "warnings": []
         },
         {
@@ -111,7 +111,7 @@
           },
           "approachId": "approach-1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Replaces iteration with a closed-form formula using complete groups and the remaining characters.",
+          "shortChangeSummary": "Replaces iteration with a closed-form sum for complete groups and the remainder.",
           "warnings": []
         }
       ]

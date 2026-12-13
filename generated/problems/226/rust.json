@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-27T17:16:21+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "26aefd7e6eacbd84a4d6efc0915fb04459b369754ea4920491ae3426a48e8ab1"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "Recursive in-place tree inversion",
-      "summary": "Recursively visits each node and swaps its left and right children in place using Rust reference-counted interior mutability. The root is returned after the entire tree is inverted.",
+      "id": "recursive-in-place",
+      "title": "Recursive in-place inversion",
+      "summary": "Recursively swap each node’s left and right children, then invert both resulting subtrees. Both revisions use this same strategy.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "recursive-in-place",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements recursive in-place inversion by taking and swapping each node’s children, then recursively processing both subtrees.",
+          "shortChangeSummary": "Swaps the child links using take(), then recursively inverts each child.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 10,
             "deletions": 14
           },
-          "approachId": "1",
+          "approachId": "recursive-in-place",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the same recursive inversion strategy to use `mem::swap` and pass optional node references, improving borrowing semantics and simplifying child access.",
+          "shortChangeSummary": "Keeps the recursive swap strategy but uses mem::swap and an Option-based helper for borrowing.",
           "warnings": []
         }
       ]

@@ -18,22 +18,22 @@
   },
   "statistics": {
     "revisionCount": 3,
-    "approachCount": 2,
+    "approachCount": 1,
     "incorrectRevisionCount": 1,
     "firstCommittedAt": "2026-09-30T16:57:17+08:00",
     "lastCommittedAt": "2026-09-30T16:57:17+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "fc2958b8dcc39504b54e2218e26f533df49c3864880e5db7d72ceb25edf914e0"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Set-based dynamic programming",
-      "summary": "Tracks the set of possible balance values at each grid cell using rolling-column dynamic programming. Revision 1 is marked wrong; revision 2 adds validity checks and prevents negative balances.",
+      "title": "Grid dynamic programming over reachable balances",
+      "summary": "For each cell, track the reachable unmatched-parenthesis balances from paths arriving above or from the left. The final cell is valid if balance zero is reachable.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial rolling DP using HashSet balance states, retaining states that can still reach the endpoint. Marked wrong.",
+          "shortChangeSummary": "Introduces rolling-column HashSet DP for reachable balances; this revision is marked wrong.",
           "warnings": []
         },
         {
@@ -84,17 +84,9 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Adds parity and endpoint early exits, and filters states to nonnegative balances within the remaining path distance.",
+          "shortChangeSummary": "Keeps the same DP and adds feasibility checks for path length and endpoint characters, plus a nonnegative-balance constraint.",
           "warnings": []
-        }
-      ]
-    },
-    {
-      "id": "2",
-      "title": "Bitmask dynamic programming",
-      "summary": "Replaces HashSet balance states with bitmasks, where each bit represents a reachable balance. This materially changes the state representation and improves the implementation's performance.",
-      "order": 1,
-      "revisions": [
+        },
         {
           "sha": "c4c300a7466a3ff4acfadf5068062afac5588a8f",
           "shortSha": "c4c300a",
@@ -117,9 +109,9 @@
             "additions": 11,
             "deletions": 24
           },
-          "approachId": "2",
-          "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces HashSet state tracking with u128 bitmask propagation using shifts and unions.",
+          "approachId": "1",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Preserves the grid DP while encoding reachable balances as bits in a u128 mask for bit-parallel state updates.",
           "warnings": []
         }
       ]

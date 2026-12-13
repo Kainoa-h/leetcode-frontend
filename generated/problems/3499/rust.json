@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-21T09:16:03+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "86a9b2aedf035ecd0d41a771abe386adb1a22987cb86a894c7f2f4cadafb3533"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "Run-length encoding and zero-block trade evaluation",
-      "summary": "Compresses the binary string into runs, counts existing active sections, and finds the best pair of neighboring zero runs surrounding a one run to maximize the gain. Revision 2 preserves this strategy while processing runs incrementally.",
+      "id": "run_length_encoding",
+      "title": "Run-length scan",
+      "summary": "Group consecutive equal bits into runs, count the active sections, and use zero-run lengths to compute the best additional gain. The second revision performs the scan directly over chunks instead of storing a compressed run list.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "run_length_encoding",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Builds an explicit run-length encoding, then scans three-run windows to find the maximum zero-run gain and adds it to the total number of ones.",
+          "shortChangeSummary": "Builds a run-length-encoded vector, examines windows of three runs for the gain, and adds that gain to the total number of ones.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 12,
             "deletions": 24
           },
-          "approachId": "1",
+          "approachId": "run_length_encoding",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the same run-based computation to use `chunk_by`, tracking total ones and the best adjacent zero-run gain without storing all runs.",
+          "shortChangeSummary": "Scans equal-byte chunks directly, accumulating the total ones and tracking zero-run lengths to compute the maximum gain without storing the runs.",
           "warnings": []
         }
       ]

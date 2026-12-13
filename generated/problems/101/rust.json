@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-18T17:52:00+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "987c49efc51bccad91b16d2c9ac842aedaa49b74d87e0c5b8230551268833042"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "recursive-mirrored-dfs",
       "title": "Recursive mirrored DFS",
-      "summary": "Recursively compares corresponding nodes from the left and right subtrees in mirrored positions. It treats matching absence as symmetric and mismatched structure or values as asymmetric.",
+      "summary": "Recursively compare opposite sides of the tree, checking that paired nodes have equal values and their children match in mirrored order.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "recursive-mirrored-dfs",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a recursive helper that compares mirrored child pairs using simultaneous depth-first traversal. The root’s two subtrees are handled explicitly before recursion.",
+          "shortChangeSummary": "Recursively compares mirrored child pairs, with separate matching logic for outward and inward children.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 18,
             "deletions": 28
           },
-          "approachId": "approach-1",
+          "approachId": "recursive-mirrored-dfs",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the helper to accept optional child references directly, consolidating null handling and simplifying the root case. The mirrored recursive DFS strategy remains unchanged.",
+          "shortChangeSummary": "Uses one recursive helper that accepts optional nodes, handling empty trees and mismatched child presence directly.",
           "warnings": []
         }
       ]

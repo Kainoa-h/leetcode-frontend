@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-24T20:51:37+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "f4ec94c68423ab9600a380ad83977dd59cb9c99d80bf2bc6519713498a5d054b"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "In-place two-pointer filtering",
-      "summary": "Scans the sorted array while writing accepted values in place, allowing each value to appear at most twice. Revision 2 simplifies the state tracking by comparing each candidate with the value two positions behind the write pointer.",
+      "id": "1",
+      "title": "In-place two-pointer compaction",
+      "summary": "Scan the sorted array and write allowed values into the front in place, using a read index and a write index. The revisions differ in how they determine whether a value can be kept.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Tracks the previous value and its occurrence count while compacting allowed elements in place. Handles duplicate runs by retaining at most two copies.",
+          "shortChangeSummary": "Track the current value and its run count, writing at most two copies of each value.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 8,
             "deletions": 11
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the same in-place strategy to compare each candidate with the element two output positions earlier, eliminating explicit count and previous-value state. Adds an early return for arrays shorter than three elements.",
+          "shortChangeSummary": "Handle arrays shorter than three directly, then keep a value only when it differs from the element two positions behind the write index.",
           "warnings": []
         }
       ]

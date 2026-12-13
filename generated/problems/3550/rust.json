@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-24T17:40:19+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "f9a9534500d414e703d457fc04dcfdf5ec50ff91dc1c3be8bbe3c77b7df1d716"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Linear scan with digit-sum matching",
-      "summary": "Iterate through the numbers in index order, compute each number's digit sum, and return the first index where it matches. Return -1 when no index qualifies.",
+      "id": "digit-sum-scan",
+      "title": "Scan indices and compare digit sums",
+      "summary": "Visit elements in order, compute each element’s digit sum, and return the first index where it equals the index; return -1 if none match. The revisions vary only how the scan and digit-sum calculation are expressed.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "digit-sum-scan",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented a direct loop that computes digit sums and returns the first matching index.",
+          "shortChangeSummary": "Uses an explicit loop and repeated division to compute digit sums, returning the first matching index.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 7,
             "deletions": 4
           },
-          "approachId": "approach-1",
+          "approachId": "digit-sum-scan",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactored the scan to use iterator find_map while retaining the same digit-by-digit sum calculation.",
+          "shortChangeSummary": "Expresses the ordered scan with `find_map`, preserving the same repeated-division digit-sum calculation.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 5,
             "deletions": 7
           },
-          "approachId": "approach-1",
+          "approachId": "digit-sum-scan",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Extracted digit-sum computation into a closure and used position with map_or to find the matching index.",
+          "shortChangeSummary": "Extracts digit-sum calculation into a closure and uses `position` to find the first match.",
           "warnings": []
         },
         {
@@ -136,9 +136,9 @@
             "additions": 8,
             "deletions": 8
           },
-          "approachId": "approach-1",
+          "approachId": "digit-sum-scan",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Replaced the digit-sum loop with an iterator based on successors, preserving the same linear scan strategy.",
+          "shortChangeSummary": "Computes digit sums with `std::iter::successors` and formats the existing `position` scan across multiple lines.",
           "warnings": []
         }
       ]

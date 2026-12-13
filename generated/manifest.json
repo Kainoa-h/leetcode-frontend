@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "sourceRepository": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
-  "sourceHeadSha": "42230a06ca3403c35d45aee77270425bceaba29f",
-  "generatedAt": "2026-12-13T04:25:40.492Z",
+  "sourceHeadSha": "7f7710da043b8900ba8146790aeb439cc185ded8",
+  "generatedAt": "2026-12-13T16:38:04.749Z",
   "parserVersion": "1",
   "promptVersion": "7",
   "processedCommits": {
@@ -3904,6 +3904,13 @@
         "1844/rust"
       ],
       "processedAt": "2026-12-13T04:25:40.492Z"
+    },
+    "7f7710da043b8900ba8146790aeb439cc185ded8": {
+      "contentHash": "c27ccfc569e772e8957746111058152d24dbb2b95c66393413ab170786f81ef8",
+      "affectedGroups": [
+        "1844/rust"
+      ],
+      "processedAt": "2026-12-13T16:38:04.749Z"
     }
   },
   "groups": {
@@ -3923,9 +3930,9 @@
       "inputHash": "30b300e22171bcb3b8c064f783ed5c8ceff9c71327f1694c6e6bee682c10d958",
       "outputPath": "generated/problems/100/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1009/rust": {
       "problemId": 1009,
@@ -3933,9 +3940,9 @@
       "inputHash": "2780541dfd36d00e78fe4d87275dc3f38a19ede7d05c1aed6adc2f79699dd001",
       "outputPath": "generated/problems/1009/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "101/rust": {
       "problemId": 101,
@@ -3943,9 +3950,9 @@
       "inputHash": "987c49efc51bccad91b16d2c9ac842aedaa49b74d87e0c5b8230551268833042",
       "outputPath": "generated/problems/101/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1021/rust": {
       "problemId": 1021,
@@ -3963,9 +3970,9 @@
       "inputHash": "eb08d5e10da9628ec9957fd2a89115b48766f46bbe887d43ed95bfcc5299e8da",
       "outputPath": "generated/problems/104/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "105/rust": {
       "problemId": 105,
@@ -3973,9 +3980,9 @@
       "inputHash": "b56004c3b7942992cc32fa67f715a6086c5f1954c2d806613e949a1b6d4f3a14",
       "outputPath": "generated/problems/105/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1081/rust": {
       "problemId": 1081,
@@ -3993,9 +4000,9 @@
       "inputHash": "5f0085c41709efc257f6610a0020edbec40d362023c447a38a78fc272514922c",
       "outputPath": "generated/problems/11/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1111/rust": {
       "problemId": 1111,
@@ -4003,9 +4010,9 @@
       "inputHash": "9b36f5d0d92981160bafce103d0c825708f498a0059fcde768c3dccabb4fee2c",
       "outputPath": "generated/problems/1111/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "115/rust": {
       "problemId": 115,
@@ -4013,9 +4020,9 @@
       "inputHash": "abb185111763ea78846ed3c55960571c2f2af3c9dd1cab9e2bb857674c25a672",
       "outputPath": "generated/problems/115/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1189/rust": {
       "problemId": 1189,
@@ -4033,9 +4040,9 @@
       "inputHash": "422aac2f0c359846df2a74702565fd1d95c094d32bed6783263b984c5f019f13",
       "outputPath": "generated/problems/1190/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "12/rust": {
       "problemId": 12,
@@ -4043,9 +4050,9 @@
       "inputHash": "5db1148dc41de5143bc00e5b047cda6bab24e5bc80ef46aab09993aebd6ac7b1",
       "outputPath": "generated/problems/12/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "120/rust": {
       "problemId": 120,
@@ -4053,9 +4060,9 @@
       "inputHash": "7c0d971e68e1698e7698151e1eb6a8923a34340fc480c90a02c203d3c706c4eb",
       "outputPath": "generated/problems/120/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1202/rust": {
       "problemId": 1202,
@@ -4073,9 +4080,9 @@
       "inputHash": "47db216a482b295c621119b2aa72507268d48a175a9bc0337b3cad8d8be63f7d",
       "outputPath": "generated/problems/121/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "122/rust": {
       "problemId": 122,
@@ -4083,9 +4090,9 @@
       "inputHash": "9dbec4e15a608e6d85fa9caadfcc5d502f40c5b0be3b92926bff3f5e7f814043",
       "outputPath": "generated/problems/122/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "125/rust": {
       "problemId": 125,
@@ -4113,9 +4120,9 @@
       "inputHash": "cc084145da77a9fa4ca27e9f1293a94336b7a228371cdfdc4ab4fd0211a29973",
       "outputPath": "generated/problems/1260/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "128/rust": {
       "problemId": 128,
@@ -4123,9 +4130,9 @@
       "inputHash": "bced11a0ede0afacf94eb503354b14b93ebc25d38a4e6d13148c59324afd10c3",
       "outputPath": "generated/problems/128/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1288/rust": {
       "problemId": 1288,
@@ -4143,9 +4150,9 @@
       "inputHash": "5ed09a0b159118f687e73a3627ce30332a392d030a8beae8079a76e26f3ae1e4",
       "outputPath": "generated/problems/1291/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "13/rust": {
       "problemId": 13,
@@ -4153,9 +4160,9 @@
       "inputHash": "fe0d8bd6e1108d760754e42668ada4505abbc480897c41a4230ca6cce28662ff",
       "outputPath": "generated/problems/13/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "130/rust": {
       "problemId": 130,
@@ -4163,9 +4170,9 @@
       "inputHash": "a9381ea8e27ae7721b327223b69cc0319ffda15f73aa7bd0459d6404d9e89d8f",
       "outputPath": "generated/problems/130/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1331/rust": {
       "problemId": 1331,
@@ -4173,9 +4180,9 @@
       "inputHash": "50c888c498e28b9a2b9b67590cd8768b9f120fd9af14edf3fbf4ccfd86bbd10a",
       "outputPath": "generated/problems/1331/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "134/rust": {
       "problemId": 134,
@@ -4183,9 +4190,9 @@
       "inputHash": "83bfc6c5e6c95629edebadc6f509079316f34ee380a95cbdf36b1eebb9f777e1",
       "outputPath": "generated/problems/134/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1340/rust": {
       "problemId": 1340,
@@ -4193,9 +4200,9 @@
       "inputHash": "2e6619cf4171993294cfd7085acd21bce628df5385950a6f723f7137e5eafacb",
       "outputPath": "generated/problems/1340/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1344/rust": {
       "problemId": 1344,
@@ -4203,9 +4210,9 @@
       "inputHash": "9296c6f8ecc20bfbbcc0e08de790fa7430bbecc772bebfaf70c1c7cecb3a2abd",
       "outputPath": "generated/problems/1344/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "135/rust": {
       "problemId": 135,
@@ -4213,9 +4220,9 @@
       "inputHash": "c33274f7f606b5505dbad3fa5a44667e1cc4170770f56738c77975c2004dcda4",
       "outputPath": "generated/problems/135/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1352/rust": {
       "problemId": 1352,
@@ -4233,9 +4240,9 @@
       "inputHash": "d82769bb3619d14e1f8bf7dad0d29fd9945c8097a11003ab4acc1a4929fe311c",
       "outputPath": "generated/problems/1358/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "136/rust": {
       "problemId": 136,
@@ -4253,9 +4260,9 @@
       "inputHash": "2cda03541614659fb7e335e310acb486d789596ec1e5589b09aabd6b11597633",
       "outputPath": "generated/problems/137/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "138/java": {
       "problemId": 138,
@@ -4263,9 +4270,9 @@
       "inputHash": "ae52fc1341ebd0e74297d6c294313ff8ed416ccd9d6fa7d8b81075530e2bb98e",
       "outputPath": "generated/problems/138/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1385/rust": {
       "problemId": 1385,
@@ -4283,9 +4290,9 @@
       "inputHash": "dae74c70a175de285b608a676fe514e20f784c3e1698e3c0680f68ff2586ce80",
       "outputPath": "generated/problems/1386/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "139/rust": {
       "problemId": 139,
@@ -4293,9 +4300,9 @@
       "inputHash": "61a0be1b990af1dd6b2b151957fd733d5c14eba1856c19daa19c5759c3ff010e",
       "outputPath": "generated/problems/139/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1391/rust": {
       "problemId": 1391,
@@ -4303,9 +4310,9 @@
       "inputHash": "ace58c1849929741b33c87819ddc0f843d7dccfd68eb52740f713bade2de9bad",
       "outputPath": "generated/problems/1391/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "14/rust": {
       "problemId": 14,
@@ -4323,9 +4330,9 @@
       "inputHash": "9dd44a9a37fc12fbfae4fdb9973e9b07ef08aa391999a4099537d8ac3023005c",
       "outputPath": "generated/problems/141/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "146/rust": {
       "problemId": 146,
@@ -4333,9 +4340,9 @@
       "inputHash": "0816f6966ac3b6caf8cb4b52ee7c7e899bc478d1719957b3cf39606537507be6",
       "outputPath": "generated/problems/146/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1464/rust": {
       "problemId": 1464,
@@ -4343,9 +4350,9 @@
       "inputHash": "1ea7e2e9f1f1236a3375bf7b47c174ee2f2515bf3bc5dc123c25c8be2162760b",
       "outputPath": "generated/problems/1464/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1477/java": {
       "problemId": 1477,
@@ -4373,9 +4380,9 @@
       "inputHash": "6a025674345f977df116e8bee8cb2d3eec37d3159e9fb698dfc8401fdc991055",
       "outputPath": "generated/problems/15/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "150/rust": {
       "problemId": 150,
@@ -4413,9 +4420,9 @@
       "inputHash": "1ffa6246a4ee168a2af4c617ecae16c42a809a13c7bd91873f682b3d8bb555fb",
       "outputPath": "generated/problems/155/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "16/rust": {
       "problemId": 16,
@@ -4453,9 +4460,9 @@
       "inputHash": "ea04222858f628913283a9f1a5fbc5b423ebea242642f5e0d16dfd74f295987c",
       "outputPath": "generated/problems/1658/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "167/rust": {
       "problemId": 167,
@@ -4463,9 +4470,9 @@
       "inputHash": "45bf31e2316baef8e1842492f9ffc73210909cf0d1d2332e145aebabc923d6d2",
       "outputPath": "generated/problems/167/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "169/rust": {
       "problemId": 169,
@@ -4473,9 +4480,9 @@
       "inputHash": "ec815be3e467313dfcfd9aafe6731a6e367bb7fce751b40546721853f6413a19",
       "outputPath": "generated/problems/169/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "17/rust": {
       "problemId": 17,
@@ -4513,9 +4520,9 @@
       "inputHash": "61fc241f78cbef514f7e608548cb4977e59435b539f83e5925708b6ac2b50e3a",
       "outputPath": "generated/problems/1732/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1758/rust": {
       "problemId": 1758,
@@ -4543,9 +4550,9 @@
       "inputHash": "383971a0bfaf1f04a143f41df099257848609858d4a77964fbe7f273841e1d6a",
       "outputPath": "generated/problems/1807/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1833/rust": {
       "problemId": 1833,
@@ -4553,9 +4560,9 @@
       "inputHash": "2fba30585a9617160d50c7525bbb72c0b65af70c9be76fe9719c3673899a1ce9",
       "outputPath": "generated/problems/1833/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1840/rust": {
       "problemId": 1840,
@@ -4563,19 +4570,19 @@
       "inputHash": "d4739c231b4f8339f09bfd90a9ac08e87facdd0198d3dbeb3a2b0db7d11028e2",
       "outputPath": "generated/problems/1840/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1844/rust": {
       "problemId": 1844,
       "language": "rust",
-      "inputHash": "b99cfbdf027187c85e7bcacb9043625891f315925a695e831e9e56de3991262c",
+      "inputHash": "fa07d1632f53245d6b8f4bca847ef2717d1a680ad6c770fe5c015f2c55d64c52",
       "outputPath": "generated/problems/1844/rust.json",
       "promptVersion": "7",
-      "model": null,
-      "analysisStatus": "fallback",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1848/java": {
       "problemId": 1848,
@@ -4613,9 +4620,9 @@
       "inputHash": "50aac56b1892f9848786dec6c88573d1b3d83a3a0349b0f315d7304d10ee0788",
       "outputPath": "generated/problems/189/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "190/rust": {
       "problemId": 190,
@@ -4623,9 +4630,9 @@
       "inputHash": "a409fa03c189f3072222f2b061dff021d2f3eb53fe7b5bfe7c221198981d2606",
       "outputPath": "generated/problems/190/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "191/rust": {
       "problemId": 191,
@@ -4633,9 +4640,9 @@
       "inputHash": "e3637b45db3aa2398de98d376d63d66a1b20d26acec430556075246c691a8247",
       "outputPath": "generated/problems/191/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "1927/rust": {
       "problemId": 1927,
@@ -4683,9 +4690,9 @@
       "inputHash": "0822a7c046bb58f140f595b719e5a6d0ef9dae5582ded543feeccc1429f9c544",
       "outputPath": "generated/problems/198/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2/rust": {
       "problemId": 2,
@@ -4693,9 +4700,9 @@
       "inputHash": "976cc678d8582f0d5e0ab2685d8e38c7e28a5849e818a38d92cdacd5adce9edf",
       "outputPath": "generated/problems/2/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "20/rust": {
       "problemId": 20,
@@ -4703,9 +4710,9 @@
       "inputHash": "e3942059d240d33cb618e5e78b7a6ae83e08360c862155644e16979d2ec299fa",
       "outputPath": "generated/problems/20/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "200/rust": {
       "problemId": 200,
@@ -4713,9 +4720,9 @@
       "inputHash": "179e6f8d2ef673d220c04832f1754e870d23eaec2aa47595db56a0f23dc6791b",
       "outputPath": "generated/problems/200/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "201/rust": {
       "problemId": 201,
@@ -4723,9 +4730,9 @@
       "inputHash": "39589077e4ceecd5c1c119c611d675fb65a6f2fe17871609a7da7153f723cfe2",
       "outputPath": "generated/problems/201/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "202/rust": {
       "problemId": 202,
@@ -4753,9 +4760,9 @@
       "inputHash": "f5b5acc7fe1c39e84b8be4a9e95622d17c226c474b08540910aec0137dc9d5e4",
       "outputPath": "generated/problems/205/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2058/rust": {
       "problemId": 2058,
@@ -4763,9 +4770,9 @@
       "inputHash": "9820dcd74c5c27a6c26281dca62a6c9f340011b8e6b1476be78f89468d7ab964",
       "outputPath": "generated/problems/2058/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2069/java": {
       "problemId": 2069,
@@ -4773,9 +4780,9 @@
       "inputHash": "20dabf7c6a30efb18978b327f2c01e79295560f6c95a87c94106ca700b0df970",
       "outputPath": "generated/problems/2069/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2069/rust": {
       "problemId": 2069,
@@ -4793,9 +4800,9 @@
       "inputHash": "b5e4a62fb5fd650c10ea29709eb4d34aafd013c3846c351c3b40744217ede4fe",
       "outputPath": "generated/problems/2078/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2078/rust": {
       "problemId": 2078,
@@ -4833,9 +4840,9 @@
       "inputHash": "27fa87121c6150a8cc28b5478364e6690eea56ae9e3b81263f802736d2776593",
       "outputPath": "generated/problems/209/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2091/rust": {
       "problemId": 2091,
@@ -4843,9 +4850,9 @@
       "inputHash": "d3ba96e73a6e3a8f07fb137bd4df460e8efc6be7f03cf7c9f6ce66f755ed71d0",
       "outputPath": "generated/problems/2091/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2095/rust": {
       "problemId": 2095,
@@ -4853,9 +4860,9 @@
       "inputHash": "1fe0a35ee2fbebb3dc61a91d9addf8d4f3eee6912b7d79e7fdbdd22621595bc1",
       "outputPath": "generated/problems/2095/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "21/rust": {
       "problemId": 21,
@@ -4863,9 +4870,9 @@
       "inputHash": "c6d80a6f028a7e67e1bc0ebf2cdf0dc5822fab11d664a1e1ad8c4a6d1b2a9181",
       "outputPath": "generated/problems/21/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2130/java": {
       "problemId": 2130,
@@ -4883,9 +4890,9 @@
       "inputHash": "9886e846d9d5d71321957ee2d77f3d6a2daee7953651e2af358939518f1c68a3",
       "outputPath": "generated/problems/2130/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2144/rust": {
       "problemId": 2144,
@@ -4893,9 +4900,9 @@
       "inputHash": "d87fecf1aae472f1457ee4bb7f18b630ab6dd4b2257136c8b09a8e88ffe73ef4",
       "outputPath": "generated/problems/2144/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2161/rust": {
       "problemId": 2161,
@@ -4903,9 +4910,9 @@
       "inputHash": "75e310476c78c8194616985e36be5e996d57067cb336c5ee8c37524169d1a901",
       "outputPath": "generated/problems/2161/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "219/rust": {
       "problemId": 219,
@@ -4913,9 +4920,9 @@
       "inputHash": "45813196957b0b3de09591c5487ca4e4383103ebe215f013794929027ee1848b",
       "outputPath": "generated/problems/219/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2196/rust": {
       "problemId": 2196,
@@ -4923,19 +4930,19 @@
       "inputHash": "20cac78d56ff8718756962537af13cd965e85c251bef1cec3b83b5c5a2111937",
       "outputPath": "generated/problems/2196/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "22/rust": {
       "problemId": 22,
       "language": "rust",
-      "inputHash": "3260152d970bf011e6d8415f25424ab879d40d7e1a8af140bd41cd264161d6e5",
+      "inputHash": "473dd5eb554040e451c92ef10da8f98684d05ca2ca8e0eb05c3c396ec889eef1",
       "outputPath": "generated/problems/22/rust.json",
       "promptVersion": "7",
       "model": null,
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "analysisStatus": "fallback",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "221/java": {
       "problemId": 221,
@@ -4993,9 +5000,9 @@
       "inputHash": "26aefd7e6eacbd84a4d6efc0915fb04459b369754ea4920491ae3426a48e8ab1",
       "outputPath": "generated/problems/226/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2265/rust": {
       "problemId": 2265,
@@ -5003,9 +5010,9 @@
       "inputHash": "7c3b4f9d5792b86048ac6eb005d890903f26c5f214b4b3c9b8dec31ca5490dd0",
       "outputPath": "generated/problems/2265/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2267/rust": {
       "problemId": 2267,
@@ -5013,9 +5020,9 @@
       "inputHash": "fc2958b8dcc39504b54e2218e26f533df49c3864880e5db7d72ceb25edf914e0",
       "outputPath": "generated/problems/2267/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "228/rust": {
       "problemId": 228,
@@ -5023,9 +5030,9 @@
       "inputHash": "87d733e661dc8fd48681efc77c8f8a393a01d2bf23343636a2718b097fceb862",
       "outputPath": "generated/problems/228/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2295/rust": {
       "problemId": 2295,
@@ -5053,9 +5060,9 @@
       "inputHash": "5a1ad8b2f180047e01de1ec8fde88d936d72f5ad26cf99d9f274079acc629813",
       "outputPath": "generated/problems/238/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2384/java": {
       "problemId": 2384,
@@ -5103,9 +5110,9 @@
       "inputHash": "5f48294786da2f45d6a72cd2abbac759826382f127e1b0c72a6882b003afb149",
       "outputPath": "generated/problems/2492/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2567/rust": {
       "problemId": 2567,
@@ -5123,9 +5130,9 @@
       "inputHash": "e280709720f37e50077916bac7a945411624786b0cc44673a8dd46e65f32de8a",
       "outputPath": "generated/problems/2574/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "26/java": {
       "problemId": 26,
@@ -5163,9 +5170,9 @@
       "inputHash": "45dece0c404349fa7f1c5cfba5571d7410e77d48dbecd960ba3a8fbdefc5edab",
       "outputPath": "generated/problems/2685/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "27/java": {
       "problemId": 27,
@@ -5173,9 +5180,9 @@
       "inputHash": "7d70f3f5851059b26fade3d570e18625dbcb948fbab5c6776ca1050a9d16afd2",
       "outputPath": "generated/problems/27/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "27/rust": {
       "problemId": 27,
@@ -5183,9 +5190,9 @@
       "inputHash": "f0e01eef2f0556c99a3e7b14978fc6f50875710765a16bbbea743c7a5299eade",
       "outputPath": "generated/problems/27/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "274/rust": {
       "problemId": 274,
@@ -5193,9 +5200,9 @@
       "inputHash": "9ab5ca10e9331b6c53ad349012e2cc1b1a84139e2d7da6f962c8fba5b742158c",
       "outputPath": "generated/problems/274/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2747/java": {
       "problemId": 2747,
@@ -5263,9 +5270,9 @@
       "inputHash": "8916985378d096b177a1018a823a2d9c58d973e0f1c6a9c373ece7e62bc1cf55",
       "outputPath": "generated/problems/2840/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2840/rust": {
       "problemId": 2840,
@@ -5283,9 +5290,9 @@
       "inputHash": "b30a925bf447d92650fff212dc0b08ecbaf5f891581526d8d381857dc54c845a",
       "outputPath": "generated/problems/286/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "290/rust": {
       "problemId": 290,
@@ -5303,9 +5310,9 @@
       "inputHash": "e67f98eb83a77c00276b196ea46fa6a0bdbaa9f6032dc7170a5d0687afcfe9e7",
       "outputPath": "generated/problems/2904/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2904/rust": {
       "problemId": 2904,
@@ -5313,9 +5320,9 @@
       "inputHash": "39cc08d7b734ea94018817b9d6fdde7dd44fd91b2e6873ae332b911edbca1e5b",
       "outputPath": "generated/problems/2904/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2906/rust": {
       "problemId": 2906,
@@ -5323,9 +5330,9 @@
       "inputHash": "011aa9fa411ee63467c80aeb0fc02175a7fb46d651efd51e3b6e16aa329446db",
       "outputPath": "generated/problems/2906/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2913/rust": {
       "problemId": 2913,
@@ -5363,9 +5370,9 @@
       "inputHash": "7fe54f3fc2e7bf827949404688e40925e2478455c86ed6713c1f1dc1f9d4fd43",
       "outputPath": "generated/problems/2946/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2948/rust": {
       "problemId": 2948,
@@ -5373,9 +5380,9 @@
       "inputHash": "a1e49f841d843ca79aa1278598e3d5243cb6afd91e562048ac0c3cefaa50d536",
       "outputPath": "generated/problems/2948/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2986/rust": {
       "problemId": 2986,
@@ -5383,9 +5390,9 @@
       "inputHash": "32711a4406e8f0f6eb2018764a8eeb6ebfc1aed40e321b7c33902e337921859f",
       "outputPath": "generated/problems/2986/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "2996/rust": {
       "problemId": 2996,
@@ -5393,9 +5400,9 @@
       "inputHash": "31c06fe0f5c382e638f52b2b92dac3d2c34dad9bdc4e3cc5fcc5fba819e9a5ca",
       "outputPath": "generated/problems/2996/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3/rust": {
       "problemId": 3,
@@ -5413,9 +5420,9 @@
       "inputHash": "4448a09337962b18f22aab5746df7b0ffa6e272a14d2cea7e94234d17e0ecd81",
       "outputPath": "generated/problems/300/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3014/rust": {
       "problemId": 3014,
@@ -5423,9 +5430,9 @@
       "inputHash": "e1008c057b75d228bb9e53add415bb08ef6a76bd1e16cd914a2f0f23ba544850",
       "outputPath": "generated/problems/3014/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3016/rust": {
       "problemId": 3016,
@@ -5433,9 +5440,9 @@
       "inputHash": "6ced3f40cc1998b0e76018ddf8561e424093255e9017891930c363ced2ef65a1",
       "outputPath": "generated/problems/3016/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3043/rust": {
       "problemId": 3043,
@@ -5443,9 +5450,9 @@
       "inputHash": "c75898be0f98824681c01df1fa5ef8ce1801000f96a02705123c9fe7ee9c2b43",
       "outputPath": "generated/problems/3043/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3069/rust": {
       "problemId": 3069,
@@ -5453,9 +5460,9 @@
       "inputHash": "806a9320b1eccc8263f453dfb775ee3550539c2fcd89876dcb67b4a308370e0c",
       "outputPath": "generated/problems/3069/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3090/rust": {
       "problemId": 3090,
@@ -5493,9 +5500,9 @@
       "inputHash": "da8ba7c6e3b52f368f439197ab5777d1c14287337bb13f8ca84aac7fe49af8c3",
       "outputPath": "generated/problems/3121/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "32/rust": {
       "problemId": 32,
@@ -5503,9 +5510,9 @@
       "inputHash": "3e41e00c98f121a59945f9864c4f2a248d63fa51e5e4f553e7e3b03d6ea72e3b",
       "outputPath": "generated/problems/32/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3212/rust": {
       "problemId": 3212,
@@ -5513,9 +5520,9 @@
       "inputHash": "d694f3fdfbeb6df059fe78ccd1f1d5eb0b06340f80aad5f8e9745e692fb96145",
       "outputPath": "generated/problems/3212/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "322/java": {
       "problemId": 322,
@@ -5523,9 +5530,9 @@
       "inputHash": "b12666e1f472ffddaa370c4a79fd1d6900203e321825f898eec63c292d3b1018",
       "outputPath": "generated/problems/322/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "322/rust": {
       "problemId": 322,
@@ -5533,9 +5540,9 @@
       "inputHash": "695d444e9d0c36a27d3a07483448baa90198f1607f4df4265207f38a3a012349",
       "outputPath": "generated/problems/322/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "33/rust": {
       "problemId": 33,
@@ -5563,9 +5570,9 @@
       "inputHash": "e6e44c46fe43c8b4563bc85404f38093642a54dc429f4215b6a0bbf3fadae75c",
       "outputPath": "generated/problems/3310/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3331/rust": {
       "problemId": 3331,
@@ -5583,9 +5590,9 @@
       "inputHash": "4e70ffb96a9255c7cdd20a5010fd64a6b9340fa6f8a2e696e424e21d2344beaa",
       "outputPath": "generated/problems/3345/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3360/rust": {
       "problemId": 3360,
@@ -5613,9 +5620,9 @@
       "inputHash": "1a6a6a935fa7bbbf18479225fff4ef53a4abe461c282be0532fddbf0924a7717",
       "outputPath": "generated/problems/3418/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3418/rust": {
       "problemId": 3418,
@@ -5633,9 +5640,9 @@
       "inputHash": "586614a4ee7083dc4509a58ae31332b236d2b19bcf436cf96af84e6beda6af96",
       "outputPath": "generated/problems/3471/java.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3471/rust": {
       "problemId": 3471,
@@ -5643,9 +5650,9 @@
       "inputHash": "c39404b57274df61d1f9f351e12027e6673bffb09ba3bc30bc26ce64ea2ad6b2",
       "outputPath": "generated/problems/3471/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3483/rust": {
       "problemId": 3483,
@@ -5653,9 +5660,9 @@
       "inputHash": "8ba0da21d8452f39ce7f6abb52dfce08b09a4e458cec3d371cd36c8479bed39d",
       "outputPath": "generated/problems/3483/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3488/java": {
       "problemId": 3488,
@@ -5673,9 +5680,9 @@
       "inputHash": "bdfdc5335a6c5b7f1b3018d6205b20cb7760252af1d5486f3bbb99a13701b0e5",
       "outputPath": "generated/problems/3498/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3499/rust": {
       "problemId": 3499,
@@ -5683,9 +5690,9 @@
       "inputHash": "86a9b2aedf035ecd0d41a771abe386adb1a22987cb86a894c7f2f4cadafb3533",
       "outputPath": "generated/problems/3499/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "35/rust": {
       "problemId": 35,
@@ -5693,9 +5700,9 @@
       "inputHash": "09386b4de104be5ab0eeb8a0998bc4242f978d4fb648b5697ebc26cb7ed64c74",
       "outputPath": "generated/problems/35/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3517/rust": {
       "problemId": 3517,
@@ -5703,9 +5710,9 @@
       "inputHash": "83d08c7853edc0f46ed40366c41704fa672376c954366a8b0cb17e54a91cee84",
       "outputPath": "generated/problems/3517/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3524/rust": {
       "problemId": 3524,
@@ -5733,9 +5740,9 @@
       "inputHash": "62ea70d26904fc60828a3dec70e385f4262705c4185f091b35a1ffea2e25ff65",
       "outputPath": "generated/problems/3546/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3550/rust": {
       "problemId": 3550,
@@ -5743,9 +5750,9 @@
       "inputHash": "f9a9534500d414e703d457fc04dcfdf5ec50ff91dc1c3be8bbe3c77b7df1d716",
       "outputPath": "generated/problems/3550/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3551/rust": {
       "problemId": 3551,
@@ -5763,9 +5770,9 @@
       "inputHash": "fcc3b13a579a340cdaddcd56f6fe34cdb78019c99614a72ea00316b8ed0e5632",
       "outputPath": "generated/problems/3558/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3561/rust": {
       "problemId": 3561,
@@ -5783,9 +5790,9 @@
       "inputHash": "12e82005b47c26c5334b4dae7757c1d7c4debf1e92d93a5eb5eea42ba8384b71",
       "outputPath": "generated/problems/3568/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "36/rust": {
       "problemId": 36,
@@ -5893,9 +5900,9 @@
       "inputHash": "f49168e0899358da556c8c432c92fd1a5d698d1cd5bf53de15ea0e0e063633b8",
       "outputPath": "generated/problems/3691/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3693/java": {
       "problemId": 3693,
@@ -5923,9 +5930,9 @@
       "inputHash": "f8500d4a62615f0888294df3b82cb5fcfa3518295b2e6b59ba019662f06224c3",
       "outputPath": "generated/problems/3715/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3720/rust": {
       "problemId": 3720,
@@ -5933,9 +5940,9 @@
       "inputHash": "5170fff9a8925850eadd1c18e118877de27eecfd8462a29219f184d3c762ffa9",
       "outputPath": "generated/problems/3720/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3723/rust": {
       "problemId": 3723,
@@ -6003,9 +6010,9 @@
       "inputHash": "fd050b46dda63084e60ae1a7614972c6cb87b26b490e0721d38661b4f99c3c80",
       "outputPath": "generated/problems/3737/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3742/rust": {
       "problemId": 3742,
@@ -6060,12 +6067,12 @@
     "380/rust": {
       "problemId": 380,
       "language": "rust",
-      "inputHash": "98683b89baec1001610db45d30821491f2ae9cdf8ee89b8a328daa59a1da3ec9",
+      "inputHash": "27839b6027a8a4f6d35673ca7f16082242380cd232a116075ecb7caa5087256e",
       "outputPath": "generated/problems/380/rust.json",
       "promptVersion": "7",
       "model": null,
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "analysisStatus": "fallback",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "383/rust": {
       "problemId": 383,
@@ -6073,9 +6080,9 @@
       "inputHash": "b60db9cfdbb8f68bec030ba90f211409249b67d1db8e5a325de486687f3c32f0",
       "outputPath": "generated/problems/383/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3863/rust": {
       "problemId": 3863,
@@ -6093,9 +6100,9 @@
       "inputHash": "7fe982b1a2daed09c18a319ae26e2a1c84911bcff3248c800809f17945686ea8",
       "outputPath": "generated/problems/3867/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3870/rust": {
       "problemId": 3870,
@@ -6103,9 +6110,9 @@
       "inputHash": "bc5e254672b594306c28f7200bc745694bc89e99e99d635f0a37a4f5e73518a2",
       "outputPath": "generated/problems/3870/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3871/rust": {
       "problemId": 3871,
@@ -6123,9 +6130,9 @@
       "inputHash": "e19d319ef8345b3d3cf1b7ffdd8374b473be8470bd1e17a11d0f52922b5c6bdd",
       "outputPath": "generated/problems/3876/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3882/rust": {
       "problemId": 3882,
@@ -6163,9 +6170,9 @@
       "inputHash": "5d78e40a5c6c63935bb2667c0c5fcf1d1d0f5106f341f8edd08c5ef3785c41a5",
       "outputPath": "generated/problems/3904/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "392/rust": {
       "problemId": 392,
@@ -6193,9 +6200,9 @@
       "inputHash": "402288bfe0fc68b1633bb20372ed7bc07d330bb0bd6c7dca0123af7a6ca6678d",
       "outputPath": "generated/problems/396/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "3963/rust": {
       "problemId": 3963,
@@ -6243,9 +6250,9 @@
       "inputHash": "60e3823d0020167cfe5d759cef2ac691959672a30a6002e9a5bda3c65747972f",
       "outputPath": "generated/problems/416/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "42/rust": {
       "problemId": 42,
@@ -6253,9 +6260,9 @@
       "inputHash": "a460510f953839849a5869052f5f1b233d4f1c1c82e0a3c2c7cb90255bc2890b",
       "outputPath": "generated/problems/42/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "45/rust": {
       "problemId": 45,
@@ -6263,9 +6270,9 @@
       "inputHash": "831009e7aca5b141cbca0be1a44ce0beb613fd0ea25205d6dd60b2e41124cba9",
       "outputPath": "generated/problems/45/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "452/rust": {
       "problemId": 452,
@@ -6273,9 +6280,9 @@
       "inputHash": "48bdaa61faa105eef75cf2e9f85a19c37ef5e0dc2a771e730924d7f1d73f9d27",
       "outputPath": "generated/problems/452/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "453/rust": {
       "problemId": 453,
@@ -6323,9 +6330,9 @@
       "inputHash": "78f55155d96c1be7a4227c32e68a5cf81903ef2acf21d57f5db0325221b05ec0",
       "outputPath": "generated/problems/49/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "5/rust": {
       "problemId": 5,
@@ -6333,9 +6340,9 @@
       "inputHash": "b24bd11fcd88893a8415a7194dfd4fc2f74c664cbaea3da42b70970603759bc5",
       "outputPath": "generated/problems/5/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "53/rust": {
       "problemId": 53,
@@ -6343,9 +6350,9 @@
       "inputHash": "12ee19edca7cd1f540de4b0e0eb56754f93e2d179d125667f97abcbd7d4169fb",
       "outputPath": "generated/problems/53/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "530/rust": {
       "problemId": 530,
@@ -6353,9 +6360,9 @@
       "inputHash": "3bef0ffe3b6f9fe4682b61925a58a10b436c4675fee48ba14c86a8dabf0bc3b9",
       "outputPath": "generated/problems/530/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "54/rust": {
       "problemId": 54,
@@ -6363,9 +6370,9 @@
       "inputHash": "2c402b45bb6d1919f63bef7988557bac60e1d68618f5cd3c90219c2143ad0d65",
       "outputPath": "generated/problems/54/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "55/rust": {
       "problemId": 55,
@@ -6383,9 +6390,9 @@
       "inputHash": "996caf9aab1900243d971ec9ad3623d501b15549b3a0edc4e4149533153a0b9d",
       "outputPath": "generated/problems/56/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "57/rust": {
       "problemId": 57,
@@ -6403,9 +6410,9 @@
       "inputHash": "437a06f2a4b3c3f29d07aa59115c3f941c28f9a8e65abd5d0ff387f58616f821",
       "outputPath": "generated/problems/58/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "6/rust": {
       "problemId": 6,
@@ -6423,9 +6430,9 @@
       "inputHash": "adaef9e0f3421f0a9d675a49efea1c58fac684ac3e886c6ad1f6a5c7402d6370",
       "outputPath": "generated/problems/628/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "63/rust": {
       "problemId": 63,
@@ -6433,9 +6440,9 @@
       "inputHash": "c7438e45da3507d677fc92d948b3bd9672c5dcf93d43a0a3607dbd9a103cb86a",
       "outputPath": "generated/problems/63/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "64/rust": {
       "problemId": 64,
@@ -6443,9 +6450,9 @@
       "inputHash": "57839eb64d8879c2208409088e169bff933154d66813ef59d80a89c9a516a968",
       "outputPath": "generated/problems/64/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "66/rust": {
       "problemId": 66,
@@ -6463,9 +6470,9 @@
       "inputHash": "6964ac9aeccaae4ed8490694c2e3480fe5bed922f77bb05d2a9dcc28ce1b5ba7",
       "outputPath": "generated/problems/67/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "678/rust": {
       "problemId": 678,
@@ -6473,9 +6480,9 @@
       "inputHash": "d8dd3e0c7535b8d43b8f34fa85950a603d303a7a5ed17b7b2cda574cc71445f0",
       "outputPath": "generated/problems/678/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "68/rust": {
       "problemId": 68,
@@ -6503,9 +6510,9 @@
       "inputHash": "1e29e64d9967e340d92e2635cddd58c9204aa3a481c9dccf67d94a286970ae6f",
       "outputPath": "generated/problems/70/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "71/rust": {
       "problemId": 71,
@@ -6543,9 +6550,9 @@
       "inputHash": "006bdf1ce712f030e06642988417fd5f93bd46fb9a2f86a9dd7f6ad80420400d",
       "outputPath": "generated/problems/739/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "80/rust": {
       "problemId": 80,
@@ -6553,9 +6560,9 @@
       "inputHash": "f4ec94c68423ab9600a380ad83977dd59cb9c99d80bf2bc6519713498a5d054b",
       "outputPath": "generated/problems/80/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "836/rust": {
       "problemId": 836,
@@ -6573,9 +6580,9 @@
       "inputHash": "6d85f35810951556b99b10fadadd6ce1e313d7521cf87fd00d3a4111827a2b70",
       "outputPath": "generated/problems/856/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "874/java": {
       "problemId": 874,
@@ -6590,12 +6597,12 @@
     "88/java": {
       "problemId": 88,
       "language": "java",
-      "inputHash": "7ebbad4e76d00cbe414b801230c976df12757e7da94c4450c481c4b3c44e629d",
+      "inputHash": "999d0fa8b1b0a74aec496666bab27a3f2f494ea6159429b733bb1d1b19d12e7a",
       "outputPath": "generated/problems/88/java.json",
       "promptVersion": "7",
       "model": null,
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "analysisStatus": "fallback",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "88/rust": {
       "problemId": 88,
@@ -6603,9 +6610,9 @@
       "inputHash": "b18fc8e3de553efa738533a871fb97f5ce745bde73782175a91bfffd93a745f8",
       "outputPath": "generated/problems/88/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     },
     "921/rust": {
       "problemId": 921,
@@ -6613,9 +6620,9 @@
       "inputHash": "3f0fee3d47a7fcfad3b8e687cc8430b785515aaebebff59f5ba1effe29c8e8c5",
       "outputPath": "generated/problems/921/rust.json",
       "promptVersion": "7",
-      "model": "openai/gpt-5.6-luna",
-      "analysisStatus": "cached",
-      "updatedAt": "2026-12-13T04:25:40.492Z"
+      "model": "openai/gpt-6-luna",
+      "analysisStatus": "llm",
+      "updatedAt": "2026-12-13T16:38:04.749Z"
     }
   }
 }

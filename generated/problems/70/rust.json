@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-07T14:09:12+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "1e29e64d9967e340d92e2635cddd58c9204aa3a481c9dccf67d94a286970ae6f"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Dynamic programming for Fibonacci recurrence",
-      "summary": "Computes the number of ways to reach each stair using the recurrence ways(n) = ways(n-1) + ways(n-2). The second revision preserves this strategy while reducing storage to constant space.",
+      "id": "1",
+      "title": "Dynamic programming with rolling state",
+      "summary": "Uses the Fibonacci recurrence for the number of ways to reach each step. The second revision replaces the full DP array with two rolling values, preserving the same strategy while reducing space.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a vector to store dynamic-programming values for all stair counts and returns the value at n.",
+          "shortChangeSummary": "Builds a DP array where each entry is the sum of the previous two entries.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 4,
             "deletions": 8
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Replaces the DP vector with a two-value rolling state that accumulates the same recurrence in constant space.",
+          "shortChangeSummary": "Keeps only the previous two values in a tuple, reducing space while retaining the same recurrence.",
           "warnings": []
         }
       ]

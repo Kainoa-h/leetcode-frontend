@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-06-21T10:26:44+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "d4739c231b4f8339f09bfd90a9ac08e87facdd0198d3dbeb3a2b0db7d11028e2"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Bidirectional restriction propagation with peak evaluation",
-      "summary": "Adds endpoint restrictions, sorts them, propagates height limits in both directions, and computes the maximum achievable height between adjacent restrictions. The second revision combines the forward propagation and peak evaluation into one pass after the backward pass.",
+      "title": "Propagate height limits across sorted restrictions",
+      "summary": "Add endpoint restrictions and sort by building index. Propagate feasible height limits between adjacent restrictions in both directions, then compute the maximum possible peak between each pair; revision 2 combines the forward propagation with peak evaluation.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces the standard sorted-restriction solution with forward and backward height propagation, then evaluates each interval's maximum possible height.",
+          "shortChangeSummary": "Perform a forward pass and then a backward pass to tighten height limits, followed by a separate scan to find the maximum peak.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Combines the forward propagation and interval peak evaluation into one loop, removing a separate traversal while preserving the same algorithm.",
+          "shortChangeSummary": "Reorder the passes and fuse the forward tightening pass with peak evaluation, removing a separate traversal.",
           "warnings": []
         }
       ]

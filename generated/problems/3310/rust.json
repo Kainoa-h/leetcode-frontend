@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-05T11:16:20+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "e6e44c46fe43c8b4563bc85404f38093642a54dc429f4215b6a0bbf3fadae75c"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Graph reachability with invocation-boundary validation",
-      "summary": "Build a directed call graph, find all methods reachable from the suspicious method using iterative DFS, then verify that no non-suspicious method invokes a suspicious one. Return either all methods or only the non-suspicious methods.",
+      "id": "1",
+      "title": "Graph reachability with iterative DFS",
+      "summary": "Build the invocation graph and mark all methods reachable from the suspicious method using an explicit stack. If any invocation crosses from a non-suspicious method to a suspicious one, keep all methods; otherwise return the non-suspicious methods.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial iterative graph traversal marks methods reachable from k, then scans non-suspicious methods for calls into the suspicious set.",
+          "shortChangeSummary": "Builds adjacency lists, traverses from the starting method with a stack, then checks for invocations crossing into the reachable set.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 6,
             "deletions": 3
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Improves the DFS by marking k before traversal and marking each neighbor when pushed, avoiding duplicate stack processing.",
+          "shortChangeSummary": "Marks methods as suspicious when pushing them onto the stack, avoiding repeated visits and adjacency-list appends.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 3,
             "deletions": 1
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Combines result construction with the validation scan, eliminating a separate filtering pass.",
+          "shortChangeSummary": "Collects remaining methods during the crossing-edge check instead of using a separate filter pass.",
           "warnings": []
         },
         {
@@ -136,9 +136,9 @@
             "additions": 14,
             "deletions": 14
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Stores flattened invocation edges and uses one global edge scan for the invalid boundary check, while retaining the same reachability strategy.",
+          "shortChangeSummary": "Stores a flattened edge list and uses it to check for crossing invocations in one scan; the reachability strategy is unchanged.",
           "warnings": []
         }
       ]

@@ -24,49 +24,17 @@
     "lastCommittedAt": "2026-06-19T21:01:39+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "996caf9aab1900243d971ec9ad3623d501b15549b3a0edc4e4149533153a0b9d"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Disjoint-set union of overlapping intervals",
-      "summary": "Checks every pair of intervals for overlap, unions connected intervals with a DSU, then aggregates each component into one merged interval. This is a quadratic pairwise strategy with additional DSU bookkeeping.",
+      "id": "1",
+      "title": "Sort and sweep",
+      "summary": "Sort intervals by their start, then scan once, extending the last output interval when it overlaps the current interval; otherwise, append a new interval.",
       "order": 0,
-      "revisions": [
-        {
-          "sha": "2982fbeb7867ab68ec0daee70b1463be6938f7ae",
-          "shortSha": "2982fbe",
-          "parentSha": "2a2555b2de70550743eaa166cfb3d1e408d1b638",
-          "authoredAt": "2026-06-19T20:51:31+08:00",
-          "committedAt": "2026-06-19T20:51:31+08:00",
-          "chronologicalIndex": 179,
-          "problemId": 56,
-          "language": "rust",
-          "sourcePath": "rust/src/bin/56_merge_intervals.rs",
-          "sourceFilename": "56_merge_intervals.rs",
-          "code": "struct DSU {\n    dsu: Vec<usize>,\n}\n\nimpl DSU {\n    fn new(size: usize) -> Self {\n        DSU {\n            dsu: (0..size).collect(),\n        }\n    }\n\n    fn find(&mut self, index: usize) -> usize {\n        if self.dsu[index] != index {\n            self.dsu[index] = self.find(self.dsu[index]);\n        }\n        self.dsu[index]\n    }\n\n    fn union(&mut self, x: usize, y: usize) {\n        let x_root = self.find(x);\n        let y_root = self.find(y);\n\n        self.dsu[y_root] = x_root;\n    }\n}\n\nimpl Solution {\n    pub fn merge(intervals: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        let mut dsu = DSU::new(intervals.len());\n\n        for i in 0..intervals.len() {\n            let (x1, x2) = (intervals[i][0], intervals[i][1]);\n            for j in i..intervals.len() {\n                let (y1, y2) = (intervals[j][0], intervals[j][1]);\n                if (x1 >= y1 && x1 <= y2)\n                    || (x2 >= y1 && x2 <= y2)\n                    || (y1 >= x1 && y1 <= x2)\n                    || (y2 >= x1 && y2 <= x2)\n                {\n                    dsu.union(i, j);\n                }\n            }\n        }\n\n        let mut map = vec![None::<Vec<i32>>; intervals.len()];\n        for (i, inter) in intervals.iter().enumerate() {\n            let root = dsu.find(i);\n            let combi_interval = map[root].get_or_insert(vec![inter[0], inter[1]]);\n            combi_interval[0] = combi_interval[0].min(inter[0]);\n            combi_interval[1] = combi_interval[1].max(inter[1]);\n        }\n\n        let mut result: Vec<Vec<i32>> = map.into_iter().flatten().collect();\n        result.sort_unstable_by_key(|x| x[0]);\n        result\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    assert_eq!(\n        Solution::merge(vec![vec![1, 3], vec![2, 6], vec![8, 10], vec![15, 18]]),\n        vec![vec![1, 6], vec![8, 10], vec![15, 18]]\n    )\n}\n/*\nExample 1:\n\nInput: intervals = [[1,3],[2,6],[8,10],[15,18]]\nOutput: [[1,6],[8,10],[15,18]]\nExplanation: Since intervals [1,3] and [2,6] overlap, merge them into [1,6].\nExample 2:\n\nInput: intervals = [[1,4],[4,5]]\nOutput: [[1,5]]\nExplanation: Intervals [1,4] and [4,5] are considered overlapping.\nExample 3:\n\nInput: intervals = [[4,7],[1,4]]\nOutput: [[1,7]]\nExplanation: Intervals [1,4] and [4,7] are considered overlapping.\n*/\n",
-          "codeHash": "598006c31ba272e09d09f96bf0c62cdc8d404641269059b82e627d48d7b7aade",
-          "markedWrong": false,
-          "commitComment": "over complicated DSU LOL",
-          "rawCommitSubject": "rust 56: over complicated DSU LOL",
-          "commitBody": "",
-          "diffFromPreviousRelevantRevision": null,
-          "changedLineCounts": null,
-          "approachId": "approach-1",
-          "narrativeIndex": 0,
-          "shortChangeSummary": "Initial solution using pairwise overlap checks and a disjoint-set union structure to group intervals before combining each component.",
-          "warnings": []
-        }
-      ]
-    },
-    {
-      "id": "approach-2",
-      "title": "Sort and greedily merge",
-      "summary": "Sorts intervals by their starting positions and scans them once, extending the latest merged interval whenever the next interval overlaps it. Otherwise, it starts a new result interval.",
-      "order": 1,
       "revisions": [
         {
           "sha": "7224b1d45403a3b9d1ed4b9a9bed2970e5692a03",
@@ -90,9 +58,41 @@
             "additions": 11,
             "deletions": 50
           },
-          "approachId": "approach-2",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaced the DSU and pairwise comparisons with the standard sort-and-scan greedy merge strategy.",
+          "shortChangeSummary": "Sort intervals and merge each into the last output interval when they overlap.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Disjoint-set grouping",
+      "summary": "Check interval pairs for overlap and union overlapping intervals into connected components. Aggregate each component’s minimum start and maximum end, then sort the merged intervals.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "2982fbeb7867ab68ec0daee70b1463be6938f7ae",
+          "shortSha": "2982fbe",
+          "parentSha": "2a2555b2de70550743eaa166cfb3d1e408d1b638",
+          "authoredAt": "2026-06-19T20:51:31+08:00",
+          "committedAt": "2026-06-19T20:51:31+08:00",
+          "chronologicalIndex": 179,
+          "problemId": 56,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/56_merge_intervals.rs",
+          "sourceFilename": "56_merge_intervals.rs",
+          "code": "struct DSU {\n    dsu: Vec<usize>,\n}\n\nimpl DSU {\n    fn new(size: usize) -> Self {\n        DSU {\n            dsu: (0..size).collect(),\n        }\n    }\n\n    fn find(&mut self, index: usize) -> usize {\n        if self.dsu[index] != index {\n            self.dsu[index] = self.find(self.dsu[index]);\n        }\n        self.dsu[index]\n    }\n\n    fn union(&mut self, x: usize, y: usize) {\n        let x_root = self.find(x);\n        let y_root = self.find(y);\n\n        self.dsu[y_root] = x_root;\n    }\n}\n\nimpl Solution {\n    pub fn merge(intervals: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        let mut dsu = DSU::new(intervals.len());\n\n        for i in 0..intervals.len() {\n            let (x1, x2) = (intervals[i][0], intervals[i][1]);\n            for j in i..intervals.len() {\n                let (y1, y2) = (intervals[j][0], intervals[j][1]);\n                if (x1 >= y1 && x1 <= y2)\n                    || (x2 >= y1 && x2 <= y2)\n                    || (y1 >= x1 && y1 <= x2)\n                    || (y2 >= x1 && y2 <= x2)\n                {\n                    dsu.union(i, j);\n                }\n            }\n        }\n\n        let mut map = vec![None::<Vec<i32>>; intervals.len()];\n        for (i, inter) in intervals.iter().enumerate() {\n            let root = dsu.find(i);\n            let combi_interval = map[root].get_or_insert(vec![inter[0], inter[1]]);\n            combi_interval[0] = combi_interval[0].min(inter[0]);\n            combi_interval[1] = combi_interval[1].max(inter[1]);\n        }\n\n        let mut result: Vec<Vec<i32>> = map.into_iter().flatten().collect();\n        result.sort_unstable_by_key(|x| x[0]);\n        result\n    }\n}\n\nstruct Solution {}\n\nfn main() {\n    assert_eq!(\n        Solution::merge(vec![vec![1, 3], vec![2, 6], vec![8, 10], vec![15, 18]]),\n        vec![vec![1, 6], vec![8, 10], vec![15, 18]]\n    )\n}\n/*\nExample 1:\n\nInput: intervals = [[1,3],[2,6],[8,10],[15,18]]\nOutput: [[1,6],[8,10],[15,18]]\nExplanation: Since intervals [1,3] and [2,6] overlap, merge them into [1,6].\nExample 2:\n\nInput: intervals = [[1,4],[4,5]]\nOutput: [[1,5]]\nExplanation: Intervals [1,4] and [4,5] are considered overlapping.\nExample 3:\n\nInput: intervals = [[4,7],[1,4]]\nOutput: [[1,7]]\nExplanation: Intervals [1,4] and [4,7] are considered overlapping.\n*/\n",
+          "codeHash": "598006c31ba272e09d09f96bf0c62cdc8d404641269059b82e627d48d7b7aade",
+          "markedWrong": false,
+          "commitComment": "over complicated DSU LOL",
+          "rawCommitSubject": "rust 56: over complicated DSU LOL",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Use pairwise overlap checks and a disjoint-set structure to group intervals, aggregate each group, and sort the results.",
           "warnings": []
         }
       ]

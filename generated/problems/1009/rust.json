@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-03-11T23:39:39+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "2780541dfd36d00e78fe4d87275dc3f38a19ede7d05c1aed6adc2f79699dd001"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Bitwise complement using a highest-bit mask",
-      "summary": "Computes the complement by constructing a mask covering the significant bits of n, then XORing n with that mask. Revision 2 changes only how the mask is generated, using bit smearing instead of leading-zero counting.",
+      "id": "1",
+      "title": "Build an all-ones mask and XOR",
+      "summary": "Construct a mask covering the significant bits of n, then XOR it with n to obtain the complement. The revisions differ only in how they construct the mask.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "time: O(1)\nspace: O(1)",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses leading_zeros() to create a mask covering n’s significant bits, then XORs it with n. Handles n == 0 separately.",
+          "shortChangeSummary": "Uses leading_zeros() to construct the all-ones mask.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 7,
             "deletions": 1
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Replaces leading-zero mask construction with successive bit-smearing operations. The overall XOR-based complement strategy and O(1) complexity remain unchanged.",
+          "shortChangeSummary": "Uses bit smearing to construct the mask instead.",
           "warnings": []
         }
       ]

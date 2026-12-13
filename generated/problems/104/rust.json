@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-17T16:35:44+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "eb08d5e10da9628ec9957fd2a89115b48766f46bbe887d43ed95bfcc5299e8da"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "1",
       "title": "Recursive depth-first traversal",
-      "summary": "Recursively explores both subtrees and returns the maximum root-to-leaf depth. The second revision expresses the same strategy as bottom-up recursion with a more idiomatic base case.",
+      "summary": "Recursively explores both subtrees and returns the maximum tree depth. The revisions use top-down depth tracking and bottom-up subtree-depth returns, respectively.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Computes maximum depth using recursive depth-first search with an explicit depth accumulator.",
+          "shortChangeSummary": "Passes the current depth through a helper and takes the maximum depth reached at a null child.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 5,
             "deletions": 7
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors to bottom-up recursion, returning zero for an empty tree and one plus the larger subtree depth.",
+          "shortChangeSummary": "Returns zero for an empty tree; otherwise returns one plus the greater depth of the two subtrees.",
           "warnings": []
         }
       ]

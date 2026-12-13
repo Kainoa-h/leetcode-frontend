@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T04:25:40.492Z",
-  "sourceHeadSha": "42230a06ca3403c35d45aee77270425bceaba29f",
+  "generatedAt": "2026-12-13T16:38:04.749Z",
+  "sourceHeadSha": "7f7710da043b8900ba8146790aeb439cc185ded8",
   "questions": [
     {
       "id": 1,
@@ -265,7 +265,7 @@
           "label": "Rust",
           "route": "/problems/21/rust/",
           "revisionCount": 2,
-          "approachCount": 1,
+          "approachCount": 2,
           "incorrectRevisionCount": 0,
           "lastCommittedAt": "2026-08-12T23:44:50+08:00"
         }
@@ -1651,7 +1651,7 @@
           "label": "Rust",
           "route": "/problems/383/rust/",
           "revisionCount": 2,
-          "approachCount": 2,
+          "approachCount": 1,
           "incorrectRevisionCount": 0,
           "lastCommittedAt": "2026-05-24T22:20:15+08:00"
         }
@@ -2002,7 +2002,7 @@
           "label": "Rust",
           "route": "/problems/1111/rust/",
           "revisionCount": 2,
-          "approachCount": 1,
+          "approachCount": 2,
           "incorrectRevisionCount": 0,
           "lastCommittedAt": "2026-09-30T12:07:26+08:00"
         }
@@ -2389,7 +2389,7 @@
           "label": "Rust",
           "route": "/problems/1658/rust/",
           "revisionCount": 2,
-          "approachCount": 2,
+          "approachCount": 1,
           "incorrectRevisionCount": 1,
           "lastCommittedAt": "2026-09-23T14:53:53+08:00"
         }
@@ -2541,14 +2541,14 @@
           "id": "rust",
           "label": "Rust",
           "route": "/problems/1844/rust/",
-          "revisionCount": 1,
+          "revisionCount": 2,
           "approachCount": 1,
           "incorrectRevisionCount": 0,
-          "lastCommittedAt": "2026-12-13T12:20:23+08:00"
+          "lastCommittedAt": "2026-12-14T00:31:39+08:00"
         }
       ],
       "firstCommittedAt": "2026-12-13T12:20:23+08:00",
-      "lastCommittedAt": "2026-12-13T12:20:23+08:00"
+      "lastCommittedAt": "2026-12-14T00:31:39+08:00"
     },
     {
       "id": 1848,
@@ -3001,7 +3001,7 @@
           "label": "Rust",
           "route": "/problems/2267/rust/",
           "revisionCount": 3,
-          "approachCount": 2,
+          "approachCount": 1,
           "incorrectRevisionCount": 1,
           "lastCommittedAt": "2026-09-30T16:57:17+08:00"
         }
@@ -3145,7 +3145,7 @@
           "label": "Rust",
           "route": "/problems/2574/rust/",
           "revisionCount": 2,
-          "approachCount": 1,
+          "approachCount": 2,
           "incorrectRevisionCount": 0,
           "lastCommittedAt": "2026-06-06T23:27:15+08:00"
         }

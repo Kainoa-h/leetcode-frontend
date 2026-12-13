@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-24T14:55:43+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "b18fc8e3de553efa738533a871fb97f5ce745bde73782175a91bfffd93a745f8"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Forward merge using iterators and a cloned prefix",
-      "summary": "Clones the initialized portion of nums1 and merges it with nums2 from left to right using peekable iterators. Writes the sorted result into nums1.",
+      "id": "1",
+      "title": "Forward merge using copied input",
+      "summary": "Copy the initialized portion of `nums1`, then merge it with `nums2` from the front using iterators and write the result into `nums1`.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial solution that clones and resizes nums1's active prefix, then performs a forward iterator-based merge.",
+          "shortChangeSummary": "Clones the initialized values from `nums1` and merges them with `nums2` in ascending order using forward iterators.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "In-place backward merge",
-      "summary": "Merges from the end of the arrays using three indices, placing the larger remaining value at the back of nums1. This avoids cloning and uses constant auxiliary space.",
+      "id": "2",
+      "title": "In-place merge from the end",
+      "summary": "Use indices at the ends of both sorted inputs and fill `nums1` from the back. This avoids overwriting values in `nums1` that have not yet been processed.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 11,
             "deletions": 18
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the cloned forward merge with an in-place backward merge that fills nums1 from the final position.",
+          "shortChangeSummary": "Replaces the copy-and-iterator merge with a backward, index-based merge directly into `nums1`.",
           "warnings": []
         }
       ]

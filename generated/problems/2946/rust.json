@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-03-27T21:13:41+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "7fe54f3fc2e7bf827949404688e40925e2478455c86ed6713c1f1dc1f9d4fd43"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Check each row for cyclic invariance",
-      "summary": "For every row, compare each element with the element offset by k modulo the row length. Because invariance under one cyclic direction implies invariance under the opposite direction, the alternating row shifts are unnecessary.",
+      "title": "Check cyclic-offset equality in every row",
+      "summary": "For each row, compare every element with the element at its cyclically offset column. The revisions keep this checking strategy while changing how the offset is handled and how the loops are expressed.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial O(n*m)-time, O(1)-space implementation checks each row against a cyclic shift, alternating the shift direction between rows.",
+          "shortChangeSummary": "Uses indexed loops and alternates the offset’s sign between rows.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Recognizes that left- and right-shift invariance are equivalent, so one normalized shift can be used for every row. Also simplifies the loop and shift handling.",
+          "shortChangeSummary": "Uses the same offset for every row and ordinary remainder for the index calculation.",
           "warnings": []
         },
         {
@@ -111,7 +111,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Refactors the same cyclic-invariance check using iterator combinators and unsigned index arithmetic for a more idiomatic Rust implementation.",
+          "shortChangeSummary": "Expresses the row and element checks with iterator-based `all` calls.",
           "warnings": []
         }
       ]

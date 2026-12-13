@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-20T15:58:25+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "806a9320b1eccc8263f453dfb775ee3550539c2fcd89876dcb67b4a308370e0c"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Greedy distribution using the latest elements of two arrays",
-      "summary": "Maintain two arrays, placing each remaining element into the array whose latest element is smaller, then concatenate them. Later revisions reduce access indirection and reuse the input buffer for storage efficiency without changing the greedy strategy.",
+      "title": "Greedy distribution by last elements",
+      "summary": "Process each remaining element in order, appending it to the first array when its last element is greater than the second array’s last element, and otherwise to the second. Concatenate the arrays at the end.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial implementation stores the two subsequences separately and compares their last elements for each incoming value.",
+          "shortChangeSummary": "Uses two vectors and compares their last elements directly to decide where each value goes.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Caches the latest element of each subsequence in scalar variables, avoiding repeated last-element lookups while preserving the same strategy.",
+          "shortChangeSummary": "Tracks each array’s last element in local variables instead of repeatedly accessing the vector tails.",
           "warnings": []
         },
         {
@@ -111,7 +111,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Reuses the input vector for the first subsequence and stores only the second subsequence separately, reducing extra heap allocation.",
+          "shortChangeSummary": "Reuses the input vector as the first output array and appends a separate second vector to reduce extra allocation.",
           "warnings": []
         }
       ]

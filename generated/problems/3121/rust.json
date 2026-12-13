@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-05-27T17:06:51+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "da8ba7c6e3b52f368f439197ab5777d1c14287337bb13f8ca84aac7fe49af8c3"
   },
   "approaches": [
     {
-      "id": "1",
-      "title": "Per-letter state tracking",
-      "summary": "Tracks each letter with a four-state machine to determine whether lowercase appears before uppercase and whether lowercase later invalidates it. Revision 2 replaces numeric flags and incremental counting with an enum and final state filtering while preserving the same strategy.",
+      "id": "state-tracking",
+      "title": "Track per-letter occurrence order",
+      "summary": "Scan the word once while tracking each letter’s state to determine whether its uppercase occurrence comes after its lowercase occurrence. Count letters that end in the qualifying state.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "1",
+          "approachId": "state-tracking",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a 26-element numeric state array to track each letter's ordering and increment or decrement the special-character count as needed.",
+          "shortChangeSummary": "Uses numeric states and adjusts the total as each letter’s state changes.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 23,
             "deletions": 18
           },
-          "approachId": "1",
+          "approachId": "state-tracking",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the numeric states into a descriptive enum and counts letters ending in the valid state, preserving the same per-letter state-machine approach.",
+          "shortChangeSummary": "Refactors the numeric states into an enum and counts qualifying final states after scanning.",
           "warnings": []
         }
       ]

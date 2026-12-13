@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-02-11T21:53:05+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "6a025674345f977df116e8bee8cb2d3eec37d3159e9fb698dfc8401fdc991055"
   },
   "approaches": [
     {
-      "id": "two-pointer-after-sorting",
-      "title": "Sorted array with two pointers",
-      "summary": "Sorts the numbers, then fixes one value and uses left and right pointers to search for complementary pairs. The initial version attempts deduplication with a set, while the revision correctly bounds the fixed index and skips duplicates in-place.",
+      "id": "sorted-two-pointer",
+      "title": "Sorting with two pointers",
+      "summary": "Sort the values, then scan pairs with two pointers while varying a third index. The first version uses a set for deduplication; the revised version anchors the first value and skips duplicates directly.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "two-pointer-after-sorting",
+          "approachId": "sorted-two-pointer",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a sorted-array two-pointer search with a hash set for deduplication. Marked wrong; it has incorrect indexing and set usage, and stops after the first match for each fixed value.",
+          "shortChangeSummary": "Sorts the input and scans with two pointers around each middle index, using a set to deduplicate triplets. This version is marked wrong.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 14,
             "deletions": 13
           },
-          "approachId": "two-pointer-after-sorting",
+          "approachId": "sorted-two-pointer",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Corrects the fixed index and pointer bounds, removes the hash set, and skips duplicate values directly after sorting. Reports O(n^2) time and O(1) auxiliary space.",
+          "shortChangeSummary": "Uses the standard fixed-first-value scan with two pointers, skipping duplicate values to avoid repeated triplets.",
           "warnings": []
         }
       ]

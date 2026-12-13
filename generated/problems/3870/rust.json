@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-08T14:49:32+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "bc5e254672b594306c28f7200bc745694bc89e99e99d635f0a37a4f5e73518a2"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Threshold arithmetic count",
-      "summary": "Counts valid comma-containing numbers by returning zero below 1000 and otherwise computing n minus 999. The second revision preserves this arithmetic strategy with a branchless saturating subtraction.",
+      "title": "Count values at or above 1000",
+      "summary": "Return zero below 1000; otherwise count the integers from 1000 through n. The later revision expresses the same calculation with saturating subtraction.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a conditional threshold check: returns 0 for n below 1000, otherwise returns n - 999.",
+          "shortChangeSummary": "Uses a conditional to return zero below 1000 and n − 999 otherwise.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Replaces the conditional with unsigned saturating subtraction by 999, preserving the same threshold arithmetic branchlessly.",
+          "shortChangeSummary": "Rewrites the count using saturating subtraction, preserving the same strategy without an explicit branch.",
           "warnings": []
         }
       ]

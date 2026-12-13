@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-28T08:08:45+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "c33274f7f606b5505dbad3fa5a44667e1cc4170770f56738c77975c2004dcda4"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "two_pass_candy_assignment",
       "title": "Two-pass candy assignment",
-      "summary": "Assign one candy initially, then scan left to right and right to left to satisfy increasing-rating constraints. The second revision simplifies the checks while preserving the same O(n) time and O(n) space strategy.",
+      "summary": "Initialize every child with one candy, then make a left-to-right pass for rising ratings and a right-to-left pass for falling ratings. Sum the resulting assignments; both revisions use O(n) time and O(n) space.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "time: O(n)\nspace: O(n)",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "two_pass_candy_assignment",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements a two-pass solution using an auxiliary candy array, handling increasing runs from both directions.",
+          "shortChangeSummary": "Uses conditional checks in both passes to increase candy counts when needed.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 3,
             "deletions": 3
           },
-          "approachId": "approach-1",
+          "approachId": "two_pass_candy_assignment",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Removes redundant candy comparisons and uses max during the backward pass, preserving the same algorithm and complexity.",
+          "shortChangeSummary": "Removes redundant count checks; the reverse pass uses max to preserve the larger required count.",
           "warnings": []
         }
       ]

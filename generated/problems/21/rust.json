@@ -18,22 +18,22 @@
   },
   "statistics": {
     "revisionCount": 2,
-    "approachCount": 1,
+    "approachCount": 2,
     "incorrectRevisionCount": 0,
     "firstCommittedAt": "2026-08-12T23:35:35+08:00",
     "lastCommittedAt": "2026-08-12T23:44:50+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "c6d80a6f028a7e67e1bc0ebf2cdf0dc5822fab11d664a1e1ad8c4a6d1b2a9181"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Iterative in-place merge with relinked nodes",
-      "summary": "Iteratively compares the heads of both sorted lists and appends the smaller node to the result by relinking existing nodes. When one list is exhausted, it attaches the remainder of the other list.",
+      "id": "1",
+      "title": "Iterative in-place merge with a dummy head",
+      "summary": "Repeatedly selects the smaller list head and appends it to the merged list, then attaches the remaining suffix. Uses a dummy node to simplify construction.",
       "order": 0,
       "revisions": [
         {
@@ -55,11 +55,19 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a dummy root node and a mutable tail pointer to iteratively merge the two lists in place.",
+          "shortChangeSummary": "Implements iterative in-place merging with a dummy head node.",
           "warnings": []
-        },
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Iterative in-place merge without a dummy head",
+      "summary": "Uses the same iterative strategy of selecting the smaller head and linking existing nodes, but builds the result through an Option tail pointer without allocating a dummy node.",
+      "order": 1,
+      "revisions": [
         {
           "sha": "82ad6f657cf988b12f028ff54b1a13a9d88a1d8f",
           "shortSha": "82ad6f6",
@@ -82,9 +90,9 @@
             "additions": 9,
             "deletions": 9
           },
-          "approachId": "approach-1",
-          "narrativeIndex": 1,
-          "shortChangeSummary": "Removes the dummy heap-allocated root and builds the result directly through an Option tail pointer, avoiding the new root allocation while preserving the same merge strategy.",
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Removes the dummy node and writes the merged list directly through the Option tail pointer.",
           "warnings": []
         }
       ]

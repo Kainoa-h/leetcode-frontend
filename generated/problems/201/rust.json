@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-05T00:27:19+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "39589077e4ceecd5c1c119c611d675fb65a6f2fe17871609a7da7153f723cfe2"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Find the common binary prefix",
-      "summary": "Determine the bits shared by all numbers in the inclusive range by identifying the common leading prefix of the endpoints. The initial implementation is incorrect because it uses the endpoint intersection rather than directly comparing corresponding bits.",
+      "id": "common-prefix",
+      "title": "Find the common leading-bit prefix",
+      "summary": "The range AND is the shared leading-bit prefix of the endpoints, with all lower bits zeroed. The revisions first scan bit positions explicitly, then find the same prefix by shifting both endpoints until they match.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "common-prefix",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial attempt uses leading-zero counts and the endpoint bitwise intersection to construct the shared prefix; it is marked wrong.",
+          "shortChangeSummary": "Scans from the leading bit, using the endpoints’ AND to decide which shared bits to keep. Marked wrong: the AND alone does not identify where the endpoints’ bits first differ.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 4,
             "deletions": 3
           },
-          "approachId": "approach-1",
+          "approachId": "common-prefix",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Corrects the prefix detection by comparing corresponding bits of the left and right endpoints and stopping at their first difference.",
+          "shortChangeSummary": "Compares the endpoints’ bits directly and stops at their first difference, fixing the prefix scan.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 7,
             "deletions": 11
           },
-          "approachId": "approach-1",
+          "approachId": "common-prefix",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Simplifies the same common-prefix strategy by repeatedly right-shifting both endpoints until they match, then restoring the discarded bit positions.",
+          "shortChangeSummary": "Shifts both endpoints right until they match, then shifts the shared prefix back into position.",
           "warnings": []
         }
       ]

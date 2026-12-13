@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-29T01:50:34+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "a409fa03c189f3072222f2b061dff021d2f3eb53fe7b5bfe7c221198981d2606"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "1",
       "title": "Manual bit-by-bit reversal",
-      "summary": "Iterates over all 32 bits, shifting the result and appending the current least-significant bit from the input.",
+      "summary": "Build the reversed value by repeatedly shifting the result, appending the input’s least significant bit, and shifting the input right.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces a 32-iteration loop that reverses the bits using shifts, masking, and accumulation.",
+          "shortChangeSummary": "Loops over all 32 bits, appending each input bit to the result.",
           "warnings": []
         },
         {
@@ -82,17 +82,17 @@
             "additions": 1,
             "deletions": 3
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Combines the result shift and extracted-bit operation into a single expression without changing the algorithm.",
+          "shortChangeSummary": "Combines the result shift and bit append into one expression; the strategy is unchanged.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Built-in bit reversal",
-      "summary": "Uses Rust’s built-in integer bit-reversal method to reverse all bits directly.",
+      "id": "2",
+      "title": "Use the built-in bit-reversal operation",
+      "summary": "Delegate the reversal to Rust’s `reverse_bits` method.",
       "order": 1,
       "revisions": [
         {
@@ -117,9 +117,9 @@
             "additions": 2,
             "deletions": 7
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the manual loop with the standard library’s `reverse_bits` method.",
+          "shortChangeSummary": "Replaces the manual loop with `i32::reverse_bits`.",
           "warnings": []
         }
       ]

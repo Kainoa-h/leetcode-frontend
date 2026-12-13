@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-12T10:03:35+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "32711a4406e8f0f6eb2018764a8eeb6ebfc1aed40e321b7c33902e337921859f"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Brute-force subarray enumeration",
-      "summary": "Enumerates candidate subarrays and rebuilds a frequency map for each one. This initial approach was marked wrong due to time-limit failure.",
+      "id": "brute_force",
+      "title": "Enumerate and validate subarrays",
+      "summary": "Try candidate subarrays, recounting element frequencies to check whether each satisfies the limit. This revision is marked wrong (TLE).",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "brute_force",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented nested head/tail enumeration with a fresh frequency map for each candidate subarray. Marked wrong for TLE.",
+          "shortChangeSummary": "Enumerates subarrays and rebuilds a frequency map for each candidate; marked wrong (TLE).",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Sliding window with frequency map",
-      "summary": "Maintains a window and frequency map while advancing the right endpoint. When a value exceeds frequency k, the left endpoint advances until the window is valid, yielding linear-time window maintenance.",
+      "id": "sliding_window",
+      "title": "Sliding window with frequency counts",
+      "summary": "Expand a window across the array and move its left boundary until the newly added value is within the frequency limit. Track the largest valid window; later revisions refine the map operations without changing this strategy.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 10,
             "deletions": 22
           },
-          "approachId": "approach-2",
+          "approachId": "sliding_window",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaced brute-force enumeration with a sliding window and frequency map, reducing the solution to linear-time maintenance.",
+          "shortChangeSummary": "Replaces repeated subarray checks with a sliding window, shrinking from the left when the new value exceeds the limit.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 4,
             "deletions": 4
           },
-          "approachId": "approach-2",
+          "approachId": "sliding_window",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactored the sliding-window implementation using idiomatic Rust entry, default, and mutable lookup APIs without changing the strategy.",
+          "shortChangeSummary": "Refactors frequency updates and renames the window endpoint; the sliding-window strategy is unchanged.",
           "warnings": []
         },
         {
@@ -144,9 +144,9 @@
             "additions": 15,
             "deletions": 6
           },
-          "approachId": "approach-2",
+          "approachId": "sliding_window",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Optimized window shrinking by removing elements through a loop until the newly added value's excess occurrence is removed, avoiding repeated frequency checks.",
+          "shortChangeSummary": "Uses the updated count to detect violations and shrinks through the offending value, reducing map lookups while keeping the same window strategy.",
           "warnings": [
             {
               "code": "language-conflict",

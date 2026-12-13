@@ -24,49 +24,17 @@
     "lastCommittedAt": "2026-10-06T10:21:15+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "3f0fee3d47a7fcfad3b8e687cc8430b785515aaebebff59f5ba1effe29c8e8c5"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Net balance without preserving order",
-      "summary": "Computes the absolute net difference between opening and closing parentheses. This is incorrect because it ignores invalid prefix order, as marked in revision 1.",
+      "id": "1",
+      "title": "Track unmatched parentheses while scanning",
+      "summary": "Scan the string and count the additions needed for unmatched closing parentheses and remaining unmatched opening parentheses. Revision 2 introduces this strategy; later revisions express or simplify the same greedy tracking.",
       "order": 0,
-      "revisions": [
-        {
-          "sha": "b32f78520b3fd1028f86506742801b3d274b230b",
-          "shortSha": "b32f785",
-          "parentSha": "1a8c2f5fba3cd6f63ca1f1de70e6bde7f1e0215f",
-          "authoredAt": "2026-10-06T09:45:01+08:00",
-          "committedAt": "2026-10-06T09:53:15+08:00",
-          "chronologicalIndex": 423,
-          "problemId": 921,
-          "language": "rust",
-          "sourcePath": "rust/src/bin/921_minimum_add_to_make_parentheses_valid.rs",
-          "sourceFilename": "921_minimum_add_to_make_parentheses_valid.rs",
-          "code": "impl Solution {\n    pub fn min_add_to_make_valid(s: String) -> i32 {\n        s.chars()\n            .fold(0_i32, |acc, c| acc + if c == '(' { 1 } else { -1 })\n            .abs()\n    }\n}\n\nstruct Solution {}\n",
-          "codeHash": "7eb1c80111684abaa9992d0645c1bc2a4168a31e5a4445d0962476b4d92a59ca",
-          "markedWrong": true,
-          "commitComment": "naive solution, fails to account for order",
-          "rawCommitSubject": "rust 921!: naive solution, fails to account for order",
-          "commitBody": "",
-          "diffFromPreviousRelevantRevision": null,
-          "changedLineCounts": null,
-          "approachId": "approach-1",
-          "narrativeIndex": 0,
-          "shortChangeSummary": "Introduced a naive character-count balance using a fold and absolute value. Marked wrong because it fails to account for ordering and invalid prefixes.",
-          "warnings": []
-        }
-      ]
-    },
-    {
-      "id": "approach-2",
-      "title": "Greedy tracking of unmatched parentheses",
-      "summary": "Scans the string while tracking unmatched opening parentheses and required closing parentheses. Later revisions preserve this greedy linear-time strategy while simplifying the state and fold implementation.",
-      "order": 1,
       "revisions": [
         {
           "sha": "6a4fe615834b42679e4022555539c725a2304ca2",
@@ -90,9 +58,9 @@
             "additions": 14,
             "deletions": 3
           },
-          "approachId": "approach-2",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaced net counting with sequential tracking of opening and closing parentheses, adding a result whenever a closing parenthesis lacks a match.",
+          "shortChangeSummary": "Replaces the order-insensitive balance with a scan that tracks unmatched opens, closes, and required additions.",
           "warnings": []
         },
         {
@@ -117,9 +85,9 @@
             "additions": 10,
             "deletions": 12
           },
-          "approachId": "approach-2",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactored the same tracking algorithm into a functional fold with a three-element state tuple.",
+          "shortChangeSummary": "Rewrites the same tracking logic as a fold over a tuple state.",
           "warnings": []
         },
         {
@@ -144,9 +112,9 @@
             "additions": 9,
             "deletions": 7
           },
-          "approachId": "approach-2",
+          "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Simplified the state to unmatched openings and needed closing parentheses, greedily matching each closing parenthesis when possible.",
+          "shortChangeSummary": "Simplifies the state to unmatched opens and unmatched closes, consuming an open when possible.",
           "warnings": []
         },
         {
@@ -171,9 +139,41 @@
             "additions": 5,
             "deletions": 13
           },
-          "approachId": "approach-2",
+          "approachId": "1",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Refactored the same greedy balance algorithm into an immutable functional fold with descriptive destructured state.",
+          "shortChangeSummary": "Makes the fold state immutable while preserving the same unmatched-parentheses strategy.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Use only the net balance",
+      "summary": "Compute the final difference between opening and closing parentheses and return its absolute value. This ignores their order and is marked incorrect.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "b32f78520b3fd1028f86506742801b3d274b230b",
+          "shortSha": "b32f785",
+          "parentSha": "1a8c2f5fba3cd6f63ca1f1de70e6bde7f1e0215f",
+          "authoredAt": "2026-10-06T09:45:01+08:00",
+          "committedAt": "2026-10-06T09:53:15+08:00",
+          "chronologicalIndex": 423,
+          "problemId": 921,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/921_minimum_add_to_make_parentheses_valid.rs",
+          "sourceFilename": "921_minimum_add_to_make_parentheses_valid.rs",
+          "code": "impl Solution {\n    pub fn min_add_to_make_valid(s: String) -> i32 {\n        s.chars()\n            .fold(0_i32, |acc, c| acc + if c == '(' { 1 } else { -1 })\n            .abs()\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "7eb1c80111684abaa9992d0645c1bc2a4168a31e5a4445d0962476b4d92a59ca",
+          "markedWrong": true,
+          "commitComment": "naive solution, fails to account for order",
+          "rawCommitSubject": "rust 921!: naive solution, fails to account for order",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Returns the absolute net balance, which fails to account for the order of parentheses.",
           "warnings": []
         }
       ]

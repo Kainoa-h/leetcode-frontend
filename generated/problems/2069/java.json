@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-04-07T21:30:14+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "20dabf7c6a30efb18978b327f2c01e79295560f6c95a87c94106ca700b0df970"
   },
   "approaches": [
     {
       "id": "approach-1",
-      "title": "Perimeter-based recursive boundary simulation",
-      "summary": "Simulates movement along the rectangle boundary using direction vectors and recursive handling when a step reaches or crosses an edge. The second revision preserves this strategy while reducing steps modulo the perimeter and handling the origin-direction cycle.",
+      "title": "Boundary-by-boundary recursive simulation",
+      "summary": "Track the robot’s position and direction, moving along the current edge and recursively applying any distance left after reaching a boundary. Revision 2 adds perimeter-based step reduction while retaining this simulation strategy.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "approach-1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial recursive boundary simulation that updates position and direction as movement crosses rectangle edges. It was marked wrong for exceeding the time limit.",
+          "shortChangeSummary": "Implements recursive movement across boundaries. Marked wrong and noted as exceeding the time limit.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "approach-1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Keeps the recursive boundary simulation but reduces each step count modulo the rectangle perimeter, yielding O(1) time and space. It also handles the special case of returning to the origin with zero effective movement.",
+          "shortChangeSummary": "Reduces the requested movement modulo the perimeter and handles the origin-and-zero-step direction case before using the same recursive boundary simulation.",
           "warnings": []
         }
       ]

@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-27T21:53:24+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "45813196957b0b3de09591c5487ca4e4383103ebe215f013794929027ee1848b"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Last-occurrence hash map",
-      "summary": "Track the most recent index for each number in a hash map and compare each occurrence with that index. Update the stored index as the array is scanned.",
+      "id": "last-seen-index-map",
+      "title": "Track each value’s latest index",
+      "summary": "Scan the array once with a hash map from each value to its most recent index. Return true when a repeated value is within distance k.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "last-seen-index-map",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Uses a HashMap from each number to its latest index, returning true when the distance to the previous occurrence is at most k.",
+          "shortChangeSummary": "Store each value’s latest index and check its distance whenever it appears again.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Sliding-window hash set",
-      "summary": "Maintain a hash set containing only the values in the previous k positions. A repeated value within this window is a nearby duplicate.",
+      "id": "sliding-window-set",
+      "title": "Maintain a sliding-window set",
+      "summary": "Scan the array while keeping a hash set of values in the allowable index window. Remove values as they fall outside the window, and detect duplicates on insertion.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 8,
             "deletions": 4
           },
-          "approachId": "approach-2",
+          "approachId": "sliding-window-set",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the index map with a sliding-window HashSet, removing values that fall outside distance k before checking for duplicates.",
+          "shortChangeSummary": "Replace the latest-index map with a hash set, evicting values outside the k-distance window.",
           "warnings": []
         }
       ]

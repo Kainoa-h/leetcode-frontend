@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-18T14:28:17+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "c7438e45da3507d677fc92d948b3bd9672c5dcf93d43a0a3607dbd9a103cb86a"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "recursive-path-enumeration",
       "title": "Recursive path enumeration",
-      "summary": "Uses depth-first recursion to explore every valid route from the top-left to the destination. This exhaustive strategy was marked wrong for timing out.",
+      "summary": "Recursively explores each valid move down or right and counts paths reaching the destination. Marked TLE.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "recursive-path-enumeration",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements recursive down/right traversal, summing all valid paths while avoiding obstacles. Marked wrong due to TLE.",
+          "shortChangeSummary": "Counts paths with recursive depth-first exploration; marked TLE.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Two-dimensional dynamic programming",
-      "summary": "Uses a grid of subproblem results, where each cell accumulates paths from its accessible top and left neighbors. This avoids repeatedly exploring the same suffixes of paths.",
+      "id": "two-dimensional-dp",
+      "title": "2D dynamic programming",
+      "summary": "Stores the number of ways to reach each grid cell in a 2D table, adding contributions from above and the left when the neighboring cell is not blocked.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 15,
             "deletions": 18
           },
-          "approachId": "approach-2",
+          "approachId": "two-dimensional-dp",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces recursive enumeration with a two-dimensional DP table that computes path counts row by row and returns the destination value.",
+          "shortChangeSummary": "Replaces recursive path enumeration with a 2D dynamic-programming table.",
           "warnings": []
         }
       ]

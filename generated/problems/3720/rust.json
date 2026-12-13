@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-27T11:22:45+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "5170fff9a8925850eadd1c18e118877de27eecfd8462a29219f184d3c762ffa9"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Greedy multiset matching with backtracking",
-      "summary": "Builds a character-frequency bucket, matches the target greedily, and backtracks to the rightmost position that can be increased when necessary. It then appends the remaining characters in sorted order to obtain the smallest valid greater permutation.",
+      "id": "1",
+      "title": "Frequency-bucket greedy construction with backtracking",
+      "summary": "Count available characters, match the target prefix while possible, then choose the smallest greater character. If no greater choice is available at the mismatch, backtrack to an earlier position; append remaining characters in sorted order.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial greedy permutation algorithm using a frequency bucket, next-greater character search, and backtracking.",
+          "shortChangeSummary": "Implements the frequency-bucket greedy construction and backtracking strategy.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 14,
             "deletions": 23
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the same algorithm into more idiomatic Rust with a `for` loop, direct byte indexing, preallocated output capacity, and simplified UTF-8 conversion.",
+          "shortChangeSummary": "Keeps the same strategy while simplifying iteration and next-character lookup, reserving output capacity, and using `String::from_utf8`.",
           "warnings": []
         }
       ]

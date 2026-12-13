@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-07-27T11:20:57+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "1ea7e2e9f1f1236a3375bf7b47c174ee2f2515bf3bc5dc123c25c8be2162760b"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Single-pass tracking of the two largest values",
-      "summary": "Scans the array once while maintaining the largest and second-largest elements, then returns their decremented product. Revision 2 expresses the same strategy with a functional fold instead of an explicit loop.",
+      "id": "1",
+      "title": "Track the two largest values in one pass",
+      "summary": "Maintain the largest and second-largest values while scanning the array, then multiply each decremented by one. Revision 2 expresses the same scan using a fold.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Tracks the two largest values in one pass using scalar variables and computes their decremented product.",
+          "shortChangeSummary": "Scans the array while updating the two largest values, then computes their adjusted product.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 5,
             "deletions": 6
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the same one-pass tracking algorithm into an iterator fold, preserving its behavior and complexity.",
+          "shortChangeSummary": "Refactors the same single-pass tracking strategy into an iterator fold.",
           "warnings": []
         }
       ]

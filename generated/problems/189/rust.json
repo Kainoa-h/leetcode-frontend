@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-01-24T23:15:04+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "50aac56b1892f9848786dec6c88573d1b3d83a3a0349b0f315d7304d10ee0788"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Repeated one-step rotation",
-      "summary": "Rotates the array right by one position repeatedly for k iterations. This is the initial brute-force strategy.",
+      "id": "repeated-shift",
+      "title": "Repeated one-position shifts",
+      "summary": "Rotate right by one position repeatedly, moving the last element to the front each time. The work scales with the number of shifts and array length.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "repeated-shift",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Moves the last element to the front during each of k passes, shifting all other elements right by one position.",
+          "shortChangeSummary": "Shifts the elements right by one position for each of the k rotations.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Rotation using a cloned array",
-      "summary": "Creates a clone, splits it at the rotation boundary, and copies the blocks back into the original array. This directly constructs the rotated ordering with auxiliary space.",
+      "id": "cloned-reordering",
+      "title": "Copy and reorder blocks",
+      "summary": "Clone the array, split the copy at the rotation boundary, then write the ending block followed by the beginning block into the original.",
       "order": 1,
       "revisions": [
         {
@@ -90,17 +90,17 @@
             "additions": 13,
             "deletions": 6
           },
-          "approachId": "approach-2",
+          "approachId": "cloned-reordering",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces repeated shifting with a cloned array and block copying, reducing the number of passes while using extra memory.",
+          "shortChangeSummary": "Normalizes k and uses a cloned array to copy the two rotated blocks into place.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-3",
-      "title": "Triple-reversal in-place rotation",
-      "summary": "Reverses the entire array and then reverses each resulting block. This achieves the rotation in place without a clone.",
+      "id": "triple-reversal",
+      "title": "Triple reversal",
+      "summary": "Reverse the entire array, then reverse the first k elements and the remaining elements to produce the right rotation in place.",
       "order": 2,
       "revisions": [
         {
@@ -125,9 +125,9 @@
             "additions": 4,
             "deletions": 14
           },
-          "approachId": "approach-3",
+          "approachId": "triple-reversal",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces cloning and copying with three reversals: reverse the array, then reverse the first k elements and the remainder.",
+          "shortChangeSummary": "Replaces the cloned-block copy with three in-place reversals.",
           "warnings": []
         }
       ]

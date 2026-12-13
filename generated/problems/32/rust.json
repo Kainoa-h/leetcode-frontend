@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-10-03T14:09:37+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "3e41e00c98f121a59945f9864c4f2a248d63fa51e5e4f553e7e3b03d6ea72e3b"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Index stack scan",
-      "summary": "Uses a stack of unmatched-parenthesis indices with a sentinel boundary to compute the longest valid substring in one pass.",
+      "id": "stack-index-boundaries",
+      "title": "Index stack with boundary sentinel",
+      "summary": "Track indices of unmatched opening parentheses and the most recent unmatched closing parenthesis. Use the stack top as the boundary to measure valid substring lengths.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "stack-index-boundaries",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implements the standard one-pass stack algorithm, tracking indices of unmatched opening parentheses and boundaries.",
+          "shortChangeSummary": "Uses a stack initialized with a −1 sentinel to track unmatched parentheses and compute valid substring lengths.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
-      "title": "Bidirectional balance scans",
-      "summary": "Scans the string from both directions while tracking opening and closing counts, resetting when balance becomes invalid. The reverse scan handles cases that the forward scan cannot capture.",
+      "id": "bidirectional-counting",
+      "title": "Two-pass directional counting",
+      "summary": "Count opening and closing parentheses in both scan directions, resetting when a prefix has too many closing parentheses. Update the maximum whenever counts balance; revision 3 factors this strategy into a generic helper.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 17,
             "deletions": 13
           },
-          "approachId": "approach-2",
+          "approachId": "bidirectional-counting",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the stack with forward and reverse balance scans to find the maximum balanced span.",
+          "shortChangeSummary": "Scans left-to-right and right-to-left with counters, resetting at invalid prefixes and recording balanced lengths.",
           "warnings": []
         },
         {
@@ -117,9 +117,9 @@
             "additions": 24,
             "deletions": 20
           },
-          "approachId": "approach-2",
+          "approachId": "bidirectional-counting",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactors the two scans into a generic iterator-based helper with an explicit opening-parenthesis parameter, preserving the bidirectional balance strategy.",
+          "shortChangeSummary": "Refactors the two directional scans into a generic helper parameterized by the opening-parenthesis byte.",
           "warnings": []
         }
       ]

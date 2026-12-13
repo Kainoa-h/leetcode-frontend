@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-10T13:39:59+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "0816f6966ac3b6caf8cb4b52ee7c7e899bc478d1719957b3cf39606537507be6"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "Hash map with index-based doubly linked list",
-      "summary": "Stores cache entries in a vector, maps keys to entry indices, and tracks least- and most-recent entries with doubly linked-list pointers. `get` and `put` move entries to the MRU position and evict the LRU entry; later revisions fix edge cases and remove debugging output.",
+      "id": "indexed_doubly_linked_list",
+      "title": "Hash map with indexed doubly linked list",
+      "summary": "Use a HashMap from keys to slots in a Vec-backed doubly linked list, with head and tail tracking least- and most-recently used entries. All revisions retain this core strategy.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "indexed_doubly_linked_list",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial index-based hashmap and doubly linked-list implementation for LRU operations. Marked wrong; it does not correctly handle existing keys and some list updates.",
+          "shortChangeSummary": "Introduces the map and indexed-list design with basic get, insert, and eviction logic. Marked incorrect; eviction does not update the map to point to the reused slot for the new key.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 141,
             "deletions": 8
           },
-          "approachId": "approach-1",
+          "approachId": "indexed_doubly_linked_list",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Extracts list movement into a helper, adds existing-key handling, and repairs several pointer updates while adding tests and debugging output. Marked wrong.",
+          "shortChangeSummary": "Extracts list-node movement into a helper and adds handling for updates, existing keys, and single-entry cases, along with debug output. Marked incorrect.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 3,
             "deletions": 30
           },
-          "approachId": "approach-1",
+          "approachId": "indexed_doubly_linked_list",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Handles moving an already-MRU entry without corrupting the list and removes diagnostic printing. Marked correct.",
+          "shortChangeSummary": "Adds a guard against moving the tail entry and removes the debug output. Marked correct.",
           "warnings": []
         }
       ]

@@ -24,8 +24,8 @@
     "lastCommittedAt": "2026-01-25T16:21:58+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "831009e7aca5b141cbca0be1a44ce0beb613fd0ea25205d6dd60b2e41124cba9"
   },
@@ -33,7 +33,7 @@
     {
       "id": "1",
       "title": "Greedy range expansion",
-      "summary": "Scans reachable positions while tracking the furthest index attainable from the current range, incrementing jumps when that range is exhausted. This is the same greedy strategy across both revisions.",
+      "summary": "Track the farthest reachable index and the end of the current jump range; advance the jump count when reaching that range’s boundary.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented the greedy Jump Game II solution using maximum reach and the current jump range. Includes an explicit single-element case.",
+          "shortChangeSummary": "Implements the greedy range-expansion strategy, with a special case for a single-element input.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refined the same greedy algorithm idiomatically by iterating through all elements except the destination and moving the completion check inside the range-boundary update.",
+          "shortChangeSummary": "Keeps the same greedy strategy while iterating only through indices before the destination and checking for completion at each range boundary.",
           "warnings": []
         }
       ]

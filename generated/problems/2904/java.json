@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-08-26T14:48:27+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "e67f98eb83a77c00276b196ea46fa6a0bdbaa9f6032dc7170a5d0687afcfe9e7"
   },
   "approaches": [
     {
       "id": "1",
-      "title": "Sliding window over substrings containing k ones",
-      "summary": "Uses a sliding window to enumerate candidate substrings containing exactly k ones, trimming leading zeroes and retaining the shortest, lexicographically smallest candidate.",
+      "title": "Sliding window",
+      "summary": "Use a sliding window to identify substrings containing exactly k ones, then keep the shortest candidate and break ties lexicographically.",
       "order": 0,
       "revisions": [
         {
@@ -57,7 +57,7 @@
           "changedLineCounts": null,
           "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Implemented the sliding-window solution with null-based tracking for the best candidate and explicit empty-string fallback.",
+          "shortChangeSummary": "Implement the sliding-window strategy, using null to indicate that no candidate has been found.",
           "warnings": []
         },
         {
@@ -84,7 +84,7 @@
           },
           "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Refactored the same sliding-window strategy to use an empty string sentinel and more idiomatic increment and decrement operators.",
+          "shortChangeSummary": "Keep the same strategy, but use an empty string as the initial best value and simplify increment, decrement, and return expressions.",
           "warnings": []
         }
       ]

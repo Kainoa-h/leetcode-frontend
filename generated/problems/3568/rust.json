@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-01T14:02:59+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "12e82005b47c26c5334b4dae7757c1d7c4debf1e92d93a5eb5eea42ba8384b71"
   },
   "approaches": [
     {
-      "id": "approach-1",
-      "title": "BFS over position, energy, and collected-litter states",
-      "summary": "Uses breadth-first search with a bitmask for collected litter and a per-position, per-mask maximum-energy dominance table. Recharge cells restore energy, while walls are excluded from transitions; later revisions refactor traversal and compact the state representation.",
+      "id": "1",
+      "title": "BFS over position, energy, and cleaned litter",
+      "summary": "Searches states containing the current cell, remaining energy, and litter mask, using BFS to find the minimum moves. A per-cell, per-mask energy dominance check prunes states that cannot improve on a previously reached state.",
       "order": 0,
       "revisions": [
         {
@@ -55,9 +55,9 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Introduces BFS over grid positions with remaining energy and a litter bitmask. Tracks the best energy for each position and mask to prune dominated states.",
+          "shortChangeSummary": "Introduces BFS with per-cell, per-litter-mask energy tracking and expands four neighboring cells.",
           "warnings": []
         },
         {
@@ -82,9 +82,9 @@
             "additions": 25,
             "deletions": 44
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 1,
-          "shortChangeSummary": "Simplifies litter-mask and start-position initialization, and replaces explicit directional checks with a loop over four neighbor offsets while filtering walls.",
+          "shortChangeSummary": "Simplifies litter-mask and start-position setup, and checks walls before enqueueing neighbors.",
           "warnings": []
         },
         {
@@ -109,9 +109,9 @@
             "additions": 42,
             "deletions": 39
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 2,
-          "shortChangeSummary": "Removes the step count from each state and tracks BFS distance by processing the queue level by level.",
+          "shortChangeSummary": "Tracks distance by BFS layer instead of storing a step count in each state.",
           "warnings": []
         },
         {
@@ -136,9 +136,9 @@
             "additions": 12,
             "deletions": 12
           },
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 3,
-          "shortChangeSummary": "Shrinks row and column fields in the BFS state from usize to u8, adding casts at grid-access and neighbor-calculation boundaries.",
+          "shortChangeSummary": "Stores row and column coordinates as u8 to shrink each search state.",
           "warnings": []
         }
       ]

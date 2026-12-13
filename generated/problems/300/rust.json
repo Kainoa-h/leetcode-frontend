@@ -24,16 +24,16 @@
     "lastCommittedAt": "2026-09-10T23:30:42+08:00"
   },
   "analysis": {
-    "status": "cached",
-    "model": "openai/gpt-5.6-luna",
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
     "inputHash": "4448a09337962b18f22aab5746df7b0ffa6e272a14d2cea7e94234d17e0ecd81"
   },
   "approaches": [
     {
-      "id": "approach-1",
+      "id": "1",
       "title": "Dynamic programming",
-      "summary": "Computes the longest increasing subsequence length with a DP value for each ending position, comparing each element with all earlier elements.",
+      "summary": "For each element, compute the longest increasing subsequence ending there by checking all earlier smaller elements. Track the maximum length.",
       "order": 0,
       "revisions": [
         {
@@ -55,17 +55,17 @@
           "commitBody": "",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "approach-1",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Initial quadratic-time dynamic programming solution that tracks the best increasing subsequence ending at each index.",
+          "shortChangeSummary": "Implements the quadratic dynamic programming solution, extending subsequences from earlier smaller values.",
           "warnings": []
         }
       ]
     },
     {
-      "id": "approach-2",
+      "id": "2",
       "title": "Greedy with binary search",
-      "summary": "Maintains the smallest possible tail value for increasing subsequences of each length and uses binary search to update tails efficiently.",
+      "summary": "Maintain the smallest possible tail value for increasing subsequences of each length. Use binary search to update the tails and return their count.",
       "order": 1,
       "revisions": [
         {
@@ -90,9 +90,9 @@
             "additions": 9,
             "deletions": 9
           },
-          "approachId": "approach-2",
+          "approachId": "2",
           "narrativeIndex": 0,
-          "shortChangeSummary": "Replaces the DP strategy with a greedy tails array and binary search, reducing the time complexity to O(n log n).",
+          "shortChangeSummary": "Replaces the per-index dynamic programming with a tails array updated greedily using binary search.",
           "warnings": []
         }
       ]
