@@ -5,7 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Full rebuild
+        description: Re-read all source commits
+        type: boolean
+        default: false
+      refresh_llm:
+        description: Regenerate all eligible narratives (may incur API costs)
         type: boolean
         default: false
       skip_llm:
@@ -52,8 +56,13 @@ jobs:
           OPENROUTER_SITE_URL: ${{ vars.OPENROUTER_SITE_URL }}
           OPENROUTER_APP_NAME: LeetCode Solution History
           FULL: ${{ inputs.full }}
+          REFRESH_LLM: ${{ inputs.refresh_llm }}
           SKIP_LLM: ${{ inputs.skip_llm }}
-        run: pnpm ingest --source ./source-solutions ${{ env.FULL == 'true' && '--full' || '' }} ${{ env.SKIP_LLM == 'true' && '--no-llm' || '' }}
+        run: >-
+          pnpm ingest --source ./source-solutions
+          ${{ env.FULL == 'true' && '--full' || '' }}
+          ${{ env.REFRESH_LLM == 'true' && '--refresh-llm' || '' }}
+          ${{ env.SKIP_LLM == 'true' && '--no-llm' || '' }}
       - run: pnpm test
       - run: pnpm build
       - name: Commit generated data

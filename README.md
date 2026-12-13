@@ -41,7 +41,7 @@ pnpm install
 pnpm dev
 ```
 
-The committed empty generated state builds without credentials. For a first ingestion, use a full clone:
+The committed generated state builds without credentials. For a first ingestion, use a full clone:
 
 ```bash
 git clone https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB source-solutions
@@ -53,11 +53,17 @@ Later runs are incremental and preserve cached narratives:
 
 ```bash
 pnpm ingest --source ./source-solutions
-pnpm ingest --source ./source-solutions --problem 1971 --language rust
+pnpm ingest --source ./source-solutions --refresh-llm --problem 1971 --language rust
 pnpm ingest --source ./source-solutions --dry-run --verbose
 ```
 
-If the recorded source HEAD is no longer an ancestor of the current HEAD, ingestion safely performs a complete re-index. Force this with `--full`. `--no-llm` creates a chronological “Solution history” approach and summaries from commit comments; an empty comment becomes “Updates the solution.” A failed model response never replaces a reusable cached narrative.
+On a linear update, ingestion reads only commits in `previousHead..HEAD`. It loads generated pages to restore chronology, rebuilds affected groups, and preserves unchanged pages and their timestamps. The manifest is written last. A missing or invalid checkpoint, a parser version change, a different source repository, a history rewrite, or a merge in the new range triggers a full history scan. Astro still builds the entire site.
+
+- `--full` rescans Git and removes obsolete pages. Matching successful narratives remain reusable.
+- `--refresh-llm` requests new narratives even for cache hits. Combine it with `--full` to refresh both history and analysis. A failed refresh keeps a matching successful narrative.
+- `--problem` and `--language` scope LLM requests only. All new commits still enter the checkpoint, including changes outside the selection.
+- `--no-llm` takes precedence over refresh. Missing analyses use a chronological fallback. Eligible fallbacks are retried on a later configured run, even at the same source HEAD.
+- `--dry-run` suppresses writes. Add `--no-llm` to avoid API calls.
 
 ## OpenRouter
 
@@ -91,7 +97,7 @@ Narrative positions describe presentation inside an approach; timestamps and chr
 
 Edit `config/site.json` before deployment, especially `siteUrl`; it controls canonical metadata and source links. Edit `config/favorites.json` to pin/unpin IDs. Favorites appear exactly in first-occurrence order, duplicates are ignored, and missing IDs produce a build warning without failing. This file is read directly by Astro, so favorites changes do not need ingestion.
 
-To add a language, update the extension map, aliases, labels, and Shiki grammar in `scripts/lib/language.ts`, then add the grammar to `src/lib/highlight.ts`. To change models, update `OPENROUTER_MODEL`; changing model alone does not invalidate deterministic input, so use `--full` or bump the prompt version when re-analysis is desired.
+To add a language, update the extension map, aliases, labels, and Shiki grammar in `scripts/lib/language.ts`, then add the grammar to `src/lib/highlight.ts`. Bump `PARSER_VERSION` when changing history parsing. Changing `OPENROUTER_MODEL` or `PROMPT_VERSION` makes eligible narratives due for re-analysis on the next configured run. This can incur costs across the whole archive.
 
 ## Automation and deployment
 
