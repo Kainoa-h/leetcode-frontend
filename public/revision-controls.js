@@ -64,6 +64,17 @@ window.addEventListener('resize', () => {
 });
 updateApproachRail();
 
+function revealLinkedRevision() {
+  const card = document.getElementById(window.location.hash.slice(1));
+  if (!card?.matches('.revision')) return;
+  const track = card.closest('.comparison');
+  track.scrollLeft +=
+    card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+}
+
+window.addEventListener('load', revealLinkedRevision);
+window.addEventListener('hashchange', revealLinkedRevision);
+
 document.addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;

@@ -11,7 +11,10 @@ const full = await highlight(revision.code, language);
 const commitMessage = revision.commitComment.trim() || '-';
 ---
 
-<article class:list={['revision', revision.markedWrong && 'incorrect']}>
+<article
+  class:list={['revision', revision.markedWrong && 'incorrect']}
+  id={`revision-${revision.sha}`}
+>
   <header>
     <div class="revision-heading">
       <div class="revision-topline">
@@ -24,6 +27,10 @@ const commitMessage = revision.commitComment.trim() || '-';
           }
         </div>
         <div class="revision-commit-meta">
+          <a
+            href={`#revision-${revision.sha}`}
+            aria-label={`Link to revision ${revision.shortSha}`}>#</a
+          >
           <a href={sourceUrl(revision.sha)}><code>{revision.shortSha}</code></a>
           <span aria-hidden="true">·</span>
           <time datetime={revision.committedAt}>

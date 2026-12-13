@@ -12,10 +12,8 @@ const revisions = question.languages.reduce((n, l) => n + l.revisionCount, 0);
   data-question
   data-id={question.id}
   data-title={question.title.toLowerCase()}
-  data-languages={question.languages.map((l) => l.id).join(',')}
   data-updated={question.lastCommittedAt ?? ''}
   data-revisions={revisions}
-  data-favorite={favorite ? 'true' : 'false'}
 >
   <div>
     <span class="number">#{question.id}</span>{
@@ -30,7 +28,8 @@ const revisions = question.languages.reduce((n, l) => n + l.revisionCount, 0);
         question.lastCommittedAt
           ? new Date(question.lastCommittedAt).toLocaleDateString('en-CA')
           : 'No date'
-      }</time>
+      }</time
+    >
   </div><ul class="badges">
     {
       question.languages.map((l) => (

@@ -1,3 +1,4 @@
+import { revisionView } from '../../scripts/lib/revision-view';
 import indexData from '../../generated/index.json';
 import favoritesData from '../../config/favorites.json';
 import siteData from '../../config/site.json';
@@ -16,8 +17,14 @@ const modules = import.meta.glob('../../generated/problems/*/*.json', {
   import: 'default',
 });
 export const pages = [...Object.values(modules)].map((v) =>
-  problemPageSchema.parse(v),
+  revisionView(problemPageSchema.parse(v)),
 ) as GeneratedPage[];
+for (const question of index.questions) {
+  for (const language of question.languages) {
+    const page = pageFor(question.id, language.id);
+    if (page) language.revisionCount = page.statistics.revisionCount;
+  }
+}
 export function pageFor(id: number, language: string) {
   return pages.find((p) => p.problem.id === id && p.language.id === language);
 }

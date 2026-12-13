@@ -13,6 +13,11 @@ const favoriteSet = new Set(ids);
 const questions = [...index.questions].sort((a, b) =>
   (b.lastCommittedAt ?? '').localeCompare(a.lastCommittedAt ?? ''),
 );
+const monthFormatter = new Intl.DateTimeFormat('en', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 const totals = {
   solutions: index.questions.reduce((n, q) => n + q.languages.length, 0),
   revisions: index.questions
@@ -89,7 +94,10 @@ const totals = {
     <div class="section-title">
       <div>
         <h2>All questions</h2><p>
-          Search and sort every generated solution history.
+          Search code and commit notes with “try_fold” or “clean functional”.
+          Filter with <code>lang:rust</code>, <code>is:favorite</code>, or <code
+            >is:wrong</code
+          > to narrow results.
         </p>
       </div>
     </div>{
@@ -116,7 +124,7 @@ const totals = {
                   <input
                     type="search"
                     name="search"
-                    placeholder="ID or title"
+                    placeholder="ID, title, code, or approach"
                   />
                 </label>
                 <label>
@@ -140,6 +148,7 @@ const totals = {
                   Sort{' '}
                   <select name="sort">
                     <>
+                      <option value="relevance">Relevance</option>
                       <option value="updated">Recently updated</option>
                       <option value="id-asc">Problem ID ↑</option>
                       <option value="id-desc">Problem ID ↓</option>
@@ -151,13 +160,35 @@ const totals = {
                 <label class="check">
                   <input type="checkbox" name="favorites" /> Favorites only
                 </label>
+                <label class="check">
+                  <input type="checkbox" name="wrong" /> Incorrect revisions
+                </label>
               </>
             </form>
-            <p data-results aria-live="polite" />
+            <p class="search-status" data-results role="status" />
             <div class="question-list" data-list>
-              {questions.map((q) => (
-                <QuestionRow question={q} favorite={favoriteSet.has(q.id)} />
-              ))}
+              {questions.map((q, i) => {
+                const month = q.lastCommittedAt?.slice(0, 7);
+                return (
+                  <>
+                    {(i === 0 ||
+                      month !==
+                        questions[i - 1]?.lastCommittedAt?.slice(0, 7)) && (
+                      <div class="month-divider">
+                        {month
+                          ? monthFormatter.format(
+                              new Date(`${month}-01T00:00:00Z`),
+                            )
+                          : 'No date'}
+                      </div>
+                    )}
+                    <QuestionRow
+                      question={q}
+                      favorite={favoriteSet.has(q.id)}
+                    />
+                  </>
+                );
+              })}
             </div>
           </>
         </>

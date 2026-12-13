@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import RevisionCard from '../../../components/RevisionCard.astro';
 import { pages, sourceUrl } from '../../../lib/data';
+import { relatedFor } from '../../../lib/related';
 export function getStaticPaths() {
   return pages.map((page) => ({
     params: { id: String(page.problem.id), language: page.language.id },
@@ -9,6 +10,7 @@ export function getStaticPaths() {
   }));
 }
 const { page } = Astro.props;
+const related = relatedFor(page.problem.id, page.language.id);
 const analysisLabel =
   page.analysis.status === 'llm' ||
   (page.analysis.status === 'cached' && page.analysis.model)
@@ -48,7 +50,27 @@ const analysisLabel =
           : page.source.repositoryUrl}>Latest source ↗</a
       >
     </p>
-  </header><nav class="approach-nav" aria-label="Approaches" data-approach-menu>
+  </header>{
+    related.length > 0 && (
+      <section class="related-solutions" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related solutions</h2>
+        <ul class="badges">
+          {related.map((hit) => (
+            <li>
+              <a
+                href={`/problems/${hit.id}/${encodeURIComponent(hit.language)}/#revision-${encodeURIComponent(hit.sha)}`}
+              >
+                <strong>
+                  #{hit.id} {hit.title}
+                </strong>{' '}
+                · {hit.language} · {hit.approach}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }<nav class="approach-nav" aria-label="Approaches" data-approach-menu>
     <strong>Approaches</strong><ol>
       {
         page.approaches.map((a) => (
