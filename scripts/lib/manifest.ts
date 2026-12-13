@@ -24,8 +24,8 @@ export async function readManifest(
     return null;
   }
 }
-export async function writeStable(file: string, value: unknown) {
-  const text = JSON.stringify(value, null, 2) + '\n';
+export async function writeStable(file: string, value: unknown, space = 2) {
+  const text = JSON.stringify(value, null, space) + '\n';
   try {
     if ((await fs.readFile(file, 'utf8')) === text) return false;
   } catch {}

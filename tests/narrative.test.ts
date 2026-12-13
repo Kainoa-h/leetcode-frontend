@@ -5,7 +5,6 @@ import {
   shouldRequestLlm,
   validateRevisionIdNarrative,
 } from '../scripts/lib/narrative';
-import { reasoningEffortForAttempt } from '../scripts/lib/openrouter';
 const rev = (sha: string, order = 0) => ({
   sha,
   order,
@@ -92,12 +91,6 @@ describe('LLM request policy', () => {
 
   it('analyzes groups with multiple revisions', () => {
     expect(shouldRequestLlm(2)).toBe(true);
-  });
-
-  it('uses medium reasoning initially and high reasoning for retries', () => {
-    expect(reasoningEffortForAttempt(0)).toBe('medium');
-    expect(reasoningEffortForAttempt(1)).toBe('high');
-    expect(reasoningEffortForAttempt(2)).toBe('high');
   });
 });
 

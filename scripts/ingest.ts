@@ -9,6 +9,10 @@ import { buildPage, needsAnalysis } from './lib/page.js';
 import { OpenRouterClient } from './lib/openrouter.js';
 import { loadSeed, readManifest, writeStable } from './lib/manifest.js';
 import {
+  annotateSearchRevisions,
+  configuredAnnotationModel,
+} from './lib/search.js';
+import {
   SCHEMA_VERSION,
   PARSER_VERSION,
   PROMPT_VERSION,
@@ -93,11 +97,12 @@ async function main() {
     !flags.noLlm &&
     process.env.OPENROUTER_API_KEY &&
     process.env.OPENROUTER_MODEL;
+  const isSelected = (id: string, language: string) =>
+    (!flags.problem || Number(id) === Number(flags.problem)) &&
+    (!flags.language || flags.language === language);
   for (const key of [...history.groups.keys()].sort()) {
-    const [id, language] = key.split('/');
-    const selected =
-      (!flags.problem || Number(id) === Number(flags.problem)) &&
-      (!flags.language || flags.language === language);
+    const [id, language] = key.split('/') as [string, string];
+    const selected = isSelected(id, language);
     const previous = existing.get(key);
     if (
       seed &&
@@ -213,6 +218,19 @@ async function main() {
     errors: seed?.diagnostics.errors ?? [],
   });
   if (!flags.dryRun) {
+    const annotationModel = flags.noLlm
+      ? undefined
+      : configuredAnnotationModel();
+    if (annotationModel)
+      await annotateSearchRevisions({
+        root,
+        pages: pages.filter((page) =>
+          isSelected(String(page.problem.id), page.language.id),
+        ),
+        client,
+        model: annotationModel,
+        refresh: flags.refresh,
+      });
     for (const page of pages) {
       const key = page.problem.id + '/' + page.language.id;
       if (changed.has(key))
