@@ -82,7 +82,11 @@ impl Query {
                         self.language.get_or_insert(value.to_owned());
                         true
                     }
-                    "is" if matches!(value, "favorite" | "favorites") => {
+                    "is" if matches!(
+                        value,
+                        "favorite" | "favorites" | "favourite" | "favourites"
+                    ) =>
+                    {
                         self.favorite.get_or_insert(true);
                         true
                     }
@@ -90,7 +94,9 @@ impl Query {
                         self.wrong.get_or_insert(value != "correct");
                         true
                     }
-                    "favorites" | "favorite" if yes_no(value).is_some() => {
+                    "favorite" | "favorites" | "favourite" | "favourites"
+                        if yes_no(value).is_some() =>
+                    {
                         self.favorite.get_or_insert(yes_no(value).unwrap_or(false));
                         true
                     }
@@ -108,7 +114,12 @@ impl Query {
                 self.language.get_or_insert(lower);
                 continue;
             }
-            if words.is_empty() && matches!(lower.as_str(), "star" | "starred" | "favorites") {
+            if words.is_empty()
+                && matches!(
+                    lower.as_str(),
+                    "star" | "starred" | "favorites" | "favourites"
+                )
+            {
                 self.favorite.get_or_insert(true);
                 continue;
             }

@@ -365,6 +365,7 @@ mod tests {
         };
         assert_eq!(query("bfs"), vec![1, 2, 3]);
         assert_eq!(query("VecDeque in rust is:favorite"), vec![1]);
+        assert_eq!(query("VecDeque in rust is:favourite"), vec![1]);
         assert_eq!(query("is:wrong language:rust"), vec![2]);
         assert_eq!(query("3"), vec![3]);
         assert_eq!(query("roblem 2"), vec![2]);

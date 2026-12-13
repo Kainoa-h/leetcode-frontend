@@ -4,9 +4,9 @@
 
 ## Search
 
-Try `stack based dsu`, `clean functional`, `try_fold`, or `star linked list in rust`. Use `lang:java`, `is:favorite`, and `is:wrong` to narrow results. Each result links to the matching commit on its solution page.
+Search by problem ID or title on the home page. Turn on **Deep search** to look through code and commit history. Try `stack based dsu`, `clean functional`, or `try_fold`. Use the buttons to add `lang:java`, `lang:rust`, `is:favourite`, or `is:wrong` to the search. Deep search results link to the matching commits.
 
-A single Rust WASM engine runs in a Web Worker on first search. It ranks code identifiers, commit subjects and bodies, summaries, and tags. Lexical results appear while the model loads. The same Rust crate builds the index and related links in CI. Only short descriptions are embedded, with a 100-token cap. All search runs locally.
+A single Rust WASM engine runs in a Web Worker when you turn on Deep search. It ranks code identifiers, commit subjects and bodies, summaries, and tags. Lexical results appear while the model loads. The same Rust crate builds the index and related links in CI. Only short descriptions are embedded, with a 100-token cap. All search runs locally.
 
 ## Develop
 

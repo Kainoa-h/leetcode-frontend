@@ -16,45 +16,44 @@ const engine = Promise.all([
 ]).then(([, data]) => new SearchEngine(data));
 
 let latest;
-let semantic;
-let semanticStatus;
 
-async function loadSemantic(search) {
+function respond(search, { id, query }) {
+  if (!query) return;
   try {
-    const files = await Promise.all(
-      ['tokenizer.json', 'model.bin', 'model-config.json', 'vectors.bin'].map(
-        async (name) =>
-          new Uint8Array(await (await fetchAsset(name)).arrayBuffer()),
-      ),
-    );
-    search.load_semantic(...files);
-    semanticStatus = 'ready';
-  } catch {
-    semanticStatus = 'unavailable';
-  }
-  if (latest.request.query) respond(search, latest);
-}
-
-function respond(search, { id, request }) {
-  try {
-    const hits = JSON.parse(search.search(JSON.stringify(request)));
-    globalThis.postMessage({ id, hits, semanticStatus });
+    const hits = JSON.parse(search.search(JSON.stringify({ query })));
+    globalThis.postMessage({ id, hits });
   } catch {
     globalThis.postMessage({ id, error: true });
   }
 }
 
+async function loadSemantic() {
+  try {
+    const [search, files] = await Promise.all([
+      engine,
+      Promise.all(
+        ['tokenizer.json', 'model.bin', 'model-config.json', 'vectors.bin'].map(
+          async (name) =>
+            new Uint8Array(await (await fetchAsset(name)).arrayBuffer()),
+        ),
+      ),
+    ]);
+    search.load_semantic(...files);
+    globalThis.postMessage({ semanticStatus: 'ready' });
+    if (latest?.query) respond(search, latest);
+  } catch {
+    globalThis.postMessage({ semanticStatus: 'unavailable' });
+  }
+}
+
+loadSemantic();
+
 globalThis.addEventListener('message', async ({ data }) => {
   latest = data;
   try {
     const search = await engine;
-    if (latest !== data) return;
-    if (data.request.query && !semantic) {
-      semanticStatus = 'loading';
-      semantic = loadSemantic(search);
-    }
-    respond(search, data);
+    if (latest === data) respond(search, data);
   } catch {
-    globalThis.postMessage({ id: data.id, error: true });
+    globalThis.postMessage({ error: true });
   }
 });

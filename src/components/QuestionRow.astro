@@ -12,6 +12,12 @@ const revisions = question.languages.reduce((n, l) => n + l.revisionCount, 0);
   data-question
   data-id={question.id}
   data-title={question.title.toLowerCase()}
+  data-favorite={String(favorite)}
+  data-languages={question.languages.map((language) => language.id).join(' ')}
+  data-wrong-languages={question.languages
+    .filter((language) => language.incorrectRevisionCount > 0)
+    .map((language) => language.id)
+    .join(' ')}
   data-updated={question.lastCommittedAt ?? ''}
   data-revisions={revisions}
 >

@@ -3,6 +3,13 @@ const list = document.querySelector('[data-list]');
 const status = document.querySelector('[data-results]');
 
 if (form && list && status) {
+  const search = form.elements.namedItem('search');
+  const mode = form.querySelector('[data-search-mode]');
+  const basicControls = form.querySelector('[data-basic-controls]');
+  const deepControls = form.querySelector('[data-deep-controls]');
+  const modifiers = [...deepControls.querySelectorAll('[data-modifier]')];
+  const example = document.querySelector('[data-deep-empty]');
+  const anchor = document.querySelector('[data-controls-anchor]');
   const initial = [...list.children];
   const rows = new Map(
     [...list.querySelectorAll('[data-question]')].map((row) => [
@@ -16,24 +23,23 @@ if (form && list && status) {
     timeZone: 'UTC',
   });
 
+  let deep = false;
+  let basicQuery = search.value;
+  let deepQuery = '';
+  const basicPlaceholder = search.placeholder;
   let worker;
+  let semanticStatus;
   let requestId = 0;
+  let resultMessage;
   let timer;
-  let pending;
 
-  function setStatus(message) {
-    status.textContent = message;
+  function revealResults() {
+    if (anchor?.getBoundingClientRect().top < 0) {
+      anchor.scrollIntoView({ behavior: 'instant' });
+    }
   }
 
-  function showMatches(matches, sort, showEvidence, semanticStatus) {
-    const groups = new Map();
-    for (const hit of matches) {
-      if (!rows.has(hit.id)) continue;
-      if (!groups.has(hit.id)) groups.set(hit.id, []);
-      groups.get(hit.id).push(hit);
-    }
-
-    const ids = [...groups.keys()];
+  function renderRows(ids, sort, groups) {
     const comparators = {
       'id-asc': (a, b) => a - b,
       'id-desc': (a, b) => b - a,
@@ -46,6 +52,7 @@ if (form && list && status) {
         Number(rows.get(a).dataset.revisions),
     };
     if (comparators[sort]) ids.sort((a, b) => comparators[sort](a, b) || a - b);
+    revealResults();
     const fragment = document.createDocumentFragment();
     let previousMonth;
     for (const id of ids) {
@@ -61,20 +68,55 @@ if (form && list && status) {
         previousMonth = month;
       }
       row.querySelector('[data-search-evidence]')?.remove();
-      if (showEvidence) row.append(renderEvidence(groups.get(id)));
+      if (groups) row.append(renderEvidence(groups.get(id)));
       fragment.append(row);
     }
     list.replaceChildren(fragment);
-    const count = ids.length
+    return ids.length
       ? `${ids.length} ${ids.length === 1 ? 'question' : 'questions'} found.`
       : 'No questions found.';
-    const semantic =
-      semanticStatus === 'loading'
-        ? ' Loading semantic search…'
-        : semanticStatus === 'unavailable'
-          ? ' Semantic search is unavailable.'
-          : '';
-    setStatus(count + semantic);
+  }
+
+  function renderBasic() {
+    const data = new FormData(form);
+    const query = search.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    const numericId = /^#?\d+$/.test(query)
+      ? Number(query.replace('#', ''))
+      : null;
+    const language = data.get('language');
+    const favorite = data.has('favorites');
+    const wrong = data.has('wrong');
+    const sort = data.get('sort');
+    if (!query && !language && !favorite && !wrong && sort === 'updated') {
+      revealResults();
+      for (const row of rows.values())
+        row.querySelector('[data-search-evidence]')?.remove();
+      list.replaceChildren(...initial);
+      status.textContent = '';
+      return;
+    }
+
+    const ids = [];
+    for (const [id, row] of rows) {
+      if (
+        numericId !== null
+          ? id !== numericId
+          : !row.dataset.title.includes(query)
+      )
+        continue;
+      if (favorite && row.dataset.favorite !== 'true') continue;
+      if (language && !row.dataset.languages.split(' ').includes(language))
+        continue;
+      if (
+        wrong &&
+        !(language
+          ? row.dataset.wrongLanguages.split(' ').includes(language)
+          : row.dataset.wrongLanguages)
+      )
+        continue;
+      ids.push(id);
+    }
+    status.textContent = renderRows(ids, sort);
   }
 
   function renderEvidence(hits) {
@@ -130,76 +172,170 @@ if (form && list && status) {
     return revisions;
   }
 
-  function workerError() {
-    worker?.terminate();
-    worker = undefined;
-    if (!pending) return;
-    pending = undefined;
-    list.removeAttribute('aria-busy');
-    setStatus('Search is unavailable. Change a control to retry.');
+  function loadingMessage() {
+    if (semanticStatus === 'loading') return 'Loading deep search…';
+    if (semanticStatus === 'unavailable')
+      return 'Semantic search is unavailable.';
+    return '';
   }
 
-  function update() {
+  function renderDeepStatus() {
+    status.textContent = [resultMessage, loadingMessage()]
+      .filter(Boolean)
+      .join(' ');
+  }
+
+  function workerError() {
+    window.clearTimeout(timer);
+    worker?.terminate();
+    worker = undefined;
+    semanticStatus = undefined;
+    if (!deep) return;
+    list.removeAttribute('aria-busy');
+    status.textContent =
+      'Deep search is unavailable. Edit your search to retry.';
+  }
+
+  function startWorker() {
+    if (worker) return;
+    const instance = new window.Worker('/search-worker.js', { type: 'module' });
+    worker = instance;
+    semanticStatus = 'loading';
+    instance.addEventListener('error', () => {
+      if (worker === instance) workerError();
+    });
+    instance.addEventListener('message', ({ data }) => {
+      if (worker !== instance) return;
+      if (data.error) {
+        if (data.id === undefined || data.id === requestId) workerError();
+        return;
+      }
+      if (data.semanticStatus) {
+        semanticStatus = data.semanticStatus;
+        if (deep && (!search.value.trim() || resultMessage)) renderDeepStatus();
+      }
+      if (!deep || data.id !== requestId || !data.hits) return;
+      const groups = new Map();
+      for (const hit of data.hits) {
+        if (!rows.has(hit.id)) continue;
+        if (!groups.has(hit.id)) groups.set(hit.id, []);
+        groups.get(hit.id).push(hit);
+      }
+      list.removeAttribute('aria-busy');
+      resultMessage = renderRows([...groups.keys()], 'relevance', groups);
+      renderDeepStatus();
+    });
+  }
+
+  function canonicalModifier(word) {
+    return word
+      .toLowerCase()
+      .replace(/^is:favou?rites?$/, 'is:favourite')
+      .replace(/^is:incorrect$/, 'is:wrong')
+      .replace(/^language:/, 'lang:');
+  }
+
+  function syncModifiers() {
+    const words = new Set(
+      search.value.trim().split(/\s+/).map(canonicalModifier),
+    );
+    for (const modifier of modifiers) {
+      modifier.setAttribute(
+        'aria-pressed',
+        String(words.has(modifier.dataset.modifier)),
+      );
+    }
+  }
+
+  function update(debounceBasic = false) {
     window.clearTimeout(timer);
     const id = ++requestId;
-    const data = new FormData(form);
-    const query = String(data.get('search') || '').trim();
-    const language = String(data.get('language') || '');
-    const favorite = data.get('favorites') === 'on';
-    const wrong = data.get('wrong') === 'on';
-    const requestedSort = String(data.get('sort'));
-    const showEvidence = Boolean(query || wrong);
-    const sort =
-      requestedSort === 'relevance' && !showEvidence
-        ? 'updated'
-        : requestedSort;
-
-    if (!showEvidence && !favorite && !language && sort === 'updated') {
-      pending = undefined;
-      for (const row of rows.values())
-        row.querySelector('[data-search-evidence]')?.remove();
-      list.replaceChildren(...initial);
-      list.removeAttribute('aria-busy');
-      setStatus('');
+    resultMessage = '';
+    list.removeAttribute('aria-busy');
+    if (!deep) {
+      if (debounceBasic) timer = window.setTimeout(renderBasic, 130);
+      else renderBasic();
       return;
     }
 
-    pending = { id, sort, showEvidence, query };
-    list.setAttribute('aria-busy', 'true');
-    setStatus(worker ? 'Searching…' : 'Loading search…');
-    timer = setTimeout(() => {
-      try {
-        if (!worker) {
-          worker = new window.Worker('/search-worker.js', { type: 'module' });
-          worker.addEventListener('error', workerError);
-          worker.addEventListener('message', ({ data: result }) => {
-            if (result.id !== pending?.id) return;
-            if (result.error) return workerError();
-            list.removeAttribute('aria-busy');
-            showMatches(
-              result.hits,
-              pending.sort,
-              pending.showEvidence,
-              pending.query && result.semanticStatus,
-            );
-          });
-        }
-        worker.postMessage({
-          id,
-          request: {
-            query,
-            language: language || undefined,
-            favorite: favorite || undefined,
-            wrong: wrong || undefined,
-          },
-        });
-      } catch {
-        workerError();
+    const query = search.value.trim();
+    example.hidden = Boolean(query);
+    syncModifiers();
+    if (!query) {
+      revealResults();
+      list.replaceChildren();
+    }
+
+    try {
+      startWorker();
+      if (!query) {
+        worker.postMessage({ id });
+        renderDeepStatus();
+        return;
       }
-    }, 130);
+
+      list.setAttribute('aria-busy', 'true');
+      status.textContent = loadingMessage() || 'Searching…';
+      timer = window.setTimeout(() => {
+        try {
+          worker.postMessage({ id, query });
+        } catch {
+          workerError();
+        }
+      }, 130);
+    } catch {
+      workerError();
+    }
   }
 
-  form.addEventListener('input', update);
+  mode.addEventListener('click', () => {
+    if (deep) deepQuery = search.value;
+    else basicQuery = search.value;
+    deep = !deep;
+    mode.setAttribute('aria-pressed', String(deep));
+    basicControls.hidden = deep;
+    deepControls.hidden = !deep;
+    if (!deep) example.hidden = true;
+    search.value = deep ? deepQuery : basicQuery;
+    search.placeholder = deep
+      ? 'Code, commits, or approaches'
+      : basicPlaceholder;
+    if (deep && search.value.trim()) {
+      revealResults();
+      list.replaceChildren();
+    }
+    update();
+  });
+
+  for (const modifier of modifiers) {
+    modifier.addEventListener('click', () => {
+      const token = modifier.dataset.modifier;
+      const active = modifier.getAttribute('aria-pressed') === 'true';
+      const tokens = search.value.trim().split(/\s+/).filter(Boolean);
+      const remaining = tokens.filter((word) => {
+        const canonical = canonicalModifier(word);
+        return (
+          canonical !== token &&
+          (active ||
+            !token.startsWith('lang:') ||
+            !canonical.startsWith('lang:'))
+        );
+      });
+      if (!active) remaining.unshift(token);
+      search.value = remaining.join(' ');
+      update();
+    });
+  }
+
+  example
+    .querySelector('[data-search-example]')
+    .addEventListener('click', (event) => {
+      search.value = event.currentTarget.dataset.searchExample;
+      update();
+      search.focus({ preventScroll: true });
+    });
+
+  form.addEventListener('input', (event) => update(event.target === search));
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     update();
