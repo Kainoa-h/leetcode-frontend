@@ -14,35 +14,40 @@ export interface HistoryResult {
   groups: Map<string, SolutionRevision[]>;
   warnings: IngestionWarning[];
   deleted: Set<string>;
+  affectedGroups: Map<string, string[]>;
+}
+interface HistorySeed {
+  range: string;
+  offset: number;
+  groups: Map<string, SolutionRevision[]>;
+  deleted: Set<string>;
 }
 export async function collectHistory(
   git: GitRepository,
+  seed?: HistorySeed,
 ): Promise<HistoryResult> {
-  const rows = await git.commits();
+  const rows = await git.commits(seed?.range);
   const commits: ParsedCommit[] = [];
-  const groups = new Map<string, SolutionRevision[]>();
+  const groups = seed?.groups ?? new Map<string, SolutionRevision[]>();
   const warnings: IngestionWarning[] = [];
-  const deleted = new Set<string>();
+  const deleted = seed?.deleted ?? new Set<string>();
+  const affectedGroups = new Map<string, string[]>();
   for (let index = 0; index < rows.length; index++) {
     const row = rows[index]!;
     if (row.length < 6) continue;
-    const [sha, parents, authoredAt, committedAt, rawSubject, rawBody] = row as [
-      string,
-      string,
-      string,
-      string,
-      string,
-      string,
-    ];
+    const [sha, parents, authoredAt, committedAt, rawSubject, rawBody] =
+      row as [string, string, string, string, string, string];
     if (!sha || !authoredAt || !committedAt) continue;
+    const chronologicalIndex = (seed?.offset ?? 0) + index;
     const parsed = parseCommitSubject(rawSubject);
     const changed = await git.changedFiles(sha);
+    const affected = new Set<string>();
     const commit: ParsedCommit = {
       sha,
       parentSha: parents?.split(' ')[0] || null,
       authoredAt,
       committedAt,
-      chronologicalIndex: index,
+      chronologicalIndex,
       rawSubject,
       rawBody: rawBody ?? '',
       ...parsed,
@@ -86,11 +91,11 @@ export async function collectHistory(
       const key = `${problemId}/${inferred.language}`;
       if (file.status === 'D') {
         deleted.add(key);
+        affected.add(key);
         continue;
       }
-      deleted.delete(key);
+      if (deleted.delete(key)) affected.add(key);
       const code = await git.show(sha, file.path);
-      if (code === null) continue;
       const list = groups.get(key) ?? [];
       const codeHash = hash(code);
       if (list.at(-1)?.codeHash === codeHash) continue;
@@ -125,7 +130,7 @@ export async function collectHistory(
         parentSha: commit.parentSha,
         authoredAt,
         committedAt,
-        chronologicalIndex: index,
+        chronologicalIndex,
         problemId,
         language: inferred.language,
         sourcePath: file.path,
@@ -145,7 +150,9 @@ export async function collectHistory(
       };
       list.push(revision);
       groups.set(key, list);
+      affected.add(key);
     }
+    if (affected.size) affectedGroups.set(sha, [...affected]);
   }
-  return { commits, groups, warnings, deleted };
+  return { commits, groups, warnings, deleted, affectedGroups };
 }

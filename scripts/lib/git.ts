@@ -19,7 +19,11 @@ export class GitRepository {
     }
   }
   async verify() {
-    await this.git(['rev-parse', '--is-inside-work-tree']);
+    if (
+      (await this.git(['rev-parse', '--is-shallow-repository'])).trim() ===
+      'true'
+    )
+      throw new Error('Ingestion requires a full Git clone.');
     return (await this.git(['rev-parse', 'HEAD'])).trim();
   }
   async isAncestor(oldSha: string, newSha: string) {
@@ -29,6 +33,15 @@ export class GitRepository {
     } catch {
       return false;
     }
+  }
+  async isLinearRange(range: string) {
+    const merges = await this.git([
+      'rev-list',
+      '--merges',
+      '--max-count=1',
+      range,
+    ]);
+    return merges.trim() === '';
   }
   async commits(range?: string) {
     const format = '%H%x00%P%x00%aI%x00%cI%x00%s%x00%b%x1e';
@@ -67,10 +80,7 @@ export class GitRepository {
     return result;
   }
   async show(sha: string, file: string) {
-    try {
-      return await this.git(['show', `${sha}:${file}`]);
-    } catch {
-      return null;
-    }
+    // A failed read must not advance the checkpoint past a missing revision.
+    return this.git(['show', `${sha}:${file}`]);
   }
 }
