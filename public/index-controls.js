@@ -297,9 +297,7 @@ if (form && list && status) {
     deepControls.hidden = !deep;
     if (!deep) example.hidden = true;
     search.value = deep ? deepQuery : basicQuery;
-    search.placeholder = deep
-      ? 'Code, commits, or approaches'
-      : basicPlaceholder;
+    search.placeholder = deep ? 'Code or idea' : basicPlaceholder;
     if (deep && search.value.trim()) {
       revealResults();
       list.replaceChildren();

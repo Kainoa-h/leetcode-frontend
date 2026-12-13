@@ -702,6 +702,12 @@ footer {
     width: 100%;
   }
 }
+@media (max-width: 500px) {
+  .search-modifiers:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 700px) {
   main {
     padding-top: 1rem;
