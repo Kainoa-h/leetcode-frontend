@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
       refresh_llm:
-        description: Regenerate all eligible narratives (may incur API costs)
+        description: Regenerate narratives and annotations (may incur API costs)
         type: boolean
         default: false
       skip_llm:
@@ -48,11 +48,23 @@ jobs:
         with: { version: 10.12.1 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - uses: taiki-e/install-action@v2
+        with: { tool: wasm-bindgen@0.2.121 }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: search }
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: search-v1-${{ github.run_id }}
+          restore-keys: search-v1-
       - run: pnpm install --frozen-lockfile
       - name: Ingest
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
+          OPENROUTER_ANNOTATION_MODEL: ${{ vars.OPENROUTER_ANNOTATION_MODEL }}
           OPENROUTER_SITE_URL: ${{ vars.OPENROUTER_SITE_URL }}
           OPENROUTER_APP_NAME: LeetCode Solution History
           FULL: ${{ inputs.full }}

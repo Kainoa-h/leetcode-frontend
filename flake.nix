@@ -1,49 +1,47 @@
 {
-  description = "A Nix-flake-based Node.js development environment";
+  description = "LeetCode history and static Rust/WASM search";
 
-  inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; # unstable Nixpkgs
+  inputs = {
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   outputs =
-    { self, ... }@inputs:
-
+    { nixpkgs, rust-overlay, ... }:
     let
-      supportedSystems = [
+      forSystems = nixpkgs.lib.genAttrs [
         "x86_64-linux"
         "aarch64-linux"
         "aarch64-darwin"
       ];
-      forEachSupportedSystem =
-        f:
-        inputs.nixpkgs.lib.genAttrs supportedSystems (
-          system:
-          f {
-            inherit system;
-            pkgs = import inputs.nixpkgs {
-              inherit system;
-              overlays = [ inputs.self.overlays.default ];
-            };
-          }
-        );
     in
     {
-      overlays.default = final: prev: rec {
-        nodejs = prev.nodejs;
-        yarn = (prev.yarn.override { inherit nodejs; });
-      };
-
-      devShells = forEachSupportedSystem (
-        { pkgs, system }:
+      devShells = forSystems (
+        system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ rust-overlay.overlays.default ];
+          };
+        in
         {
-          default = pkgs.mkShellNoCC {
+          default = pkgs.mkShell {
             packages = with pkgs; [
               nodejs
               pnpm
-              self.formatter.${system}
+              nixfmt
+              curl
+              wasm-bindgen-cli
+              (rust-bin.stable.latest.default.override {
+                targets = [ "wasm32-unknown-unknown" ];
+              })
             ];
           };
         }
       );
-
-      formatter = forEachSupportedSystem ({ pkgs, ... }: pkgs.nixfmt);
+      formatter = forSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
     };
 }

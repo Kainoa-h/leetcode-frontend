@@ -1,7 +1,15 @@
 import js from '@eslint/js';
 export default [
   {
-    ignores: ['dist/**', '.astro/**', 'generated/**', '**/*.ts', '**/*.astro'],
+    ignores: [
+      'public/search/**',
+      'search/target/**',
+      'dist/**',
+      '.astro/**',
+      'generated/**',
+      '**/*.ts',
+      '**/*.astro',
+    ],
   },
   js.configs.recommended,
   {

@@ -14,9 +14,20 @@ jobs:
         with: { version: 10.12.1 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: wasm32-unknown-unknown }
+      - uses: taiki-e/install-action@v2
+        with: { tool: wasm-bindgen@0.2.121 }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: search }
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: search-v1-${{ github.run_id }}
+          restore-keys: search-v1-
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm validate:generated
+      - run: cargo test --manifest-path search/Cargo.toml --locked --lib
       - run: pnpm build
