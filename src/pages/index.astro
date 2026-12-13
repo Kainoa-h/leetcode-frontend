@@ -10,6 +10,8 @@ for (const id of ids)
   if (!index.questions.some((q) => q.id === id))
     console.warn(`[favorites] Problem ${id} is not in generated/index.json`);
 const favoriteSet = new Set(ids);
+const searchModifiers = ['is:favourite', 'is:wrong', 'lang:rust', 'lang:java'];
+const searchExample = 'avoid recursion with an explicit stack';
 const questions = [...index.questions].sort((a, b) =>
   (b.lastCommittedAt ?? '').localeCompare(a.lastCommittedAt ?? ''),
 );
@@ -91,16 +93,7 @@ const totals = {
       </section>
     )
   }<section>
-    <div class="section-title">
-      <div>
-        <h2>All questions</h2><p>
-          Search code and commit notes with “try_fold” or “clean functional”.
-          Filter with <code>lang:rust</code>, <code>is:favorite</code>, or <code
-            >is:wrong</code
-          > to narrow results.
-        </p>
-      </div>
-    </div>{
+    <h2>All questions</h2>{
       index.questions.length === 0 ? (
         <div class="empty">
           <>
@@ -116,56 +109,91 @@ const totals = {
         </div>
       ) : (
         <>
-          <>
-            <form class="controls" data-controls>
-              <>
-                <label>
-                  Search{' '}
-                  <input
-                    type="search"
-                    name="search"
-                    placeholder="ID, title, code, or approach"
-                  />
-                </label>
-                <label>
-                  Language{' '}
-                  <select name="language">
-                    <option value="">All languages</option>
-                    {[
-                      ...new Set(
-                        index.questions.flatMap((q) =>
-                          q.languages.map((l) => l.id),
-                        ),
+          <div data-controls-anchor />
+          <form class="controls" data-controls role="search">
+            <div class="search-bar">
+              <label class="search-query">
+                <span class="sr-only">Search questions</span>
+                <input type="search" name="search" placeholder="ID or title" />
+              </label>
+              <button
+                class="search-mode"
+                type="button"
+                data-search-mode
+                aria-pressed="false"
+              >
+                <span class="search-mode-mark" aria-hidden="true" />
+                Deep search
+              </button>
+            </div>
+            <fieldset
+              class="basic-controls"
+              data-basic-controls
+              aria-label="Question filters"
+            >
+              <label>
+                Language
+                <select name="language">
+                  <option value="">All languages</option>
+                  {[
+                    ...new Set(
+                      index.questions.flatMap((q) =>
+                        q.languages.map((l) => l.id),
                       ),
-                    ]
-                      .sort()
-                      .map((l) => (
-                        <option value={l}>{l}</option>
-                      ))}
-                  </select>
-                </label>
-                <label>
-                  Sort{' '}
-                  <select name="sort">
-                    <>
-                      <option value="relevance">Relevance</option>
-                      <option value="updated">Recently updated</option>
-                      <option value="id-asc">Problem ID ↑</option>
-                      <option value="id-desc">Problem ID ↓</option>
-                      <option value="title">Title</option>
-                      <option value="revisions">Revision count</option>
-                    </>
-                  </select>
-                </label>
-                <label class="check">
-                  <input type="checkbox" name="favorites" /> Favorites only
-                </label>
-                <label class="check">
-                  <input type="checkbox" name="wrong" /> Incorrect revisions
-                </label>
-              </>
-            </form>
+                    ),
+                  ]
+                    .sort()
+                    .map((l) => (
+                      <option value={l}>{l}</option>
+                    ))}
+                </select>
+              </label>
+              <label>
+                Sort
+                <select name="sort">
+                  <option value="relevance">Relevance</option>
+                  <option value="updated" selected>
+                    Recently updated
+                  </option>
+                  <option value="id-asc">Problem ID ↑</option>
+                  <option value="id-desc">Problem ID ↓</option>
+                  <option value="title">Title</option>
+                  <option value="revisions">Revision count</option>
+                </select>
+              </label>
+              <label class="check">
+                <input type="checkbox" name="favorites" /> Favorites only
+              </label>
+              <label class="check">
+                <input type="checkbox" name="wrong" /> Incorrect revisions
+              </label>
+            </fieldset>
+            <div
+              class="search-modifiers"
+              data-deep-controls
+              role="group"
+              aria-label="Search modifiers"
+              hidden
+            >
+              {searchModifiers.map((modifier) => (
+                <button
+                  type="button"
+                  data-modifier={modifier}
+                  aria-pressed="false"
+                >
+                  {modifier}
+                </button>
+              ))}
+            </div>
+          </form>
+          <div class="search-results">
             <p class="search-status" data-results role="status" />
+            <p class="deep-search-empty" data-deep-empty hidden>
+              Try{' '}
+              <button type="button" data-search-example={searchExample}>
+                <q>{searchExample}</q>
+              </button>
+            </p>
             <div class="question-list" data-list>
               {questions.map((q, i) => {
                 const month = q.lastCommittedAt?.slice(0, 7);
@@ -190,7 +218,7 @@ const totals = {
                 );
               })}
             </div>
-          </>
+          </div>
         </>
       )
     }

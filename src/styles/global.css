@@ -117,9 +117,8 @@ h2 {
   align-self: start;
 }
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: grid;
+  gap: 0.75rem;
   background: var(--panel);
   border: 1px solid var(--line);
   padding: 1rem;
@@ -127,11 +126,37 @@ h2 {
   top: 0;
   z-index: 5;
 }
-.controls label {
-  display: grid;
-  gap: 0.25rem;
+.search-bar,
+.basic-controls,
+.search-modifiers {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.basic-controls,
+.search-modifiers {
+  flex-wrap: wrap;
+}
+.basic-controls {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.basic-controls[hidden],
+.search-modifiers[hidden] {
+  display: none;
+}
+.basic-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+.search-query {
+  flex: 1;
+  min-width: 0;
 }
 .controls input,
 .controls select,
@@ -143,10 +168,90 @@ button {
   border-radius: 3px;
   padding: 0.5rem;
 }
-.controls .check {
-  display: flex;
+.search-query input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+}
+.controls input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+.search-mode {
+  display: inline-flex;
   align-items: center;
-  flex-direction: row;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.search-mode-mark {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--muted);
+}
+.search-mode[aria-pressed='true'] .search-mode-mark {
+  border-color: var(--accent);
+}
+.search-mode[aria-pressed='true'] .search-mode-mark::after {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--accent);
+}
+.search-modifiers {
+  gap: 0.45rem;
+}
+.search-modifiers button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  font:
+    0.8rem ui-monospace,
+    monospace;
+}
+.search-mode,
+.search-modifiers button {
+  cursor: pointer;
+}
+.search-mode:hover,
+.search-modifiers button:hover,
+.search-mode[aria-pressed='true'],
+.search-modifiers button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.search-mode[aria-pressed='true'],
+.search-modifiers button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+.search-results {
+  /* Keep the sticky controls within reach when the results become shorter. */
+  min-block-size: 100svh;
+}
+.deep-search-empty {
+  margin: 1rem 0;
+  padding: clamp(1.4rem, 5vw, 3rem) 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  text-align: center;
+}
+.deep-search-empty button {
+  padding: 0.15rem 0.25rem;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.deep-search-empty button:hover {
+  text-decoration-thickness: 2px;
+}
+.question-list:empty {
+  border-top: 0;
 }
 .question-list {
   border-top: 1px solid var(--line);
@@ -576,6 +681,26 @@ button {
 footer {
   color: var(--muted);
   font-size: 0.8rem;
+}
+@media (max-width: 580px) {
+  .controls {
+    padding: 0.7rem;
+  }
+  .search-bar {
+    gap: 0.5rem;
+  }
+  .basic-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .basic-controls label:not(.check) {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .basic-controls select {
+    width: 100%;
+  }
 }
 @media (max-width: 700px) {
   main {
