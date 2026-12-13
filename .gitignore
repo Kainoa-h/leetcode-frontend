@@ -1,8 +1,23 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+/.direnv/
+/set_env.sh
+/source-solutions/
+
+# Dependencies and build outputs
 node_modules/
 dist/
 .astro/
-.env
-source-solutions/
 .wrangler/
-/.direnv
-/set_env.sh
+/result
+/result-*
+
+# Search model, vectors, Rust builds and generated browser assets
+/.cache/
+/search/target/
+/public/search/
