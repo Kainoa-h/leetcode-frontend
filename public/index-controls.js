@@ -1,6 +1,5 @@
 const form = document.querySelector('[data-controls]');
 const list = document.querySelector('[data-list]');
-const result = document.querySelector('[data-results]');
 
 if (form && list) {
   const monthFormatter = new Intl.DateTimeFormat('en', {
