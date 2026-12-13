@@ -16,7 +16,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The flake includes Node, pnpm, Rust, the WASM target and matching wasm-bindgen CLI. The first build downloads and verifies the pinned model in `.cache/potion`. No API key is needed to build from committed data.
+The flake includes Node, pnpm, Rust, the WASM target and matching wasm-bindgen CLI. The build verifies the [pinned model](https://huggingface.co/minishlab/potion-base-2M/tree/389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da) checked into `search/potion-base-2M/`. No separate model download is needed. No API key is needed to build from committed data.
 
 - `pnpm check` runs frontend checks and builds the static site in `dist/`.
 - `cargo test --manifest-path search/Cargo.toml --lib` tests retrieval.

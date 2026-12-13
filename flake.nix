@@ -33,7 +33,6 @@
               nodejs
               pnpm
               nixfmt
-              curl
               wasm-bindgen-cli
               (rust-bin.stable.latest.default.override {
                 targets = [ "wasm32-unknown-unknown" ];

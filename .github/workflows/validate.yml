@@ -22,9 +22,9 @@ jobs:
         with: { workspaces: search }
       - uses: actions/cache@v4
         with:
-          path: .cache
-          key: search-v1-${{ github.run_id }}
-          restore-keys: search-v1-
+          path: .cache/vectors.json
+          key: search-vectors-v1-${{ github.run_id }}
+          restore-keys: search-vectors-v1-
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck

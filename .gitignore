@@ -17,7 +17,7 @@ dist/
 /result
 /result-*
 
-# Search model, vectors, Rust builds and generated browser assets
+# Local caches, Rust builds and generated browser assets
 /.cache/
 /search/target/
 /public/search/
