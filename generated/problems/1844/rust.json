@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 1844,
+    "title": "Replace All Digits With Characters",
+    "slug": "replace-all-digits-with-characters"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/1844_replace_all_digits_with_characters.rs",
+    "latestSha": "42230a06ca3403c35d45aee77270425bceaba29f",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 1,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-13T12:20:23+08:00",
+    "lastCommittedAt": "2026-12-13T12:20:23+08:00"
+  },
+  "analysis": {
+    "status": "fallback",
+    "model": null,
+    "promptVersion": "7",
+    "inputHash": "b99cfbdf027187c85e7bcacb9043625891f315925a695e831e9e56de3991262c"
+  },
+  "approaches": [
+    {
+      "id": "chronological",
+      "title": "Solution history",
+      "summary": "Revisions in chronological order.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "42230a06ca3403c35d45aee77270425bceaba29f",
+          "shortSha": "42230a0",
+          "parentSha": "7f3e188b00f60e806ab30ee308d58c4cb199c18e",
+          "authoredAt": "2026-12-13T12:20:23+08:00",
+          "committedAt": "2026-12-13T12:20:23+08:00",
+          "chronologicalIndex": 557,
+          "problemId": 1844,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1844_replace_all_digits_with_characters.rs",
+          "sourceFilename": "1844_replace_all_digits_with_characters.rs",
+          "code": "impl Solution {\n    pub fn replace_digits(s: String) -> String {\n        let mut bytes = s.into_bytes();\n        for chunk in bytes.chunks_exact_mut(2) {\n            chunk[1] = chunk[0] + (chunk[1] - b'0');\n        }\n        unsafe { String::from_utf8_unchecked(bytes) }\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "1bbb775cecde7bb8ecbcccb9e355c0e041c359c85124a7add0015379ac62f4a7",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 1844",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "chronological",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Updates the solution.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "42230a06ca3403c35d45aee77270425bceaba29f"
+  ],
+  "warnings": []
+}

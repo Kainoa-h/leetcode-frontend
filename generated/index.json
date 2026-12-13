@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T07:41:16.749Z",
-  "sourceHeadSha": "7f3e188b00f60e806ab30ee308d58c4cb199c18e",
+  "generatedAt": "2026-12-13T04:25:40.492Z",
+  "sourceHeadSha": "42230a06ca3403c35d45aee77270425bceaba29f",
   "questions": [
     {
       "id": 1,
@@ -2531,6 +2531,24 @@
       ],
       "firstCommittedAt": "2026-06-21T10:21:05+08:00",
       "lastCommittedAt": "2026-06-21T10:26:44+08:00"
+    },
+    {
+      "id": 1844,
+      "title": "Replace All Digits With Characters",
+      "slug": "replace-all-digits-with-characters",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/1844/rust/",
+          "revisionCount": 1,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-13T12:20:23+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-13T12:20:23+08:00",
+      "lastCommittedAt": "2026-12-13T12:20:23+08:00"
     },
     {
       "id": 1848,
