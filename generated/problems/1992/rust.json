@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 1992,
+    "title": "Find All Groups of Farmland",
+    "slug": "find-all-groups-of-farmland"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/1992_find_all_groups_of_farmland.rs",
+    "latestSha": "2e2ba7354fea34cf727629433e4590982d6d08a6",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 4,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-15T11:13:18+08:00",
+    "lastCommittedAt": "2026-12-15T11:26:29+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "e90f3e5786aa21c5c3a6c947348cf2dbf7e7cb6caecba9fe187a65b2298e1fe2"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Find each farmland group's top-left corner and extend to its",
+      "summary": "Scan the grid for cells that appear to be a group's top-left corner, then determine its bottom-right corner by counting consecutive farmland cells down and right. Revisions change how the scan and endpoint searches are expressed, but retain this strategy.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "37014ba56b85dcbedb286d009b97cddd79cb0e23",
+          "shortSha": "37014ba",
+          "parentSha": "7f7710da043b8900ba8146790aeb439cc185ded8",
+          "authoredAt": "2026-12-15T11:05:29+08:00",
+          "committedAt": "2026-12-15T11:13:18+08:00",
+          "chronologicalIndex": 559,
+          "problemId": 1992,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1992_find_all_groups_of_farmland.rs",
+          "sourceFilename": "1992_find_all_groups_of_farmland.rs",
+          "code": "impl Solution {\n    pub fn find_last(\n        land: &[Vec<i32>],\n        mut offset: (usize, usize),\n        dir: (usize, usize),\n    ) -> (usize, usize) {\n        let mut next = (offset.0 + dir.0, offset.1 + dir.1);\n        while let Some(&cell) = land.get(next.0).and_then(|x| x.get(next.1))\n            && cell == 1\n        {\n            offset = next;\n            next = (offset.0 + dir.0, offset.1 + dir.1);\n        }\n        offset\n    }\n\n    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        let mut groups = Vec::new();\n        for (r, row) in land.iter().enumerate() {\n            for (c, &cell) in row.iter().enumerate() {\n                if cell == 0 {\n                    continue;\n                }\n                if (r == 0 || land[r - 1][c] == 0) && (c == 0 || land[r][c - 1] == 0) {\n                    let last_row = Self::find_last(&land, (r, c), (1, 0)).0 as i32;\n                    let last_col = Self::find_last(&land, (r, c), (0, 1)).1 as i32;\n                    groups.push(vec![r as i32, c as i32, last_row, last_col]);\n                }\n            }\n        }\n        groups\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "74996cb53385011a932272d1e0bac45f50bc5e9e64e72d6b9497798c8c1608bb",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 1992",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Use a helper to scan downward and rightward from each top-left cell to find the group's last row and column.",
+          "warnings": []
+        },
+        {
+          "sha": "efd647bfbb485cc9a0d3e62da9b4a5536f8bba7e",
+          "shortSha": "efd647b",
+          "parentSha": "37014ba56b85dcbedb286d009b97cddd79cb0e23",
+          "authoredAt": "2026-12-15T11:13:11+08:00",
+          "committedAt": "2026-12-15T11:13:18+08:00",
+          "chronologicalIndex": 560,
+          "problemId": 1992,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1992_find_all_groups_of_farmland.rs",
+          "sourceFilename": "1992_find_all_groups_of_farmland.rs",
+          "code": "impl Solution {\n    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        let mut groups = Vec::new();\n        for (r, row) in land.iter().enumerate() {\n            for (c, &cell) in row.iter().enumerate() {\n                if cell == 0 {\n                    continue;\n                }\n                if (r == 0 || land[r - 1][c] == 0) && (c == 0 || row[c - 1] == 0) {\n                    let mut last_row = r;\n                    while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n                        last_row += 1;\n                    }\n                    let mut last_col = c;\n                    while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n                        last_col += 1;\n                    }\n                    groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n                }\n            }\n        }\n        groups\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "b1b38b30f8321cd4ea51469d14be596767dff772e1d9d05a4c154e5acfcb4be0",
+          "markedWrong": false,
+          "commitComment": "inline find_last",
+          "rawCommitSubject": "rust 1992: inline find_last",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1992_find_all_groups_of_farmland.rs b/rust/src/bin/1992_find_all_groups_of_farmland.rs\nindex c919073..4ed7f52 100644\n--- a/rust/src/bin/1992_find_all_groups_of_farmland.rs\n+++ b/rust/src/bin/1992_find_all_groups_of_farmland.rs\n@@ -1,19 +1,4 @@\n impl Solution {\n-    pub fn find_last(\n-        land: &[Vec<i32>],\n-        mut offset: (usize, usize),\n-        dir: (usize, usize),\n-    ) -> (usize, usize) {\n-        let mut next = (offset.0 + dir.0, offset.1 + dir.1);\n-        while let Some(&cell) = land.get(next.0).and_then(|x| x.get(next.1))\n-            && cell == 1\n-        {\n-            offset = next;\n-            next = (offset.0 + dir.0, offset.1 + dir.1);\n-        }\n-        offset\n-    }\n-\n     pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n         let mut groups = Vec::new();\n         for (r, row) in land.iter().enumerate() {\n@@ -21,10 +6,16 @@ impl Solution {\n                 if cell == 0 {\n                     continue;\n                 }\n-                if (r == 0 || land[r - 1][c] == 0) && (c == 0 || land[r][c - 1] == 0) {\n-                    let last_row = Self::find_last(&land, (r, c), (1, 0)).0 as i32;\n-                    let last_col = Self::find_last(&land, (r, c), (0, 1)).1 as i32;\n-                    groups.push(vec![r as i32, c as i32, last_row, last_col]);\n+                if (r == 0 || land[r - 1][c] == 0) && (c == 0 || row[c - 1] == 0) {\n+                    let mut last_row = r;\n+                    while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n+                        last_row += 1;\n+                    }\n+                    let mut last_col = c;\n+                    while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n+                        last_col += 1;\n+                    }\n+                    groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n                 }\n             }\n         }\n",
+          "changedLineCounts": {
+            "additions": 10,
+            "deletions": 19
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Inline the endpoint scans into the main loop and use the current row directly for the horizontal scan.",
+          "warnings": []
+        },
+        {
+          "sha": "386b19dfaaff50652c23784d9318f03eec8157e6",
+          "shortSha": "386b19d",
+          "parentSha": "efd647bfbb485cc9a0d3e62da9b4a5536f8bba7e",
+          "authoredAt": "2026-12-15T11:17:13+08:00",
+          "committedAt": "2026-12-15T11:17:13+08:00",
+          "chronologicalIndex": 561,
+          "problemId": 1992,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1992_find_all_groups_of_farmland.rs",
+          "sourceFilename": "1992_find_all_groups_of_farmland.rs",
+          "code": "impl Solution {\n    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        let mut groups = Vec::new();\n        for (r, row) in land.iter().enumerate() {\n            for (c, &cell) in row.iter().enumerate() {\n                let has_farm_above = r > 0 && land[r - 1][c] == 1;\n                let has_farm_before = c > 0 || row[c - 1] == 1;\n                if cell == 0 || has_farm_above ||has_farm_before {\n                    continue;\n                }\n                let mut last_row = r;\n                while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n                    last_row += 1;\n                }\n                let mut last_col = c;\n                while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n                    last_col += 1;\n                }\n                groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n            }\n        }\n        groups\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "a20bb3cfe5c1c706159aace01232c70603ff1f73ce3a0df563fb5cb8b8730da3",
+          "markedWrong": false,
+          "commitComment": "unnesting",
+          "rawCommitSubject": "rust 1992: unnesting",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1992_find_all_groups_of_farmland.rs b/rust/src/bin/1992_find_all_groups_of_farmland.rs\nindex 4ed7f52..170860c 100644\n--- a/rust/src/bin/1992_find_all_groups_of_farmland.rs\n+++ b/rust/src/bin/1992_find_all_groups_of_farmland.rs\n@@ -3,20 +3,20 @@ impl Solution {\n         let mut groups = Vec::new();\n         for (r, row) in land.iter().enumerate() {\n             for (c, &cell) in row.iter().enumerate() {\n-                if cell == 0 {\n+                let has_farm_above = r > 0 && land[r - 1][c] == 1;\n+                let has_farm_before = c > 0 || row[c - 1] == 1;\n+                if cell == 0 || has_farm_above ||has_farm_before {\n                     continue;\n                 }\n-                if (r == 0 || land[r - 1][c] == 0) && (c == 0 || row[c - 1] == 0) {\n-                    let mut last_row = r;\n-                    while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n-                        last_row += 1;\n-                    }\n-                    let mut last_col = c;\n-                    while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n-                        last_col += 1;\n-                    }\n-                    groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n+                let mut last_row = r;\n+                while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n+                    last_row += 1;\n                 }\n+                let mut last_col = c;\n+                while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n+                    last_col += 1;\n+                }\n+                groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n             }\n         }\n         groups\n",
+          "changedLineCounts": {
+            "additions": 11,
+            "deletions": 11
+          },
+          "approachId": "1",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Restructure the top-left check as named predicates and early continuation; the endpoint scans remain the same.",
+          "warnings": []
+        },
+        {
+          "sha": "2e2ba7354fea34cf727629433e4590982d6d08a6",
+          "shortSha": "2e2ba73",
+          "parentSha": "386b19dfaaff50652c23784d9318f03eec8157e6",
+          "authoredAt": "2026-12-15T11:26:29+08:00",
+          "committedAt": "2026-12-15T11:26:29+08:00",
+          "chronologicalIndex": 562,
+          "problemId": 1992,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1992_find_all_groups_of_farmland.rs",
+          "sourceFilename": "1992_find_all_groups_of_farmland.rs",
+          "code": "impl Solution {\n    pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n        land.iter()\n            .enumerate()\n            .flat_map(|(r, row)| row.iter().enumerate().map(move |(c, &cell)| (r, c, cell)))\n            .filter(|&(r, c, cell)| {\n                cell == 1 && (r == 0 || land[r - 1][c] == 0) && (c == 0 || land[r][c - 1] == 0)\n            })\n            .map(|(r, c, _)| {\n                let last_row = r + land[r + 1..].iter().take_while(|row| row[c] == 1).count();\n\n                let last_col = c + land[r][c + 1..]\n                    .iter()\n                    .take_while(|&&cell| cell == 1)\n                    .count();\n\n                vec![r as i32, c as i32, last_row as i32, last_col as i32]\n            })\n            .collect()\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "c9cb967ef99395f9a4c055c7d3f5c4f374851992a60a7ad0054321a36292d6e6",
+          "markedWrong": false,
+          "commitComment": "pure functional for fun",
+          "rawCommitSubject": "rust 1992: pure functional for fun",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1992_find_all_groups_of_farmland.rs b/rust/src/bin/1992_find_all_groups_of_farmland.rs\nindex 170860c..678c7d6 100644\n--- a/rust/src/bin/1992_find_all_groups_of_farmland.rs\n+++ b/rust/src/bin/1992_find_all_groups_of_farmland.rs\n@@ -1,25 +1,22 @@\n impl Solution {\n     pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {\n-        let mut groups = Vec::new();\n-        for (r, row) in land.iter().enumerate() {\n-            for (c, &cell) in row.iter().enumerate() {\n-                let has_farm_above = r > 0 && land[r - 1][c] == 1;\n-                let has_farm_before = c > 0 || row[c - 1] == 1;\n-                if cell == 0 || has_farm_above ||has_farm_before {\n-                    continue;\n-                }\n-                let mut last_row = r;\n-                while last_row + 1 < land.len() && land[last_row + 1][c] == 1 {\n-                    last_row += 1;\n-                }\n-                let mut last_col = c;\n-                while last_col + 1 < row.len() && row[last_col + 1] == 1 {\n-                    last_col += 1;\n-                }\n-                groups.push(vec![r as i32, c as i32, last_row as i32, last_col as i32]);\n-            }\n-        }\n-        groups\n+        land.iter()\n+            .enumerate()\n+            .flat_map(|(r, row)| row.iter().enumerate().map(move |(c, &cell)| (r, c, cell)))\n+            .filter(|&(r, c, cell)| {\n+                cell == 1 && (r == 0 || land[r - 1][c] == 0) && (c == 0 || land[r][c - 1] == 0)\n+            })\n+            .map(|(r, c, _)| {\n+                let last_row = r + land[r + 1..].iter().take_while(|row| row[c] == 1).count();\n+\n+                let last_col = c + land[r][c + 1..]\n+                    .iter()\n+                    .take_while(|&&cell| cell == 1)\n+                    .count();\n+\n+                vec![r as i32, c as i32, last_row as i32, last_col as i32]\n+            })\n+            .collect()\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 17,
+            "deletions": 20
+          },
+          "approachId": "1",
+          "narrativeIndex": 3,
+          "shortChangeSummary": "Express the grid scan as iterator chains and count consecutive farmland cells below and to the right.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "37014ba56b85dcbedb286d009b97cddd79cb0e23",
+    "efd647bfbb485cc9a0d3e62da9b4a5536f8bba7e",
+    "386b19dfaaff50652c23784d9318f03eec8157e6",
+    "2e2ba7354fea34cf727629433e4590982d6d08a6"
+  ],
+  "warnings": []
+}

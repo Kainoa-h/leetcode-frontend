@@ -3449,9 +3449,9 @@
         "allocation-free"
       ],
       "description": "The implementation converts the Rust String to a mutable byte view inside an unsafe block, then processes complete two-byte chunks. For each pair, it replaces the second byte with the first byte plus the numeric value represented by the second byte, using ASCII digit arithmetic. It returns the modified string directly, without allocating a separate output buffer. Any unmatched trailing byte is left unchanged.",
-      "inputHash": "ed92e4846bdc5064d18bc45db11b27977a10a10f2eb29b02d47c27e862e11b92",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "ed92e4846bdc5064d18bc45db11b27977a10a10f2eb29b02d47c27e862e11b92"
     },
     "1848/java/5ebc39c73c4a5e9c8bc84522617d8598408af119": {
       "algorithms": [
@@ -4076,6 +4076,99 @@
       "model": "openai/gpt-5.6-luna",
       "promptVersion": "1",
       "inputHash": "d20456985653907d3570732d2539b668434aaa54a4b35725e06c804c6aa0c9eb"
+    },
+    "1992/rust/2e2ba7354fea34cf727629433e4590982d6d08a6": {
+      "algorithms": [
+        "grid scanning",
+        "boundary detection",
+        "contiguous-run traversal"
+      ],
+      "techniques": [
+        "identify top-left corners using zero-valued upper and left邻b"
+      ],
+      "structures": [
+        "2D vector",
+        "vector of coordinate vectors",
+        "iterator chain"
+      ],
+      "style": [
+        "functional",
+        "immutable",
+        "iterator-based"
+      ],
+      "description": "The implementation scans every land cell and selects cells whose upper and left neighbors are absent or zero, treating them as the top-left corners of farmland groups. For each selected cell, it counts consecutive land cells downward in the same column and rightward in the same row to derive the bottom-right coordinates. It builds the result with chained Rust iterators and collects coordinate vectors without explicit mutation.",
+      "inputHash": "95247273088f1a07ac7524f4991c9eeee4f5adb2f439abc18c2446046926f450",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "1992/rust/37014ba56b85dcbedb286d009b97cddd79cb0e23": {
+      "algorithms": [
+        "grid traversal",
+        "rectangle boundary detection"
+      ],
+      "techniques": [
+        "top-left corner detection",
+        "directional linear scan",
+        "bounds-checked neighbor access"
+      ],
+      "structures": [
+        "2D vector",
+        "vector of coordinate quadruples"
+      ],
+      "style": [
+        "iterative",
+        "helper function",
+        "Rust implementation"
+      ],
+      "description": "The implementation scans the land grid row by row and column by column, skipping empty cells. A farmland group is identified when a cell is occupied and its cell above and to the left are empty or out of bounds, marking it as the group’s top-left corner. A helper scans downward and rightward from that corner to find the last occupied row and column, which are combined with the starting coordinates and appended to the result.",
+      "inputHash": "6b20c6312fa43f9f9d62e8eb05718a0d3a6ba895a66338794c83505f96acd302",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "1992/rust/386b19dfaaff50652c23784d9318f03eec8157e6": {
+      "algorithms": [
+        "grid scan"
+      ],
+      "techniques": [
+        "identify top-left cell of each region",
+        "extend downward and rightward to find bounds"
+      ],
+      "structures": [
+        "2D vector",
+        "result vector"
+      ],
+      "style": [
+        "iterative",
+        "single-pass nested loops",
+        "Rust"
+      ],
+      "description": "The implementation scans the land grid row by row and column by column, intending to recognize each farmland rectangle at its top-left cell. For a candidate, it walks downward in the current column and rightward in the current row, then appends the start and end coordinates to the result. Its preceding-cell condition uses `c > 0 || row[c - 1] == 1`, which skips cells after column zero and can index before the row at column zero.",
+      "inputHash": "04b653463b2264648fd2d2b162f90bf64929b8e164e2aa2b8502622f23f8e324",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "1992/rust/efd647bfbb485cc9a0d3e62da9b4a5536f8bba7e": {
+      "algorithms": [
+        "2D grid traversal",
+        "boundary detection"
+      ],
+      "techniques": [
+        "top-left corner detection",
+        "independent downward and rightward scans"
+      ],
+      "structures": [
+        "2D vector",
+        "result vector"
+      ],
+      "style": [
+        "single-pass row-major scan",
+        "inline boundary search",
+        "Rust iterator enumeration"
+      ],
+      "description": "The implementation scans the land grid row by row and column by column. For each cell containing farmland, it checks whether the cell above and the cell to its left are empty or outside the grid; such a cell is treated as a group's top-left corner. It then scans downward in that column and rightward in that row to find the group's bottom and right boundaries, appending the four coordinates to the result.",
+      "inputHash": "c78c15fd80b348311d1857fb8a1219812a4e087e7440349ced19ef04d0697270",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
     },
     "2/rust/8e3ae8a82d76bd197fcab98d629db24e827dcbc1": {
       "algorithms": [

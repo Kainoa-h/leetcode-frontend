@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T16:38:04.749Z",
-  "sourceHeadSha": "7f7710da043b8900ba8146790aeb439cc185ded8",
+  "generatedAt": "2026-12-15T03:27:08.821Z",
+  "sourceHeadSha": "2e2ba7354fea34cf727629433e4590982d6d08a6",
   "questions": [
     {
       "id": 1,
@@ -2666,6 +2666,24 @@
       ],
       "firstCommittedAt": "2026-07-18T10:58:36+08:00",
       "lastCommittedAt": "2026-07-18T10:58:36+08:00"
+    },
+    {
+      "id": 1992,
+      "title": "Find All Groups of Farmland",
+      "slug": "find-all-groups-of-farmland",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/1992/rust/",
+          "revisionCount": 4,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-15T11:26:29+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-15T11:13:18+08:00",
+      "lastCommittedAt": "2026-12-15T11:26:29+08:00"
     },
     {
       "id": 2033,
