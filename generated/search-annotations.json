@@ -11324,7 +11324,106 @@
         "Rust"
       ],
       "description": "The implementation scans the input from left to right and stores two counts per position: the current uninterrupted non-decreasing run and a candidate count intended to account for one replacement. On an adjacent decrease, it uses the next value, when available, to choose how to update the candidate count, then resets the uninterrupted run. It returns the largest stored count. The author notes that the approach is incomplete because it does not consider all replacement choices.",
-      "inputHash": "32e1a1972d28ec7af28e69917c3d832ad7c346b0a4b8f4740ae4f282adef8f3a",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1",
+      "inputHash": "32e1a1972d28ec7af28e69917c3d832ad7c346b0a4b8f4740ae4f282adef8f3a"
+    },
+    "3738/rust/7d90e4ff3b292415897b3daa67f329e2f1aff1fc": {
+      "algorithms": [
+        "linear scan",
+        "greedy run analysis"
+      ],
+      "techniques": [
+        "grouping adjacent elements into nondecreasing runs",
+        "combining neighboring runs with one replacement",
+        "tracking maximum candidate length"
+      ],
+      "structures": [
+        "Vec<i32>",
+        "slice chunks",
+        "iterator"
+      ],
+      "style": [
+        "single-pass",
+        "functional iterator",
+        "in-place read-only processing"
+      ],
+      "description": "The implementation groups the input slice into maximal contiguous nondecreasing chunks using `chunk_by`, then scans the chunks once while retaining the previous chunk. For each neighboring pair, it checks whether replacing an endpoint can connect the runs by comparing the relevant adjacent values; if so, it considers their combined lengths. Otherwise, it considers the longer run plus one replaceable element. It returns the largest candidate length as an integer.",
+      "inputHash": "df0f0e3381bb99d0dccdfdcaf94a1d9881cb6f3d875257de2c4bc7760548e898",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "3738/rust/873df25b497ae733a532ea74e5c39e9551291919": {
+      "algorithms": [
+        "Nondecreasing-run scan",
+        "Adjacent-run merging"
+      ],
+      "techniques": [
+        "Chunking by adjacent comparison",
+        "Boundary-condition checks",
+        "Maximum tracking"
+      ],
+      "structures": [
+        "Vector",
+        "Slice chunks",
+        "Iterator"
+      ],
+      "style": [
+        "Single-pass",
+        "Greedy",
+        "Functional iterator usage"
+      ],
+      "description": "The implementation partitions the input vector into maximal nondecreasing chunks using `chunk_by` and an adjacent `<=` predicate. It scans neighboring chunks, checking whether changing a boundary element could connect their lengths; when a checked condition holds, it considers the combined length, otherwise it considers extending either chunk by one. A running maximum is returned as the result.",
+      "inputHash": "7de083c044399c151587593d3a65b5fd78eac9847ab39624782f6bf31071bc07",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "3738/rust/a08f684b40da2905c6db5a1b6d88b6095374d09e": {
+      "algorithms": [
+        "Nondecreasing-run scan",
+        "Greedy local candidate evaluation"
+      ],
+      "techniques": [
+        "Partitioning adjacent values into monotonic runs",
+        "Checking neighboring run boundaries",
+        "Single-pass traversal"
+      ],
+      "structures": [
+        "Vec<i32>",
+        "Slice chunks",
+        "Iterator"
+      ],
+      "style": [
+        "Rust",
+        "Iterative",
+        "In-place state tracking"
+      ],
+      "description": "The implementation partitions the input slice into maximal nondecreasing chunks using `chunk_by`, then scans those chunks while retaining the previous one. For each adjacent pair, it checks whether replacing a boundary element could join the runs; otherwise it compares candidates formed by extending the longer run by one. It tracks the best candidate length and returns it as an integer. The approach relies on local boundary checks and assumes the input is nonempty when initializing the first chunk.",
+      "inputHash": "bba86eaaf401934f02e031fde70d27f86b6ff9301e6104e004dc046e8bd3e61b",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "3738/rust/fbf4071caa3e0715274d392cdae5f2ab37ad013e": {
+      "algorithms": [
+        "contiguous-run scanning",
+        "greedy local merging"
+      ],
+      "techniques": [
+        "segmenting into nondecreasing runs",
+        "checking adjacent-run merge conditions",
+        "tracking maximum candidate length"
+      ],
+      "structures": [
+        "slice iterator",
+        "contiguous slices"
+      ],
+      "style": [
+        "single-pass iteration",
+        "pattern matching",
+        "Rust standard-library iterator APIs"
+      ],
+      "description": "The implementation partitions the input into maximal nondecreasing runs using Rust’s slice `chunk_by` with an adjacent-value comparison. It scans neighboring runs and checks whether changing a boundary element could join both runs; if so, it considers their combined lengths. Otherwise, it considers extending the longer run by one. A running maximum stores the best candidate. The code uses slice patterns with `matches!` for boundary checks.",
+      "inputHash": "7b3a8db415962ee6e732ff2f9d4f0ea4eeb54d0bf77b69bc33a9ef01aec68baf",
       "model": "openai/gpt-6-luna",
       "promptVersion": "1"
     },

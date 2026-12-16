@@ -13,27 +13,27 @@
   "source": {
     "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
     "latestPath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
-    "latestSha": "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
+    "latestSha": "fbf4071caa3e0715274d392cdae5f2ab37ad013e",
     "deleted": false
   },
   "statistics": {
-    "revisionCount": 1,
-    "approachCount": 1,
+    "revisionCount": 5,
+    "approachCount": 2,
     "incorrectRevisionCount": 1,
     "firstCommittedAt": "2026-12-16T11:11:51+08:00",
-    "lastCommittedAt": "2026-12-16T11:11:51+08:00"
+    "lastCommittedAt": "2026-12-16T17:48:49+08:00"
   },
   "analysis": {
-    "status": "fallback",
-    "model": null,
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
     "promptVersion": "7",
-    "inputHash": "2e9e29c5d2ebef1a203da586e61092b60f71b91a341fe536d694fd014169c0f4"
+    "inputHash": "b16e37b6160a2b001d258627bfe82a8ab5cefaa98578ee618a8719484bf174e8"
   },
   "approaches": [
     {
-      "id": "chronological",
-      "title": "Solution history",
-      "summary": "Revisions in chronological order.",
+      "id": "1",
+      "title": "Track lengths with dynamic programming",
+      "summary": "Maintains the current non-decreasing run length and a replacement-aware length while scanning the array. Revision 1 is marked wrong because it does not consider all replacement choices.",
       "order": 0,
       "revisions": [
         {
@@ -55,16 +55,136 @@
           "commitBody": "- either the current or the previous can replaced\n- how to structure that?",
           "diffFromPreviousRelevantRevision": null,
           "changedLineCounts": null,
-          "approachId": "chronological",
+          "approachId": "1",
           "narrativeIndex": 0,
-          "shortChangeSummary": "shit conditional formatting. Not considering all replacements",
+          "shortChangeSummary": "Introduces a two-state DP scan that updates run lengths based on adjacent values; marked wrong.",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Group into monotonic chunks",
+      "summary": "Partitions the array into non-decreasing chunks and evaluates each adjacent pair to determine whether one replacement can join them or extend the longer chunk. Later revisions simplify the candidate calculation and clarify its conditions and naming.",
+      "order": 1,
+      "revisions": [
+        {
+          "sha": "873df25b497ae733a532ea74e5c39e9551291919",
+          "shortSha": "873df25",
+          "parentSha": "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
+          "authoredAt": "2026-12-16T17:33:12+08:00",
+          "committedAt": "2026-12-16T17:33:12+08:00",
+          "chronologicalIndex": 564,
+          "problemId": 3738,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "sourceFilename": "3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "code": "impl Solution {\n    pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n        let mut iter = nums.chunk_by(|a, b| a <= b);\n        let mut prev_chunk = iter.next().unwrap();\n        let mut longest = prev_chunk.len();\n        for chunk in iter {\n            if (prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])\n            {\n                longest = longest.max(prev_chunk.len() + chunk.len());\n            }\n            else {\n                longest = longest.max(prev_chunk.len() + 1).max(chunk.len() + 1);\n            }\n            prev_chunk = chunk;\n        }\n        longest as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "bd97212f2848e9c65eeeca739da2189c4cc428e22a16dbc3ab04a9d491540fd4",
+          "markedWrong": false,
+          "commitComment": "simple chunk_by and match conditions",
+          "rawCommitSubject": "rust 3738: simple chunk_by and match conditions",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\nindex 3abdff5..98da556 100644\n--- a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n+++ b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n@@ -1,27 +1,20 @@\n impl Solution {\n     pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n-        let mut dp = vec![[1, 1]];\n-        for (i, &now) in nums.iter().enumerate().skip(1) {\n-            let [mut actual_count, mut dp_count] = dp.last().unwrap().to_owned();\n-            if nums[i - 1] <= now {\n-                actual_count += 1;\n-                dp_count += 1;\n-            } else {\n-                if i + 1 < nums.len() {\n-                    if nums[i + 1] >= nums[i - 1] {\n-                        dp_count = actual_count;\n-                    } else {\n-                        dp_count = 1;\n-                    }\n-                } else {\n-                    dp_count = actual_count;\n-                }\n-                actual_count = 1;\n+        let mut iter = nums.chunk_by(|a, b| a <= b);\n+        let mut prev_chunk = iter.next().unwrap();\n+        let mut longest = prev_chunk.len();\n+        for chunk in iter {\n+            if (prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n+                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])\n+            {\n+                longest = longest.max(prev_chunk.len() + chunk.len());\n             }\n-\n-            dp.push([actual_count, dp_count]);\n+            else {\n+                longest = longest.max(prev_chunk.len() + 1).max(chunk.len() + 1);\n+            }\n+            prev_chunk = chunk;\n         }\n-        dp.iter().map(|x| x[0].max(x[1])).max().unwrap_or(0)\n+        longest as i32\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 13,
+            "deletions": 20
+          },
+          "approachId": "2",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Replaces the DP scan with chunk-based processing and checks adjacent chunks for replacement-compatible joins.",
+          "warnings": []
+        },
+        {
+          "sha": "7d90e4ff3b292415897b3daa67f329e2f1aff1fc",
+          "shortSha": "7d90e4f",
+          "parentSha": "873df25b497ae733a532ea74e5c39e9551291919",
+          "authoredAt": "2026-12-16T17:36:49+08:00",
+          "committedAt": "2026-12-16T17:40:12+08:00",
+          "chronologicalIndex": 565,
+          "problemId": 3738,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "sourceFilename": "3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "code": "impl Solution {\n    pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n        let mut iter = nums.chunk_by(|a, b| a <= b);\n        let mut prev_chunk = iter.next().unwrap();\n        let mut longest = prev_chunk.len();\n        for chunk in iter {\n            let candidate = if (prev_chunk.len() > 1\n                && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])\n            {\n                prev_chunk.len() + chunk.len()\n            } else {\n                prev_chunk.len().max(chunk.len()) + 1\n            };\n            longest = longest.max(candidate);\n            prev_chunk = chunk;\n        }\n        longest as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "127eb578c598421c9519e4ac1dd2e47e25db581d33a333197ac2f4350a800516",
+          "markedWrong": false,
+          "commitComment": "simplify expressions",
+          "rawCommitSubject": "rust 3738: simplify expressions",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\nindex 98da556..dc6ee05 100644\n--- a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n+++ b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n@@ -4,14 +4,15 @@ impl Solution {\n         let mut prev_chunk = iter.next().unwrap();\n         let mut longest = prev_chunk.len();\n         for chunk in iter {\n-            if (prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n+            let candidate = if (prev_chunk.len() > 1\n+                && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n                 || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])\n             {\n-                longest = longest.max(prev_chunk.len() + chunk.len());\n-            }\n-            else {\n-                longest = longest.max(prev_chunk.len() + 1).max(chunk.len() + 1);\n-            }\n+                prev_chunk.len() + chunk.len()\n+            } else {\n+                prev_chunk.len().max(chunk.len()) + 1\n+            };\n+            longest = longest.max(candidate);\n             prev_chunk = chunk;\n         }\n         longest as i32\n",
+          "changedLineCounts": {
+            "additions": 7,
+            "deletions": 6
+          },
+          "approachId": "2",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Simplifies candidate-length calculation while retaining the same chunk-based strategy.",
+          "warnings": []
+        },
+        {
+          "sha": "a08f684b40da2905c6db5a1b6d88b6095374d09e",
+          "shortSha": "a08f684",
+          "parentSha": "7d90e4ff3b292415897b3daa67f329e2f1aff1fc",
+          "authoredAt": "2026-12-16T17:38:23+08:00",
+          "committedAt": "2026-12-16T17:40:12+08:00",
+          "chronologicalIndex": 566,
+          "problemId": 3738,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "sourceFilename": "3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "code": "impl Solution {\n    pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n        let mut iter = nums.chunk_by(|a, b| a <= b);\n        let mut prev_chunk = iter.next().unwrap();\n        let mut longest = prev_chunk.len();\n        for chunk in iter {\n            let replace_left_end =\n                prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0];\n            let replace_right_start =\n                chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1];\n            let candidate = if replace_left_end || replace_right_start {\n                prev_chunk.len() + chunk.len()\n            } else {\n                prev_chunk.len().max(chunk.len()) + 1\n            };\n            longest = longest.max(candidate);\n            prev_chunk = chunk;\n        }\n        longest as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "07174cafe2994df2193c64d1c83df1c9597608d9cd28537c58810908fecc1b03",
+          "markedWrong": false,
+          "commitComment": "name conditionals",
+          "rawCommitSubject": "rust 3738: name conditionals",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\nindex dc6ee05..f5616f8 100644\n--- a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n+++ b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n@@ -4,10 +4,11 @@ impl Solution {\n         let mut prev_chunk = iter.next().unwrap();\n         let mut longest = prev_chunk.len();\n         for chunk in iter {\n-            let candidate = if (prev_chunk.len() > 1\n-                && prev_chunk[prev_chunk.len() - 2] <= chunk[0])\n-                || (chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1])\n-            {\n+            let replace_left_end =\n+                prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0];\n+            let replace_right_start =\n+                chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1];\n+            let candidate = if replace_left_end || replace_right_start {\n                 prev_chunk.len() + chunk.len()\n             } else {\n                 prev_chunk.len().max(chunk.len()) + 1\n",
+          "changedLineCounts": {
+            "additions": 5,
+            "deletions": 4
+          },
+          "approachId": "2",
+          "narrativeIndex": 2,
+          "shortChangeSummary": "Names the two replacement conditions explicitly for clarity.",
+          "warnings": []
+        },
+        {
+          "sha": "fbf4071caa3e0715274d392cdae5f2ab37ad013e",
+          "shortSha": "fbf4071",
+          "parentSha": "a08f684b40da2905c6db5a1b6d88b6095374d09e",
+          "authoredAt": "2026-12-16T17:48:49+08:00",
+          "committedAt": "2026-12-16T17:48:49+08:00",
+          "chronologicalIndex": 567,
+          "problemId": 3738,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "sourceFilename": "3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "code": "impl Solution {\n    pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n        let mut iter = nums.chunk_by(|a, b| a <= b);\n        let mut left = iter.next().unwrap();\n        let mut longest = left.len();\n        for right in iter {\n            let replace_left_end = matches!(left, [.., sl, _] if *sl <= right[0]);\n            let replace_right_start = matches!(right, [_, s, ..] if left[left.len()-1] <= *s);\n            let candidate = if replace_left_end || replace_right_start {\n                left.len() + right.len()\n            } else {\n                left.len().max(right.len()) + 1\n            };\n            longest = longest.max(candidate);\n            left = right;\n        }\n        longest as i32\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "fb697716dcf8dcc30feb878897fdf3db65e172c96683c2e7fbccf3b18caaf7ec",
+          "markedWrong": false,
+          "commitComment": "better chunk var names, more expressive conditional syntax",
+          "rawCommitSubject": "rust 3738: better chunk var names, more expressive conditional syntax",
+          "commitBody": "- cool use of match! macro for expressive bounds check and conditional",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\nindex f5616f8..40f736e 100644\n--- a/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n+++ b/rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs\n@@ -1,20 +1,18 @@\n impl Solution {\n     pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n         let mut iter = nums.chunk_by(|a, b| a <= b);\n-        let mut prev_chunk = iter.next().unwrap();\n-        let mut longest = prev_chunk.len();\n-        for chunk in iter {\n-            let replace_left_end =\n-                prev_chunk.len() > 1 && prev_chunk[prev_chunk.len() - 2] <= chunk[0];\n-            let replace_right_start =\n-                chunk.len() > 1 && prev_chunk[prev_chunk.len() - 1] <= chunk[1];\n+        let mut left = iter.next().unwrap();\n+        let mut longest = left.len();\n+        for right in iter {\n+            let replace_left_end = matches!(left, [.., sl, _] if *sl <= right[0]);\n+            let replace_right_start = matches!(right, [_, s, ..] if left[left.len()-1] <= *s);\n             let candidate = if replace_left_end || replace_right_start {\n-                prev_chunk.len() + chunk.len()\n+                left.len() + right.len()\n             } else {\n-                prev_chunk.len().max(chunk.len()) + 1\n+                left.len().max(right.len()) + 1\n             };\n             longest = longest.max(candidate);\n-            prev_chunk = chunk;\n+            left = right;\n         }\n         longest as i32\n     }\n",
+          "changedLineCounts": {
+            "additions": 8,
+            "deletions": 10
+          },
+          "approachId": "2",
+          "narrativeIndex": 3,
+          "shortChangeSummary": "Renames chunk variables and uses `matches!` to express the boundary checks.",
           "warnings": []
         }
       ]
     }
   ],
   "chronologicalRevisionShas": [
-    "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e"
+    "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
+    "873df25b497ae733a532ea74e5c39e9551291919",
+    "7d90e4ff3b292415897b3daa67f329e2f1aff1fc",
+    "a08f684b40da2905c6db5a1b6d88b6095374d09e",
+    "fbf4071caa3e0715274d392cdae5f2ab37ad013e"
   ],
   "warnings": []
 }
