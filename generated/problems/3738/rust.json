@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3738,
+    "title": "Longest Non Decreasing Subarray After Replacing At Most One Element",
+    "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+    "latestSha": "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 1,
+    "approachCount": 1,
+    "incorrectRevisionCount": 1,
+    "firstCommittedAt": "2026-12-16T11:11:51+08:00",
+    "lastCommittedAt": "2026-12-16T11:11:51+08:00"
+  },
+  "analysis": {
+    "status": "fallback",
+    "model": null,
+    "promptVersion": "7",
+    "inputHash": "2e9e29c5d2ebef1a203da586e61092b60f71b91a341fe536d694fd014169c0f4"
+  },
+  "approaches": [
+    {
+      "id": "chronological",
+      "title": "Solution history",
+      "summary": "Revisions in chronological order.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
+          "shortSha": "204fa06",
+          "parentSha": "2e2ba7354fea34cf727629433e4590982d6d08a6",
+          "authoredAt": "2026-12-16T11:11:47+08:00",
+          "committedAt": "2026-12-16T11:11:51+08:00",
+          "chronologicalIndex": 563,
+          "problemId": 3738,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "sourceFilename": "3738_longest_non-decreasing_subarray_after_replacing_at_most_one_element.rs",
+          "code": "impl Solution {\n    pub fn longest_subarray(nums: Vec<i32>) -> i32 {\n        let mut dp = vec![[1, 1]];\n        for (i, &now) in nums.iter().enumerate().skip(1) {\n            let [mut actual_count, mut dp_count] = dp.last().unwrap().to_owned();\n            if nums[i - 1] <= now {\n                actual_count += 1;\n                dp_count += 1;\n            } else {\n                if i + 1 < nums.len() {\n                    if nums[i + 1] >= nums[i - 1] {\n                        dp_count = actual_count;\n                    } else {\n                        dp_count = 1;\n                    }\n                } else {\n                    dp_count = actual_count;\n                }\n                actual_count = 1;\n            }\n\n            dp.push([actual_count, dp_count]);\n        }\n        dp.iter().map(|x| x[0].max(x[1])).max().unwrap_or(0)\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "876ca78c320132a6cfde90efa773f320fe7892a1b69adb028533c9f95f66e6d5",
+          "markedWrong": true,
+          "commitComment": "shit conditional formatting. Not considering all replacements",
+          "rawCommitSubject": "rust 3738!: shit conditional formatting. Not considering all replacements",
+          "commitBody": "- either the current or the previous can replaced\n- how to structure that?",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "chronological",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "shit conditional formatting. Not considering all replacements",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e"
+  ],
+  "warnings": []
+}

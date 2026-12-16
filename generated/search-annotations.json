@@ -4097,9 +4097,9 @@
         "iterator-based"
       ],
       "description": "The implementation scans every land cell and selects cells whose upper and left neighbors are absent or zero, treating them as the top-left corners of farmland groups. For each selected cell, it counts consecutive land cells downward in the same column and rightward in the same row to derive the bottom-right coordinates. It builds the result with chained Rust iterators and collects coordinate vectors without explicit mutation.",
-      "inputHash": "95247273088f1a07ac7524f4991c9eeee4f5adb2f439abc18c2446046926f450",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "95247273088f1a07ac7524f4991c9eeee4f5adb2f439abc18c2446046926f450"
     },
     "1992/rust/37014ba56b85dcbedb286d009b97cddd79cb0e23": {
       "algorithms": [
@@ -4121,9 +4121,9 @@
         "Rust implementation"
       ],
       "description": "The implementation scans the land grid row by row and column by column, skipping empty cells. A farmland group is identified when a cell is occupied and its cell above and to the left are empty or out of bounds, marking it as the group’s top-left corner. A helper scans downward and rightward from that corner to find the last occupied row and column, which are combined with the starting coordinates and appended to the result.",
-      "inputHash": "6b20c6312fa43f9f9d62e8eb05718a0d3a6ba895a66338794c83505f96acd302",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "6b20c6312fa43f9f9d62e8eb05718a0d3a6ba895a66338794c83505f96acd302"
     },
     "1992/rust/386b19dfaaff50652c23784d9318f03eec8157e6": {
       "algorithms": [
@@ -4143,9 +4143,9 @@
         "Rust"
       ],
       "description": "The implementation scans the land grid row by row and column by column, intending to recognize each farmland rectangle at its top-left cell. For a candidate, it walks downward in the current column and rightward in the current row, then appends the start and end coordinates to the result. Its preceding-cell condition uses `c > 0 || row[c - 1] == 1`, which skips cells after column zero and can index before the row at column zero.",
-      "inputHash": "04b653463b2264648fd2d2b162f90bf64929b8e164e2aa2b8502622f23f8e324",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "04b653463b2264648fd2d2b162f90bf64929b8e164e2aa2b8502622f23f8e324"
     },
     "1992/rust/efd647bfbb485cc9a0d3e62da9b4a5536f8bba7e": {
       "algorithms": [
@@ -4166,9 +4166,9 @@
         "Rust iterator enumeration"
       ],
       "description": "The implementation scans the land grid row by row and column by column. For each cell containing farmland, it checks whether the cell above and the cell to its left are empty or outside the grid; such a cell is treated as a group's top-left corner. It then scans downward in that column and rightward in that row to find the group's bottom and right boundaries, appending the four coordinates to the result.",
-      "inputHash": "c78c15fd80b348311d1857fb8a1219812a4e087e7440349ced19ef04d0697270",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "c78c15fd80b348311d1857fb8a1219812a4e087e7440349ced19ef04d0697270"
     },
     "2/rust/8e3ae8a82d76bd197fcab98d629db24e827dcbc1": {
       "algorithms": [
@@ -11303,6 +11303,30 @@
       "model": "openai/gpt-5.6-luna",
       "promptVersion": "1",
       "inputHash": "a0345244b6488d374f3637b5bafb7b4a86dd0119c02ec6632309a22e8106aa76"
+    },
+    "3738/rust/204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e": {
+      "algorithms": [
+        "single-pass scan",
+        "dynamic programming"
+      ],
+      "techniques": [
+        "track current non-decreasing run length",
+        "track candidate run length with one replacement",
+        "adjacent-element comparison",
+        "one-element lookahead"
+      ],
+      "structures": [
+        "vector of two-element arrays"
+      ],
+      "style": [
+        "iterative",
+        "imperative",
+        "Rust"
+      ],
+      "description": "The implementation scans the input from left to right and stores two counts per position: the current uninterrupted non-decreasing run and a candidate count intended to account for one replacement. On an adjacent decrease, it uses the next value, when available, to choose how to update the candidate count, then resets the uninterrupted run. It returns the largest stored count. The author notes that the approach is incomplete because it does not consider all replacement choices.",
+      "inputHash": "32e1a1972d28ec7af28e69917c3d832ad7c346b0a4b8f4740ae4f282adef8f3a",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
     },
     "3742/rust/41e73e913279c569959a31e122e8bdbdc4e0f82b": {
       "algorithms": [

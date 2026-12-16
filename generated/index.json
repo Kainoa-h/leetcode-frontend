@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T03:27:08.821Z",
-  "sourceHeadSha": "2e2ba7354fea34cf727629433e4590982d6d08a6",
+  "generatedAt": "2026-12-16T03:12:38.734Z",
+  "sourceHeadSha": "204fa0655d38ae34cd1ac5ac9b0d7a392b6d5d4e",
   "questions": [
     {
       "id": 1,
@@ -4394,6 +4394,24 @@
       ],
       "firstCommittedAt": "2026-06-25T10:53:54+08:00",
       "lastCommittedAt": "2026-06-25T11:07:36+08:00"
+    },
+    {
+      "id": 3738,
+      "title": "Longest Non Decreasing Subarray After Replacing At Most One Element",
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3738/rust/",
+          "revisionCount": 1,
+          "approachCount": 1,
+          "incorrectRevisionCount": 1,
+          "lastCommittedAt": "2026-12-16T11:11:51+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-16T11:11:51+08:00",
+      "lastCommittedAt": "2026-12-16T11:11:51+08:00"
     },
     {
       "id": 3742,
