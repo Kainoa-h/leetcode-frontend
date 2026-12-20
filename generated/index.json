@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T09:50:11.332Z",
-  "sourceHeadSha": "fbf4071caa3e0715274d392cdae5f2ab37ad013e",
+  "generatedAt": "2026-12-20T13:47:05.591Z",
+  "sourceHeadSha": "c5957433246828e674fae18a9f96c2d48fe00c01",
   "questions": [
     {
       "id": 1,
@@ -2612,6 +2612,24 @@
       ],
       "firstCommittedAt": "2026-08-23T18:22:22+08:00",
       "lastCommittedAt": "2026-08-23T18:22:22+08:00"
+    },
+    {
+      "id": 1961,
+      "title": "Check If String Is A Prefix of Array",
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/1961/rust/",
+          "revisionCount": 2,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-20T21:45:53+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-20T21:45:53+08:00",
+      "lastCommittedAt": "2026-12-20T21:45:53+08:00"
     },
     {
       "id": 1963,

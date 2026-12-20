@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 1961,
+    "title": "Check If String Is A Prefix of Array",
+    "slug": "check-if-string-is-a-prefix-of-array"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs",
+    "latestSha": "c5957433246828e674fae18a9f96c2d48fe00c01",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-20T21:45:53+08:00",
+    "lastCommittedAt": "2026-12-20T21:45:53+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "7eb83b2dc29b07713614d42130e82c3cb4c632fe74856691ecc902b3503465b8"
+  },
+  "approaches": [
+    {
+      "id": "1",
+      "title": "Compare words against the string prefix",
+      "summary": "Iterate through words in order and verify they match the beginning of the remaining string. Return true once the string is consumed exactly.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "b6928b684b55e7e36559c91e1152d47aa07a6081",
+          "shortSha": "b6928b6",
+          "parentSha": "fbf4071caa3e0715274d392cdae5f2ab37ad013e",
+          "authoredAt": "2026-12-20T21:36:50+08:00",
+          "committedAt": "2026-12-20T21:45:53+08:00",
+          "chronologicalIndex": 568,
+          "problemId": 1961,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs",
+          "sourceFilename": "1961_check_if_string_is_a_prefix_of_array.rs",
+          "code": "impl Solution {\n    pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {\n        let mut chars = s.chars().peekable();\n        for word in words {\n            if chars.peek().is_none() {\n                continue;\n            }\n            if !word.chars().all(|c| Some(c) == chars.next()) {\n                return false;\n            }\n        }\n        chars.next().is_none()\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "a67ee11adf730b0e9bbceec1bf977ca2580e49af87cbbfa28044f093845fc052",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 1961",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "1",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Consumes the string character by character while checking each word, then verifies that no characters remain.",
+          "warnings": []
+        },
+        {
+          "sha": "c5957433246828e674fae18a9f96c2d48fe00c01",
+          "shortSha": "c595743",
+          "parentSha": "b6928b684b55e7e36559c91e1152d47aa07a6081",
+          "authoredAt": "2026-12-20T21:45:46+08:00",
+          "committedAt": "2026-12-20T21:45:53+08:00",
+          "chronologicalIndex": 569,
+          "problemId": 1961,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs",
+          "sourceFilename": "1961_check_if_string_is_a_prefix_of_array.rs",
+          "code": "impl Solution {\n    pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {\n        let mut remaining = s.as_str();\n        for word in &words {\n            remaining = match remaining.strip_prefix(word) {\n                Some(r) => r,\n                None => return false,\n            };\n            if remaining.is_empty() {\n                return true;\n            }\n        }\n        false\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "d0c7067862219e88e7d1783ca214dc98a3f59e7d4c79c5d782bff7ada369159e",
+          "markedWrong": false,
+          "commitComment": "early return",
+          "rawCommitSubject": "rust 1961: early return",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs b/rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs\nindex b9177e3..c545d45 100644\n--- a/rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs\n+++ b/rust/src/bin/1961_check_if_string_is_a_prefix_of_array.rs\n@@ -1,15 +1,16 @@\n impl Solution {\n     pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {\n-        let mut chars = s.chars().peekable();\n-        for word in words {\n-            if chars.peek().is_none() {\n-                continue;\n-            }\n-            if !word.chars().all(|c| Some(c) == chars.next()) {\n-                return false;\n+        let mut remaining = s.as_str();\n+        for word in &words {\n+            remaining = match remaining.strip_prefix(word) {\n+                Some(r) => r,\n+                None => return false,\n+            };\n+            if remaining.is_empty() {\n+                return true;\n             }\n         }\n-        chars.next().is_none()\n+        false\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 9,
+            "deletions": 8
+          },
+          "approachId": "1",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Uses `strip_prefix` to match each whole word against the remaining string and returns early when it is fully consumed.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "b6928b684b55e7e36559c91e1152d47aa07a6081",
+    "c5957433246828e674fae18a9f96c2d48fe00c01"
+  ],
+  "warnings": []
+}
