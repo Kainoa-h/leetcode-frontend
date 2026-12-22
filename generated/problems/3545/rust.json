@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "problem": {
+    "id": 3545,
+    "title": "Minimum Deletions For At Most K Distinct Characters",
+    "slug": "minimum-deletions-for-at-most-k-distinct-characters"
+  },
+  "language": {
+    "id": "rust",
+    "label": "Rust",
+    "shikiLanguage": "rust"
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/Kainoa-h/BOMBBOMBOBMOBOMBOMBOMBOMBBOMB",
+    "latestPath": "rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs",
+    "latestSha": "8e2a50fd1022f1be0621126d0213d84fea79c8b6",
+    "deleted": false
+  },
+  "statistics": {
+    "revisionCount": 2,
+    "approachCount": 1,
+    "incorrectRevisionCount": 0,
+    "firstCommittedAt": "2026-12-22T13:53:32+08:00",
+    "lastCommittedAt": "2026-12-22T13:53:32+08:00"
+  },
+  "analysis": {
+    "status": "llm",
+    "model": "openai/gpt-6-luna",
+    "promptVersion": "7",
+    "inputHash": "648548cd432427f501287a48eb536234b11ddfeeaed4073121ac4b085d4d07f3"
+  },
+  "approaches": [
+    {
+      "id": "frequency-count-and-sort",
+      "title": "Count character frequencies and delete the smallest counts",
+      "summary": "Count each lowercase letter, sort the frequencies, and sum all counts outside the largest k. The revisions differ only in how they sort and select those counts.",
+      "order": 0,
+      "revisions": [
+        {
+          "sha": "3adcc2caaa5e41f09974a46ea2bbd30f02b8e0d5",
+          "shortSha": "3adcc2c",
+          "parentSha": "c5957433246828e674fae18a9f96c2d48fe00c01",
+          "authoredAt": "2026-12-22T13:51:14+08:00",
+          "committedAt": "2026-12-22T13:53:32+08:00",
+          "chronologicalIndex": 570,
+          "problemId": 3545,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs",
+          "sourceFilename": "3545_minimum_deletions_for_at_most_k_distinct_characters.rs",
+          "code": "impl Solution {\n    pub fn min_deletion(s: String, k: i32) -> i32 {\n        let mut counts = s.as_bytes().iter().fold([0; 26], |mut acc, &c| {\n            acc[(c - b'a') as usize] += 1;\n            acc\n        });\n        counts.sort_unstable_by_key(|&x|std::cmp::Reverse(x));\n        counts[k as usize..].iter().sum()\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "b9b1745369fca7bf8efd6f11ab4b4c7c7a987ba97d8bf7df553edf2b4f2e8cf9",
+          "markedWrong": false,
+          "commitComment": "",
+          "rawCommitSubject": "rust 3545",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": null,
+          "changedLineCounts": null,
+          "approachId": "frequency-count-and-sort",
+          "narrativeIndex": 0,
+          "shortChangeSummary": "Sort frequencies in descending order and sum the slice after the first k.",
+          "warnings": []
+        },
+        {
+          "sha": "8e2a50fd1022f1be0621126d0213d84fea79c8b6",
+          "shortSha": "8e2a50f",
+          "parentSha": "3adcc2caaa5e41f09974a46ea2bbd30f02b8e0d5",
+          "authoredAt": "2026-12-22T13:53:27+08:00",
+          "committedAt": "2026-12-22T13:53:32+08:00",
+          "chronologicalIndex": 571,
+          "problemId": 3545,
+          "language": "rust",
+          "sourcePath": "rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs",
+          "sourceFilename": "3545_minimum_deletions_for_at_most_k_distinct_characters.rs",
+          "code": "impl Solution {\n    pub fn min_deletion(s: String, k: i32) -> i32 {\n        let mut counts = s.as_bytes().iter().fold([0; 26], |mut acc, &c| {\n            acc[(c - b'a') as usize] += 1;\n            acc\n        });\n        counts.sort_unstable();\n        counts.iter().rev().skip(k as usize).sum()\n    }\n}\n\nstruct Solution {}\n",
+          "codeHash": "841e4b2d1bf4184ef8045b3cc8c162f8d8b62f0a792cf325a8a31f655313efd3",
+          "markedWrong": false,
+          "commitComment": "more idiomatic",
+          "rawCommitSubject": "rust 3545: more idiomatic",
+          "commitBody": "",
+          "diffFromPreviousRelevantRevision": "diff --git a/rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs b/rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs\nindex 22a614d..bd0badb 100644\n--- a/rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs\n+++ b/rust/src/bin/3545_minimum_deletions_for_at_most_k_distinct_characters.rs\n@@ -4,8 +4,8 @@ impl Solution {\n             acc[(c - b'a') as usize] += 1;\n             acc\n         });\n-        counts.sort_unstable_by_key(|&x|std::cmp::Reverse(x));\n-        counts[k as usize..].iter().sum()\n+        counts.sort_unstable();\n+        counts.iter().rev().skip(k as usize).sum()\n     }\n }\n \n",
+          "changedLineCounts": {
+            "additions": 2,
+            "deletions": 2
+          },
+          "approachId": "frequency-count-and-sort",
+          "narrativeIndex": 1,
+          "shortChangeSummary": "Sort frequencies in ascending order, then skip the largest k while summing.",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "chronologicalRevisionShas": [
+    "3adcc2caaa5e41f09974a46ea2bbd30f02b8e0d5",
+    "8e2a50fd1022f1be0621126d0213d84fea79c8b6"
+  ],
+  "warnings": []
+}

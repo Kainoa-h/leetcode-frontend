@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T13:47:05.591Z",
-  "sourceHeadSha": "c5957433246828e674fae18a9f96c2d48fe00c01",
+  "generatedAt": "2026-12-22T05:54:29.632Z",
+  "sourceHeadSha": "8e2a50fd1022f1be0621126d0213d84fea79c8b6",
   "questions": [
     {
       "id": 1,
@@ -3944,6 +3944,24 @@
       ],
       "firstCommittedAt": "2026-07-09T22:20:44+08:00",
       "lastCommittedAt": "2026-07-09T22:20:44+08:00"
+    },
+    {
+      "id": 3545,
+      "title": "Minimum Deletions For At Most K Distinct Characters",
+      "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+      "languages": [
+        {
+          "id": "rust",
+          "label": "Rust",
+          "route": "/problems/3545/rust/",
+          "revisionCount": 2,
+          "approachCount": 1,
+          "incorrectRevisionCount": 0,
+          "lastCommittedAt": "2026-12-22T13:53:32+08:00"
+        }
+      ],
+      "firstCommittedAt": "2026-12-22T13:53:32+08:00",
+      "lastCommittedAt": "2026-12-22T13:53:32+08:00"
     },
     {
       "id": 3546,

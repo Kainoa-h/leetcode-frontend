@@ -3852,9 +3852,9 @@
         "Rust"
       ],
       "description": "The implementation walks through the words in order while consuming characters from a peekable iterator over the target string. Each word’s characters are compared with the next available target characters using `all`; a mismatch or an exhausted target during a word returns false immediately. Once the target is consumed, later words are skipped, and the final check succeeds only if no target characters remain. It uses character iteration rather than indexing.",
-      "inputHash": "08a3aaa4a557e5ebf0584d80663765a09a237c996ce77e765bdaa911de6ac9df",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "08a3aaa4a557e5ebf0584d80663765a09a237c996ce77e765bdaa911de6ac9df"
     },
     "1961/rust/c5957433246828e674fae18a9f96c2d48fe00c01": {
       "algorithms": [
@@ -3874,9 +3874,9 @@
         "allocation-free"
       ],
       "description": "The implementation checks whether the input string is exactly the concatenation of a prefix of the words vector. It keeps a borrowed slice of the unconsumed input, then visits words in order and removes each word with strip_prefix. A mismatch returns false immediately; exhausting the input returns true, while reaching the end of the vector with characters remaining returns false. It uses early exits and avoids building a concatenated string.",
-      "inputHash": "d4929a106c8061376d59135f4866ecb07f6888b5bcaab745b99d6389558be981",
       "model": "openai/gpt-6-luna",
-      "promptVersion": "1"
+      "promptVersion": "1",
+      "inputHash": "d4929a106c8061376d59135f4866ecb07f6888b5bcaab745b99d6389558be981"
     },
     "1963/rust/337587d98b871f3da939225930ba5b226bb8a5f7": {
       "algorithms": [
@@ -9736,6 +9736,57 @@
       "model": "openai/gpt-5.6-luna",
       "promptVersion": "1",
       "inputHash": "05afb0ba38201f1d816cb47e676ec57d9784908c24cd008092c0b1a0b5b42f01"
+    },
+    "3545/rust/3adcc2caaa5e41f09974a46ea2bbd30f02b8e0d5": {
+      "algorithms": [
+        "frequency counting",
+        "sorting",
+        "greedy deletion"
+      ],
+      "techniques": [
+        "fixed-size alphabet frequency table",
+        "descending frequency ordering",
+        "sum frequencies beyond k"
+      ],
+      "structures": [
+        "26-element array"
+      ],
+      "style": [
+        "single-pass counting",
+        "in-place sorting",
+        "concise functional iterator"
+      ],
+      "description": "The implementation counts occurrences of each lowercase English letter in a fixed 26-element array, then sorts those counts in descending order. It keeps the k most frequent character types and sums the remaining frequencies as the number of deletions. The data flow is a fold over the string’s bytes, followed by sorting and a tail-slice sum; it uses no dynamic map or explicit deletion simulation.",
+      "inputHash": "85fa39ac5c2b40fa577a24c38deec28c0f0f12afa91b60ca11cc8c0105805a69",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
+    },
+    "3545/rust/8e2a50fd1022f1be0621126d0213d84fea79c8b6": {
+      "algorithms": [
+        "frequency counting",
+        "sorting",
+        "greedy deletion"
+      ],
+      "techniques": [
+        "fixed-size alphabet frequency table",
+        "byte indexing",
+        "sort frequencies and retain the k largest",
+        "sum discarded frequencies"
+      ],
+      "structures": [
+        "26-element integer array",
+        "byte slice",
+        "iterator"
+      ],
+      "style": [
+        "concise Rust",
+        "iterator-based fold",
+        "in-place unstable sort"
+      ],
+      "description": "The implementation counts each lowercase ASCII letter in a fixed 26-element array using a fold over the string’s bytes. It sorts the frequency counts in ascending order, iterates in reverse, skips the k largest counts, and sums the rest as deletions. This compact Rust approach keeps the k most frequent characters and removes all occurrences of the others.",
+      "inputHash": "b8802b210828fff071c1a20d74a7d064ba13e43398de56d63e2f85fb82c7724a",
+      "model": "openai/gpt-6-luna",
+      "promptVersion": "1"
     },
     "3546/rust/378ce2c3d4001932a2cbcf1e4001912b8a5cd840": {
       "algorithms": [
